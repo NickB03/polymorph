@@ -29,6 +29,7 @@ const baseEnvSchema = z.object({
   OPENINFERENCE_HIDE_OUTPUTS: z.string().optional(),
 
   // Feature-gated (warn if missing)
+  ANTHROPIC_API_KEY: z.string().optional(),
   OPENROUTER_API_KEY: z.string().optional(),
   AI_GATEWAY_API_KEY: z.string().optional(),
   TAVILY_API_KEY: z.string().optional(),
@@ -66,8 +67,8 @@ const featureWarnings: Array<{
   message: string
 }> = [
   {
-    key: 'OPENROUTER_API_KEY',
-    message: 'Default text model features require OPENROUTER_API_KEY'
+    key: 'ANTHROPIC_API_KEY',
+    message: 'Default text model features require ANTHROPIC_API_KEY'
   },
   {
     key: 'AI_GATEWAY_API_KEY',
@@ -104,6 +105,7 @@ export function validateEnv(): Env {
       PHOENIX_API_KEY: process.env.PHOENIX_API_KEY,
       OPENINFERENCE_HIDE_INPUTS: process.env.OPENINFERENCE_HIDE_INPUTS,
       OPENINFERENCE_HIDE_OUTPUTS: process.env.OPENINFERENCE_HIDE_OUTPUTS,
+      ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
       OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
       AI_GATEWAY_API_KEY: process.env.AI_GATEWAY_API_KEY,
       TAVILY_API_KEY: process.env.TAVILY_API_KEY,

@@ -296,7 +296,6 @@ export async function createChatStreamResponse(
               )
               titlePromise = generateChatTitle({
                 userMessageContent: userContent,
-                modelId: context.modelId,
                 abortSignal,
                 correlationId
               }).catch(error => {

@@ -13,13 +13,19 @@ import type { UIMessage } from '@/lib/types/ai'
  *   `reasoning_details` per step. The SDK replays them within a tool loop
  *   (required); across user turns they are stale, inflate the prompt, and
  *   trigger missing-signature warnings.
+ * - Anthropic (Claude 5.x) binds thinking blocks to the exact prompt prefix
+ *   that produced them. The system prompt carries the current time, so a
+ *   replayed block from an earlier turn fails that check (400 or silent
+ *   drop). Removing every prior thinking block is always allowed; the SDK
+ *   still replays them within one tool loop, where the prompt is stable.
  */
 export function needsReasoningStrip(modelId: string): boolean {
   return (
     modelId.startsWith('openai:') ||
     modelId.startsWith('openrouter:deepseek/') ||
     modelId.startsWith('openrouter:z-ai/') ||
-    modelId.startsWith('gateway:zai/')
+    modelId.startsWith('gateway:zai/') ||
+    modelId.startsWith('anthropic:')
   )
 }
 

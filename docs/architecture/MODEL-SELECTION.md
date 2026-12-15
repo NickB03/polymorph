@@ -33,7 +33,7 @@ Model selection happens in `selectModel()` at `lib/utils/model-selection.ts`. Th
    - If the model is an OpenRouter model and OpenRouter is disabled while Gateway is enabled, return the same model ID through `providerId: "gateway"` immediately. Ids whose namespace differs between OpenRouter and the Gateway are remapped via `GATEWAY_ID_OVERRIDES` in `lib/utils/model-selection.ts` (currently `z-ai/…` → `zai/…`); add an entry there when swapping models.
    - Otherwise, try the next configured candidate
 
-5. **Fallback** — If no configured candidate succeeds (all providers disabled, or config loading fails), try the hardcoded `DEFAULT_MODEL` (GLM-5.3 Flash) through Gateway when Gateway is enabled. Otherwise, return the raw OpenRouter `DEFAULT_MODEL` as the last-resort configuration, even if OpenRouter is also unavailable.
+5. **Fallback** — If no configured candidate succeeds (all providers disabled, or config loading fails), return the hardcoded `DEFAULT_MODEL` (Claude Opus 5.5 via Anthropic) as the last-resort configuration, even if Anthropic is also unavailable. The Gateway retry only applies to OpenRouter models.
 
 **Cloud deployment:** The `POLYMORPH_CLOUD_DEPLOYMENT` flag selects the `cloud.json` config profile instead of `default.json`. The legacy `VANA_CLOUD_DEPLOYMENT` alias is also accepted. This does not force a specific model type.
 
@@ -45,15 +45,15 @@ For a request with `searchMode=chat` and `modelType=quality`, the candidates are
 2. `chat` + `speed` (fallback type); same immediate Gateway fallback rule
 3. `research` + `quality` (fallback mode); same immediate Gateway fallback rule
 4. `research` + `speed` (fallback mode + type); same immediate Gateway fallback rule
-5. `DEFAULT_MODEL` (hardcoded GLM-5.3 Flash); return it through Gateway if Gateway is enabled, otherwise return the raw OpenRouter default
+5. `DEFAULT_MODEL` (hardcoded Claude Opus 5.5 via Anthropic)
 
 The Gateway-routed id is unchanged except where `GATEWAY_ID_OVERRIDES` (`lib/utils/model-selection.ts`) remaps a namespace difference (currently `z-ai/…` → `zai/…`).
 
 ### Example scenarios
 
-**Default local development** — User has `modelType=speed`, `searchMode=chat`. Lookup finds `chat/speed` -> `z-ai/glm-5.3-flash` via `openrouter`. `OPENROUTER_API_KEY` is set, so the provider is enabled. Result: GLM-5.3 Flash.
+**Default local development** — User has `modelType=speed`, `searchMode=chat`. Lookup finds `chat/speed` -> `claude-opus-5-5` (effort low) via `anthropic`. `ANTHROPIC_API_KEY` is set, so the provider is enabled. Result: Claude Opus 5.5.
 
-**Quality preference** — User has `modelType=quality`, `searchMode=chat`. Lookup finds `chat/quality` -> `z-ai/glm-5.3` via `openrouter`. Provider is enabled. Result: GLM-5.3.
+**Quality preference** — User has `modelType=quality`, `searchMode=chat`. Lookup finds `chat/quality` -> `claude-opus-5-5` (effort medium) via `anthropic`. Provider is enabled. Result: Claude Opus 5.5 at medium effort.
 
 **Provider unavailable** — User has `modelType=quality` but no OpenRouter key is set. If `AI_GATEWAY_API_KEY` is set, OpenRouter model IDs are retried through Gateway. If neither provider is enabled, the hardcoded `DEFAULT_MODEL` is returned as a last resort (even though its provider may also be unavailable).
 
@@ -63,23 +63,23 @@ The Gateway-routed id is unchanged except where `GATEWAY_ID_OVERRIDES` (`lib/uti
 
 The current default configuration (`config/models/default.json`):
 
-| Mode                 | Type    | Model         | Provider   |
-| -------------------- | ------- | ------------- | ---------- |
-| Chat                 | Speed   | GLM-5.3 Flash | OpenRouter |
-| Chat                 | Quality | GLM-5.3       | OpenRouter |
-| Research             | Speed   | GLM-5.3 Flash | OpenRouter |
-| Research             | Quality | GLM-5.3       | OpenRouter |
-| Related Questions    | -       | GLM-5.3 Flash | OpenRouter |
-| Trending Suggestions | -       | GLM-5.3 Flash | OpenRouter |
+| Mode                 | Type    | Model                           | Provider  |
+| -------------------- | ------- | ------------------------------- | --------- |
+| Chat                 | Speed   | Claude Opus 5.5 (effort low)    | Anthropic |
+| Chat                 | Quality | Claude Opus 5.5 (effort medium) | Anthropic |
+| Research             | Speed   | Claude Opus 5.5 (effort low)    | Anthropic |
+| Research             | Quality | Claude Opus 5.5 (effort medium) | Anthropic |
+| Related Questions    | -       | Claude Haiku 5.5 (thinking off) | Anthropic |
+| Trending Suggestions | -       | Claude Haiku 5.5 (thinking off) | Anthropic |
 
 The hardcoded `DEFAULT_MODEL` fallback (used when all config models fail):
 
 ```typescript
 const DEFAULT_MODEL: Model = {
-  id: 'z-ai/glm-5.3-flash',
-  name: 'GLM-5.3 Flash',
-  provider: 'Z.ai',
-  providerId: 'openrouter'
+  id: 'claude-opus-5-5',
+  name: 'Claude Opus 5.5',
+  provider: 'Anthropic',
+  providerId: 'anthropic'
 }
 ```
 

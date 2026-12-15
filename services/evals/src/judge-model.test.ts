@@ -7,6 +7,7 @@ describe('judge credential validation', () => {
   it('throws if JUDGE_API_KEY is missing', () => {
     expect(() =>
       validateJudgeCredentials({
+        JUDGE_PROVIDER: 'openrouter',
         JUDGE_API_KEY: '',
         JUDGE_BASE_URL: 'https://openrouter.ai/api/v1',
         JUDGE_MODEL: 'google/gemini-3.1-flash-lite-preview'
@@ -26,6 +27,7 @@ describe('judge credential validation', () => {
   it('passes with valid credentials', () => {
     expect(() =>
       validateJudgeCredentials({
+        JUDGE_PROVIDER: 'openrouter',
         JUDGE_API_KEY: 'test-key',
         JUDGE_BASE_URL: 'https://openrouter.ai/api/v1',
         JUDGE_MODEL: 'google/gemini-3.1-flash-lite-preview'
@@ -39,6 +41,38 @@ describe('judge credential validation', () => {
         JUDGE_API_KEY: 'test-key'
       } as NodeJS.ProcessEnv)
     ).not.toThrow()
+  })
+
+  it('accepts ANTHROPIC_API_KEY for the default Anthropic judge', () => {
+    expect(() =>
+      validateJudgeCredentials({
+        ANTHROPIC_API_KEY: 'anthropic-key'
+      } as NodeJS.ProcessEnv)
+    ).not.toThrow()
+  })
+
+  it('throws if no key is set for the Anthropic judge', () => {
+    expect(() => validateJudgeCredentials({} as NodeJS.ProcessEnv)).toThrow(
+      'JUDGE_API_KEY or ANTHROPIC_API_KEY is required'
+    )
+  })
+
+  it('throws if the Anthropic judge still points at OpenRouter', () => {
+    expect(() =>
+      validateJudgeCredentials({
+        JUDGE_API_KEY: 'test-key',
+        JUDGE_BASE_URL: 'https://openrouter.ai/api/v1'
+      } as NodeJS.ProcessEnv)
+    ).toThrow('JUDGE_BASE_URL points at OpenRouter')
+  })
+
+  it('throws on an unknown JUDGE_PROVIDER', () => {
+    expect(() =>
+      validateJudgeCredentials({
+        JUDGE_PROVIDER: 'gemini',
+        JUDGE_API_KEY: 'test-key'
+      } as NodeJS.ProcessEnv)
+    ).toThrow('Invalid JUDGE_PROVIDER')
   })
 })
 

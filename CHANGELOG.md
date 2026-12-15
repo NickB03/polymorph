@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Chat and research now run on Claude Opus 5.5 (low effort for Speed, medium for Quality) through the Anthropic API, and related questions, titles and trending suggestions run on Claude Haiku 5.5 with thinking off; `ANTHROPIC_API_KEY` replaces `OPENROUTER_API_KEY` as the default text key
+- The offline eval judge defaults to Claude Sonnet 5.5 through the Anthropic API (`JUDGE_PROVIDER=anthropic`, `JUDGE_EFFORT=low`); `JUDGE_PROVIDER=openrouter` keeps the OpenRouter judge
+
 ## [0.3.0] - 2026-09-16
 
 ### Added

@@ -11,10 +11,10 @@ The provider registry at `lib/utils/registry.ts` wraps multiple AI SDK providers
 
 | Provider ID         | SDK                           | Environment Variable                                           | Purpose                                                  |
 | ------------------- | ----------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- |
-| `openrouter`        | `@openrouter/ai-sdk-provider` | `OPENROUTER_API_KEY`                                           | OpenRouter (default text model provider)                 |
+| `openrouter`        | `@openrouter/ai-sdk-provider` | `OPENROUTER_API_KEY`                                           | OpenRouter (optional text model provider)                |
 | `gateway`           | `@ai-sdk/gateway`             | `AI_GATEWAY_API_KEY`                                           | Vercel AI Gateway (image generation and optional routes) |
 | `openai`            | `@ai-sdk/openai`              | `OPENAI_API_KEY`                                               | OpenAI direct access                                     |
-| `anthropic`         | `@ai-sdk/anthropic`           | `ANTHROPIC_API_KEY`                                            | Anthropic direct access                                  |
+| `anthropic`         | `@ai-sdk/anthropic`           | `ANTHROPIC_API_KEY`                                            | Anthropic (default text model provider)                  |
 | `google`            | `@ai-sdk/google`              | `GOOGLE_GENERATIVE_AI_API_KEY`                                 | Google AI direct access                                  |
 | `openai-compatible` | `@ai-sdk/openai` (custom)     | `OPENAI_COMPATIBLE_API_KEY` + `OPENAI_COMPATIBLE_API_BASE_URL` | Any OpenAI-compatible API                                |
 | `ollama`            | `ollama-ai-provider-v2`       | `OLLAMA_BASE_URL`                                              | Local Ollama models (only registered when URL is set)    |
@@ -27,7 +27,7 @@ The `getModel(modelString)` function takes a `providerId:modelId` string and ret
 
 ### Using OpenRouter or Gateway Providers
 
-OpenRouter (`providerId: "openrouter"`) is the default text model provider. Vercel AI Gateway (`providerId: "gateway"`) remains available for image generation and optional model routes. For both providers, the model `id` follows the format `vendor/model-name`.
+Anthropic (`providerId: "anthropic"`) is the default text model provider; OpenRouter (`providerId: "openrouter"`) is still supported. Vercel AI Gateway (`providerId: "gateway"`) remains available for image generation and optional model routes. For both providers, the model `id` follows the format `vendor/model-name`.
 
 ```json
 {

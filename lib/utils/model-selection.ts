@@ -7,10 +7,10 @@ import { SearchMode } from '@/lib/types/search'
 import { isProviderEnabled } from '@/lib/utils/registry'
 
 const DEFAULT_MODEL: Model = {
-  id: 'z-ai/glm-5.3-flash',
-  name: 'GLM-5.3 Flash',
-  provider: 'Z.ai',
-  providerId: 'openrouter'
+  id: 'claude-opus-5-5',
+  name: 'Claude Opus 5.5',
+  provider: 'Anthropic',
+  providerId: 'anthropic'
 }
 
 const VALID_MODEL_TYPES: ModelType[] = ['speed', 'quality']

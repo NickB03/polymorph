@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { loadModelsConfigSync } from '../load-models-config'
 
-// Both default and cloud profiles must enable OpenRouter reasoning streaming
-// for interactive chat/research tiers. GLM-5.3 thinking cannot be disabled,
-// so background calls pin the lowest effort and hide the reasoning output
-// (`exclude` hides it; it does not skip the cost — effort: low does that).
-describe('loadModelsConfig — GLM-5.3 reasoning provider options', () => {
+// Both default and cloud profiles run chat/research on Claude Opus 5.5 with
+// adaptive thinking (it cannot be disabled; effort sets the depth) and a
+// summarized display so the UI's "Thoughts" disclosure has text to show.
+// Background calls run on Claude Haiku 5.5 with thinking off, which Haiku
+// allows at effort high or below.
+describe('loadModelsConfig — Anthropic provider options', () => {
   const originalCloud = process.env.POLYMORPH_CLOUD_DEPLOYMENT
   const originalVana = process.env.VANA_CLOUD_DEPLOYMENT
 
@@ -36,49 +37,35 @@ describe('loadModelsConfig — GLM-5.3 reasoning provider options', () => {
       delete process.env.VANA_CLOUD_DEPLOYMENT
     })
 
-    it('uses GLM-5.3-Flash with effort: low for the speed tier', () => {
-      const config = loadModelsConfigSync()
-      for (const mode of ['chat', 'research'] as const) {
-        const model = config.models.byMode[mode].speed
-        expect(model.id).toBe('z-ai/glm-5.3-flash')
-        expect(model.providerId).toBe('openrouter')
-        expect((model as any).providerOptions?.openrouter?.reasoning).toEqual({
-          enabled: true,
-          effort: 'low'
-        })
+    it.each([
+      ['speed', 'low'],
+      ['quality', 'medium']
+    ] as const)(
+      'uses Claude Opus 5.5 for the %s tier at effort %s',
+      (tier, effort) => {
+        const config = loadModelsConfigSync()
+        for (const mode of ['chat', 'research'] as const) {
+          const model = config.models.byMode[mode][tier]
+          expect(model.id).toBe('claude-opus-5-5')
+          expect(model.providerId).toBe('anthropic')
+          expect(model.providerOptions?.anthropic).toEqual({
+            thinking: { type: 'adaptive', display: 'summarized' },
+            effort,
+            fallbacks: 'default'
+          })
+        }
       }
-    })
+    )
 
-    it('uses GLM-5.3 with effort: high for the quality tier', () => {
-      const config = loadModelsConfigSync()
-      for (const mode of ['chat', 'research'] as const) {
-        const model = config.models.byMode[mode].quality
-        expect(model.id).toBe('z-ai/glm-5.3')
-        expect(model.providerId).toBe('openrouter')
-        expect((model as any).providerOptions?.openrouter?.reasoning).toEqual({
-          enabled: true,
-          effort: 'high'
-        })
-      }
-    })
-
-    it('pins background calls to GLM-5.3-Flash at low effort, hidden reasoning, JSON-schema-capable hosts', () => {
+    it('runs background calls on Claude Haiku 5.5 with thinking off', () => {
       const config = loadModelsConfigSync()
       for (const key of ['relatedQuestions', 'trendingSuggestions'] as const) {
         const model = config.models[key]
-        expect(model.id).toBe('z-ai/glm-5.3-flash')
-        expect((model as any).providerOptions?.openrouter).toEqual({
-          reasoning: { effort: 'low', exclude: true },
-          provider: {
-            only: [
-              'together',
-              'fireworks',
-              'baseten',
-              'parasail',
-              'cloudflare',
-              'friendli'
-            ]
-          }
+        expect(model.id).toBe('claude-haiku-5-5')
+        expect(model.providerId).toBe('anthropic')
+        expect(model.providerOptions?.anthropic).toEqual({
+          thinking: { type: 'disabled' },
+          effort: 'low'
         })
       }
     })

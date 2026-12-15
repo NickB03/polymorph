@@ -28,7 +28,11 @@ import { createResponseQualityExperimentEvaluator } from '../evaluators/response
 import { createSafetyExperimentEvaluator } from '../evaluators/safety'
 import { createToolSelectionExperimentEvaluator } from '../evaluators/tool-selection'
 import { createToolUsageExperimentEvaluator } from '../evaluators/tool-usage'
-import { createJudgeModel, JUDGE_DEFAULT_SETTINGS } from '../judge-model'
+import {
+  anthropicJudgeProviderOptions,
+  createJudgeModel,
+  JUDGE_DEFAULT_SETTINGS
+} from '../judge-model'
 import { createDeterministicPrecheckEvaluator } from '../prechecks'
 import { withRetry } from '../retry'
 import type {
@@ -262,17 +266,21 @@ export function buildTimestampedDatasetName(suite: string): string {
 export function buildEvalSummaryMetadata(
   runtimeConfig: ReturnType<typeof createConfig>
 ) {
+  const judgeSettings =
+    runtimeConfig.judgeProvider === 'anthropic'
+      ? anthropicJudgeProviderOptions(runtimeConfig).anthropic
+      : {
+          ...JUDGE_DEFAULT_SETTINGS,
+          reasoning: {
+            enabled: runtimeConfig.judgeReasoningEnabled,
+            maxTokens: runtimeConfig.judgeReasoningMaxTokens
+          }
+        }
   return {
-    judgeProvider: 'openrouter',
+    judgeProvider: runtimeConfig.judgeProvider,
     judgeModel: runtimeConfig.judgeModel,
     judgeBaseUrl: runtimeConfig.judgeBaseUrl ?? null,
-    judgeSettings: {
-      ...JUDGE_DEFAULT_SETTINGS,
-      reasoning: {
-        enabled: runtimeConfig.judgeReasoningEnabled,
-        maxTokens: runtimeConfig.judgeReasoningMaxTokens
-      }
-    },
+    judgeSettings,
     corpusVersion: getCorpusVersion(),
     evaluatorTemplateVersion: EVALUATOR_TEMPLATE_VERSION,
     sampleSize: runtimeConfig.sampleSize,

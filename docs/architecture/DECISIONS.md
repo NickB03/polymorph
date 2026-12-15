@@ -23,8 +23,8 @@ This document records the foundational architecture decisions for Polymorph.
 
 ## 3) AI Model Orchestration
 
-- **Primary Text Interface**: OpenRouter (`OPENROUTER_API_KEY`)
-- **Default Models**: GLM-5.3 Flash (Speed), GLM-5.3 (Quality) — see [`config/models/default.json`](../../config/models/default.json)
+- **Primary Text Interface**: Anthropic API (`ANTHROPIC_API_KEY`)
+- **Default Models**: Claude Opus 5.5 at low effort (Speed) and medium effort (Quality); Claude Haiku 5.5 for related questions, titles and trending suggestions — see [`config/models/default.json`](../../config/models/default.json)
 - **2026-09-17 refresh**: moved from DeepSeek V4 Flash 0423 / V4 Pro 0423 to GLM-5.3 Flash / GLM-5.3. Rationale, candidate table, and rejected options (Gemini 3.8 Flash, DeepSeek V4.1 Flash, Kimi K3, Qwen3.8) in [`docs/superpowers/plans/2026-09-17-model-refresh-glm-5-3.md`](../superpowers/plans/2026-09-17-model-refresh-glm-5-3.md). GLM-5.3 thinking is forced; `reasoning.effort` accepts `low`/`high`/`max` only. Background structured-output calls (related questions, trending suggestions) pin `provider.only` to hosts verified to honor JSON schema, because the Z.AI first-party host returns markdown.
 - **Image Generation**: `gateway:meta/muse-image-1.0` (Meta Muse Image) via Vercel AI Gateway (`AI_GATEWAY_API_KEY`; see `lib/tools/generate-image/server.ts`). Chosen 2026-09-18 over Gemini 2.5 Flash Image: about a quarter of the price ($0.01 vs $0.039 per image) and well ahead on the Artificial Analysis arenas (generation Elo 1112 vs 985, editing 1116 vs 987). It is a Gateway `image`-type model, so the tool calls `generateImage` rather than `generateText`.
 
@@ -49,4 +49,4 @@ This document records the foundational architecture decisions for Polymorph.
 ## 7) Scheduled Jobs
 
 - **Vercel cron (user-facing refresh tasks)**: `vercel.json` declares `GET /api/suggestions/refresh` at `0 14 * * *` (14:00 UTC daily). Bearer-token auth via `CRON_SECRET`; regenerates the `trending_suggestions_cache` Postgres singleton used by `/api/suggestions`.
-- **Railway cron (offline evals)**: `polymorph-evals` runs the single synthetic regression case `reg-research-mode` every Monday at 15:00 UTC (`0 15 * * 1`, managed in Railway). The baseline uses `EVAL_RUN_MODE=regression`, `EVAL_CASE_IDS=reg-research-mode`, and `EVAL_CASE_CONCURRENCY=1`, then pushes results to Phoenix as experiments and persists summaries to `eval_summaries` for the admin `/admin/evals` dashboard. The service code defaults to OpenRouter-backed `google/gemini-3.1-flash-lite-preview`, but Railway can preserve a deployed `JUDGE_MODEL` override. `LOOKBACK_HOURS` and `SAMPLE_SIZE` apply only to optional `traffic-monitor` audits.
+- **Railway cron (offline evals)**: `polymorph-evals` runs the single synthetic regression case `reg-research-mode` every Monday at 15:00 UTC (`0 15 * * 1`, managed in Railway). The baseline uses `EVAL_RUN_MODE=regression`, `EVAL_CASE_IDS=reg-research-mode`, and `EVAL_CASE_CONCURRENCY=1`, then pushes results to Phoenix as experiments and persists summaries to `eval_summaries` for the admin `/admin/evals` dashboard. The service code defaults to the Anthropic judge `claude-sonnet-5-5`, but Railway can preserve a deployed `JUDGE_MODEL` override. `LOOKBACK_HOURS` and `SAMPLE_SIZE` apply only to optional `traffic-monitor` audits.

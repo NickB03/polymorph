@@ -6,24 +6,24 @@ import {
   telemetryRecordingOptions
 } from '@/lib/utils/telemetry'
 
+import { getRelatedQuestionsModel } from '../config/model-types'
+import { createModelId } from '../utils'
 import { getModel } from '../utils/registry'
 
 interface GenerateChatTitleParams {
   userMessageContent: string
-  modelId: string
   abortSignal?: AbortSignal
   correlationId?: string
 }
 
 /**
- * Generates a concise chat title using an LLM.
+ * Generates a concise chat title using the small-task model configured for
+ * related questions (see config/models/*.json).
  * @param userMessageContent The content of the user's first message.
- * @param model The language model instance to use for generation.
  * @returns A promise that resolves to the generated title string.
  */
 export async function generateChatTitle({
   userMessageContent,
-  modelId,
   abortSignal,
   correlationId
 }: GenerateChatTitleParams): Promise<string> {
@@ -31,6 +31,8 @@ export async function generateChatTitle({
   const fallbackTitle = userMessageContent.substring(0, 75).trim() || 'New Chat'
 
   try {
+    const titleModel = getRelatedQuestionsModel()
+    const modelId = createModelId(titleModel)
     const systemPrompt = `System: You are an AI assistant specialized in creating very short, concise, and informative titles for chat conversations based on the user's first message. The title should ideally be 3-5 words long, and no more than 10 words. Only output the title itself, with no prefixes, labels, or quotation marks.`
 
     const telemetryMetadata = telemetryMetadataOptions({
@@ -45,12 +47,11 @@ export async function generateChatTitle({
       system: systemPrompt,
       prompt: userMessageContent,
       abortSignal,
-      // Titles never benefit from reasoning. GLM-5.3 cannot disable it, so pin
-      // the lowest budget and hide the output. Namespaced: ignored by
-      // non-OpenRouter providers.
-      providerOptions: {
-        openrouter: { reasoning: { effort: 'low', exclude: true } }
-      },
+      // Titles never benefit from reasoning; the configured small-task model
+      // carries the provider options that turn it down or off.
+      ...(titleModel.providerOptions && {
+        providerOptions: titleModel.providerOptions
+      }),
       runtimeContext: telemetryMetadata.runtimeContext,
       telemetry: {
         isEnabled: isTracingEnabled(),

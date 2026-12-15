@@ -9,6 +9,18 @@ vi.mock('@/lib/utils/registry', () => ({
   getModel: vi.fn().mockReturnValue('mock-model')
 }))
 
+vi.mock('@/lib/config/model-types', () => ({
+  getRelatedQuestionsModel: vi.fn().mockReturnValue({
+    id: 'claude-haiku-5-5',
+    name: 'Claude Haiku 5.5',
+    provider: 'Anthropic',
+    providerId: 'anthropic',
+    providerOptions: {
+      anthropic: { thinking: { type: 'disabled' }, effort: 'low' }
+    }
+  })
+}))
+
 vi.mock('@/lib/utils/telemetry', async importOriginal => ({
   ...((await importOriginal()) as object),
   isTracingEnabled: vi.fn().mockReturnValue(false),
@@ -18,6 +30,8 @@ vi.mock('@/lib/utils/telemetry', async importOriginal => ({
 }))
 
 import { generateText } from 'ai'
+
+import { getModel } from '@/lib/utils/registry'
 
 import { generateChatTitle } from '../title-generator'
 
@@ -30,29 +44,28 @@ describe('generateChatTitle', () => {
     } as any)
 
     const title = await generateChatTitle({
-      userMessageContent: 'What are the best AI research tools?',
-      modelId: 'test-model'
+      userMessageContent: 'What are the best AI research tools?'
     })
     expect(title).toBe('AI Research Tools')
   })
 
-  it('pins low-effort, excluded reasoning via providerOptions', async () => {
+  it('uses the small-task model and its providerOptions', async () => {
     mockGenerateText.mockResolvedValue({
       text: 'AI Research Tools'
     } as any)
 
     await generateChatTitle({
-      userMessageContent: 'What are the best AI research tools?',
-      modelId: 'test-model'
+      userMessageContent: 'What are the best AI research tools?'
     })
 
     expect(mockGenerateText).toHaveBeenCalledWith(
       expect.objectContaining({
         providerOptions: {
-          openrouter: { reasoning: { effort: 'low', exclude: true } }
+          anthropic: { thinking: { type: 'disabled' }, effort: 'low' }
         }
       })
     )
+    expect(getModel).toHaveBeenCalledWith('anthropic:claude-haiku-5-5')
   })
 
   it('strips surrounding quotes from generated title', async () => {
@@ -61,8 +74,7 @@ describe('generateChatTitle', () => {
     } as any)
 
     const title = await generateChatTitle({
-      userMessageContent: 'test',
-      modelId: 'test-model'
+      userMessageContent: 'test'
     })
     expect(title).toBe('Quoted Title')
   })
@@ -73,8 +85,7 @@ describe('generateChatTitle', () => {
     } as any)
 
     const title = await generateChatTitle({
-      userMessageContent: 'test',
-      modelId: 'test-model'
+      userMessageContent: 'test'
     })
     expect(title).toBe('Single Quoted')
   })
@@ -85,8 +96,7 @@ describe('generateChatTitle', () => {
     } as any)
 
     const title = await generateChatTitle({
-      userMessageContent: 'test',
-      modelId: 'test-model'
+      userMessageContent: 'test'
     })
     expect(title).toBe('Spaced Title')
   })
@@ -97,8 +107,7 @@ describe('generateChatTitle', () => {
     } as any)
 
     const title = await generateChatTitle({
-      userMessageContent: 'Hello world',
-      modelId: 'test-model'
+      userMessageContent: 'Hello world'
     })
     expect(title).toBe('Hello world')
   })
@@ -110,8 +119,7 @@ describe('generateChatTitle', () => {
 
     const longMessage = 'A'.repeat(100)
     const title = await generateChatTitle({
-      userMessageContent: longMessage,
-      modelId: 'test-model'
+      userMessageContent: longMessage
     })
     expect(title).toBe('A'.repeat(75))
   })
@@ -120,8 +128,7 @@ describe('generateChatTitle', () => {
     mockGenerateText.mockRejectedValue(new Error('API error'))
 
     const title = await generateChatTitle({
-      userMessageContent: '',
-      modelId: 'test-model'
+      userMessageContent: ''
     })
     expect(title).toBe('New Chat')
   })
@@ -132,8 +139,7 @@ describe('generateChatTitle', () => {
     mockGenerateText.mockRejectedValue(abortError)
 
     const title = await generateChatTitle({
-      userMessageContent: 'Some question',
-      modelId: 'test-model'
+      userMessageContent: 'Some question'
     })
     expect(title).toBe('Some question')
   })
@@ -144,8 +150,7 @@ describe('generateChatTitle', () => {
     mockGenerateText.mockRejectedValue(abortError)
 
     const title = await generateChatTitle({
-      userMessageContent: 'My query',
-      modelId: 'test-model'
+      userMessageContent: 'My query'
     })
     expect(title).toBe('My query')
   })
@@ -154,8 +159,7 @@ describe('generateChatTitle', () => {
     mockGenerateText.mockRejectedValue(new Error('Network failure'))
 
     const title = await generateChatTitle({
-      userMessageContent: 'What is TypeScript?',
-      modelId: 'test-model'
+      userMessageContent: 'What is TypeScript?'
     })
     expect(title).toBe('What is TypeScript?')
   })

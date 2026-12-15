@@ -90,7 +90,7 @@ Offline evaluation pipeline (`services/evals/`) running as a Railway cron servic
 
 - **Sampler** (`services/evals/src/sampler.ts`): Queries recent chats from Supabase Postgres using parameterized SQL with safe `parseCitations()` JSON parsing
 - **Evaluators** (`services/evals/src/evaluators/`): Five LLM-judge evaluators (faithfulness, relevance, response quality, safety, citation accuracy) built with a shared factory pattern (`create-evaluator.ts`). Shared `extractVerdict()` uses word-boundary matching to prevent substring false positives
-- **Judge model** (`services/evals/src/judge-model.ts`): Uses the OpenRouter provider with `JUDGE_MODEL` defaulting to `google/gemini-3.1-flash-lite-preview`
+- **Judge model** (`services/evals/src/judge-model.ts`): Uses the Anthropic provider by default (`JUDGE_PROVIDER=anthropic`) with `JUDGE_MODEL` defaulting to `claude-sonnet-5-5`; `JUDGE_PROVIDER=openrouter` keeps the OpenRouter judge
 - **Config** (`services/evals/src/config.ts`): NaN-safe `validInt()` parsing for `SAMPLE_SIZE` and `LOOKBACK_HOURS`
 - **Robustness**: `closeDb()` guaranteed on all exit paths; `withRetry()` validates `maxAttempts >= 1`
 
@@ -143,9 +143,9 @@ Strict import sorting via `simple-import-sort`:
 See `docs/getting-started/ENVIRONMENT.md` for full reference. Key variables:
 
 - `DATABASE_URL` — PostgreSQL connection
-- `OPENROUTER_API_KEY` — default text model provider
+- `ANTHROPIC_API_KEY` — default text model provider
 - `AI_GATEWAY_API_KEY` — Vercel AI Gateway for image generation and optional model routing
-- `JUDGE_API_KEY` — OpenRouter key for offline eval judge calls in `services/evals`
+- `JUDGE_API_KEY` — optional key for offline eval judge calls in `services/evals`; falls back to `ANTHROPIC_API_KEY`
 - `BRAVE_SEARCH_API_KEY` — search (Brave is default provider)
 - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase
 - `DATABASE_SSL_DISABLED=true` — for local dev with Supabase CLI
