@@ -17,7 +17,7 @@ DATABASE_SSL_DISABLED=true
 For the shipped default experience, add the provider keys used by the current model and search config:
 
 ```bash
-OPENROUTER_API_KEY=[YOUR_OPENROUTER_KEY]
+ANTHROPIC_API_KEY=[YOUR_ANTHROPIC_KEY]
 BRAVE_SEARCH_API_KEY=[YOUR_BRAVE_SEARCH_KEY]
 ```
 
@@ -71,11 +71,11 @@ Without these keys, the UI still loads, but geo features degrade: client maps fa
 
 ## AI Provider Options
 
-Default text model config ships with OpenRouter. Vercel AI Gateway is still used for image generation when `AI_GATEWAY_API_KEY` is configured. Direct providers are also supported:
+Default text model config ships with Anthropic (Claude Opus 5.5 for chat and research, Claude Haiku 5.5 for related questions, titles and trending suggestions). Vercel AI Gateway is still used for image generation when `AI_GATEWAY_API_KEY` is configured. Direct providers are also supported:
 
+- Anthropic (`ANTHROPIC_API_KEY`)
 - OpenRouter (`OPENROUTER_API_KEY`)
 - OpenAI (`OPENAI_API_KEY`)
-- Anthropic (`ANTHROPIC_API_KEY`)
 - Google (`GOOGLE_GENERATIVE_AI_API_KEY`)
 - Ollama (`OLLAMA_BASE_URL`)
 - OpenAI-compatible (`OPENAI_COMPATIBLE_API_KEY` + `OPENAI_COMPATIBLE_API_BASE_URL`)

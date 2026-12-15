@@ -45,6 +45,9 @@ export function createRelatedQuestionsStream(
       }
     ],
     abortSignal,
+    // Set explicitly: the provider SDK doesn't know every current model's
+    // output limit and warns when it has to guess.
+    maxOutputTokens: 2048,
     ...(relatedModel.providerOptions && {
       providerOptions: relatedModel.providerOptions
     }),

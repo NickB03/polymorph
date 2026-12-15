@@ -369,7 +369,7 @@ export function createSearchTool(fullModel: string) {
 }
 
 // Default export for backward compatibility, using a default model
-export const searchTool = createSearchTool('openrouter:z-ai/glm-5.3-flash')
+export const searchTool = createSearchTool('anthropic:claude-opus-5-5')
 
 export const serverTool = searchTool
 

@@ -26,7 +26,7 @@ flowchart TD
     NextCandidate["Try next candidate"]
     DefaultGatewayCheck{"Gateway enabled<br/>for DEFAULT_MODEL?"}
     DefaultGateway["Return DEFAULT_MODEL<br/>via gateway"]
-    DefaultModel["Return DEFAULT_MODEL<br/>(GLM-5.3 Flash via OpenRouter)"]
+    DefaultModel["Return DEFAULT_MODEL<br/>(Claude Opus 5.5 via Anthropic)"]
 
     subgraph ConfigFiles["Configuration Files"]
         DefaultJSON["default.json<br/>(standard deployment)"]
@@ -65,14 +65,14 @@ flowchart TD
 
 From [`config/models/default.json`](../../config/models/default.json):
 
-| Mode                 | Type    | Model                | Provider   |
-| -------------------- | ------- | -------------------- | ---------- |
-| Chat                 | Speed   | `z-ai/glm-5.3-flash` | OpenRouter |
-| Chat                 | Quality | `z-ai/glm-5.3`       | OpenRouter |
-| Research             | Speed   | `z-ai/glm-5.3-flash` | OpenRouter |
-| Research             | Quality | `z-ai/glm-5.3`       | OpenRouter |
-| Related Questions    | --      | `z-ai/glm-5.3-flash` | OpenRouter |
-| Trending Suggestions | --      | `z-ai/glm-5.3-flash` | OpenRouter |
+| Mode                 | Type    | Model                             | Provider  |
+| -------------------- | ------- | --------------------------------- | --------- |
+| Chat                 | Speed   | `claude-opus-5-5` (effort low)    | Anthropic |
+| Chat                 | Quality | `claude-opus-5-5` (effort medium) | Anthropic |
+| Research             | Speed   | `claude-opus-5-5` (effort low)    | Anthropic |
+| Research             | Quality | `claude-opus-5-5` (effort medium) | Anthropic |
+| Related Questions    | --      | `claude-haiku-5-5` (thinking off) | Anthropic |
+| Trending Suggestions | --      | `claude-haiku-5-5` (thinking off) | Anthropic |
 
 **Cloud deployment behavior:** The `POLYMORPH_CLOUD_DEPLOYMENT` flag controls config profile selection (uses `cloud.json` instead of `default.json`), rate limiting enforcement, and analytics event tracking.
 

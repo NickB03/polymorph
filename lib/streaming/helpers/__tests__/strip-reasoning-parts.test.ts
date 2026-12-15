@@ -85,6 +85,11 @@ describe('needsReasoningStrip', () => {
     expect(needsReasoningStrip('gateway:zai/glm-5.3-flash')).toBe(true)
   })
 
+  it('strips for direct Anthropic models (thinking is prefix-bound)', () => {
+    expect(needsReasoningStrip('anthropic:claude-opus-5-5')).toBe(true)
+    expect(needsReasoningStrip('anthropic:claude-haiku-5-5')).toBe(true)
+  })
+
   it('leaves reasoning intact for every other model', () => {
     expect(needsReasoningStrip('gateway:google/gemini-3-flash')).toBe(false)
     expect(needsReasoningStrip('openrouter:anthropic/claude-sonnet-4')).toBe(

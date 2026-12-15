@@ -12,7 +12,7 @@ This leaf covers local environment setup and implementation details for guest ch
    - **Note:** This project uses a custom port range (**4432x**) to avoid conflicts with other Supabase projects.
 3. Fill required variables in `.env.local`:
    - `DATABASE_URL=postgresql://postgres:postgres@localhost:44322/postgres`
-   - `OPENROUTER_API_KEY=[YOUR_OPENROUTER_KEY]`
+   - `ANTHROPIC_API_KEY=[YOUR_ANTHROPIC_KEY]`
    - `BRAVE_SEARCH_API_KEY=[YOUR_BRAVE_SEARCH_KEY]` (or another `SEARCH_API` provider)
    - `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:44321`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY=[YOUR_SUPABASE_ANON_KEY]`

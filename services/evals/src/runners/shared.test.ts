@@ -3,9 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mockProvider = vi.hoisted(() => vi.fn())
 const mockCreateOpenRouter = vi.hoisted(() => vi.fn(() => mockProvider))
+const mockAnthropicProvider = vi.hoisted(() => vi.fn())
+const mockCreateAnthropic = vi.hoisted(() => vi.fn(() => mockAnthropicProvider))
 const mockConfig = vi.hoisted(() => ({
   phoenixHost: 'http://phoenix',
   phoenixPublicUrl: 'https://phoenix.example.com',
+  judgeProvider: 'openrouter' as 'openrouter' | 'anthropic',
+  judgeEffort: 'low' as const,
   judgeModel: 'google/gemini-3.1-flash-lite-preview',
   judgeBaseUrl: 'https://openrouter.ai/api/v1',
   judgeApiKey: 'openrouter-key',
@@ -25,6 +29,10 @@ const mockConfig = vi.hoisted(() => ({
 
 vi.mock('@openrouter/ai-sdk-provider', () => ({
   createOpenRouter: mockCreateOpenRouter
+}))
+
+vi.mock('@ai-sdk/anthropic', () => ({
+  createAnthropic: mockCreateAnthropic
 }))
 
 vi.mock('../judge-config', () => ({
@@ -459,6 +467,11 @@ describe('createJudgeModel', () => {
     mockProvider.mockReset()
     mockCreateOpenRouter.mockReturnValue(mockProvider)
     mockProvider.mockReturnValue({ id: 'judge-model' })
+    mockCreateAnthropic.mockClear()
+    mockAnthropicProvider.mockReset()
+    mockAnthropicProvider.mockReturnValue({ id: 'anthropic-judge-model' })
+    mockConfig.judgeProvider = 'openrouter'
+    mockConfig.judgeModel = 'google/gemini-3.1-flash-lite-preview'
     mockConfig.judgeBaseUrl = 'https://openrouter.ai/api/v1'
     mockConfig.judgeApiKey = 'openrouter-key'
     mockConfig.judgeReasoningEnabled = false
@@ -509,6 +522,23 @@ describe('createJudgeModel', () => {
     expect(mockProvider).toHaveBeenCalledWith(
       'google/gemini-3.1-flash-lite-preview'
     )
+  })
+
+  it('constructs the Anthropic judge without the OpenRouter provider', async () => {
+    mockConfig.judgeProvider = 'anthropic'
+    mockConfig.judgeModel = 'claude-sonnet-5-5'
+    mockConfig.judgeBaseUrl = undefined as unknown as string
+    mockConfig.judgeApiKey = 'anthropic-key'
+
+    const { createJudgeModel } = await import('./shared')
+
+    createJudgeModel()
+
+    expect(mockCreateOpenRouter).not.toHaveBeenCalled()
+    expect(mockCreateAnthropic).toHaveBeenCalledWith({
+      apiKey: 'anthropic-key'
+    })
+    expect(mockAnthropicProvider).toHaveBeenCalledWith('claude-sonnet-5-5')
   })
 })
 

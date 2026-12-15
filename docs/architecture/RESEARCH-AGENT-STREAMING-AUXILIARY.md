@@ -77,9 +77,9 @@ Beyond the main research agent, two auxiliary LLM calls run as part of the pipel
 
 Generates a 3-5 word chat title from the user's first message. Runs in parallel with the main agent stream for new chats only.
 
-- Uses `generateText` (non-streaming) with the same model as the research agent
+- Uses `generateText` (non-streaming) with the small-task model from `getRelatedQuestionsModel()` (default: Claude Haiku 5.5)
 - System prompt: requests 3-5 word titles with no prefixes or quotes
-- Pins `providerOptions.openrouter.reasoning: { effort: 'low', exclude: true }` — a title never benefits from reasoning, and GLM-5.3 cannot disable it
+- Passes that model's configured `providerOptions`, which turn thinking off for Haiku — a title never benefits from reasoning
 - Fallback chain: empty result -> first 75 chars of user message -> `'New Chat'`
 - Abort-safe: catches `AbortError` and `ResponseAborted` gracefully
 
@@ -90,7 +90,7 @@ Generates a 3-5 word chat title from the user's first message. Runs in parallel 
 Generates 3 concise follow-up questions after the main agent completes. Streams results incrementally.
 
 - Uses `streamText` with `Output.array` for structured output
-- Model: configured via `getRelatedQuestionsModel()` (default: GLM-5.3 Flash)
+- Model: configured via `getRelatedQuestionsModel()` (default: Claude Haiku 5.5)
 - Receives the last user message + all response messages as context
 - Validated against `relatedQuestionSchema` (Zod)
 - Questions must be 10-12 words max, unique angles, in the user's language

@@ -209,7 +209,8 @@ describe('selectModel', () => {
     })
   })
 
-  it('exposes the hardcoded DEFAULT_MODEL fallback as GLM-5.3 Flash', () => {
-    expect(DEFAULT_MODEL.id).toBe('z-ai/glm-5.3-flash')
+  it('exposes the hardcoded DEFAULT_MODEL fallback as Claude Opus 5.5', () => {
+    expect(DEFAULT_MODEL.id).toBe('claude-opus-5-5')
+    expect(DEFAULT_MODEL.providerId).toBe('anthropic')
   })
 })

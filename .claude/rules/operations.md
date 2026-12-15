@@ -11,13 +11,13 @@ Offline LLM-judge evaluation pipeline running as a Railway cron service every Mo
 - Pushes results to Phoenix as experiments **and** persists aggregate rows to `eval_summaries` plus per-case diagnostics to `eval_case_results`, which power the admin `/admin/evals` dashboard across Test Suite, Production Evals, and Regression Tests
 - Five distinct, log-greppable failure labels, each pointing at a different system:
 
-  | Label                 | Meaning                                                                                 | Where to look                        |
-  | --------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ |
-  | `PHOENIX UNAVAILABLE` | Phoenix HTTP layer down; experiment never created                                       | Phoenix service / network            |
-  | `DB WRITE FAILED`     | Experiment created; Postgres summary write failed                                       | Supabase connectivity / RLS role     |
-  | `JUDGE UNAVAILABLE`   | >10% of judge calls errored; run failed as judge-degraded, **not** a product regression | OpenRouter credits / provider status |
-  | `NO TRAFFIC`          | Zero chats in the lookback window; suite skipped gracefully (exit 0)                    | Nothing — this is healthy            |
-  | `SMOKE FAILED`        | Smoke auth failed, or 0/N smoke chats succeeded                                         | App deployment / auth                |
+  | Label                 | Meaning                                                                                 | Where to look                           |
+  | --------------------- | --------------------------------------------------------------------------------------- | --------------------------------------- |
+  | `PHOENIX UNAVAILABLE` | Phoenix HTTP layer down; experiment never created                                       | Phoenix service / network               |
+  | `DB WRITE FAILED`     | Experiment created; Postgres summary write failed                                       | Supabase connectivity / RLS role        |
+  | `JUDGE UNAVAILABLE`   | >10% of judge calls errored; run failed as judge-degraded, **not** a product regression | Anthropic API credits / provider status |
+  | `NO TRAFFIC`          | Zero chats in the lookback window; suite skipped gracefully (exit 0)                    | Nothing — this is healthy               |
+  | `SMOKE FAILED`        | Smoke auth failed, or 0/N smoke chats succeeded                                         | App deployment / auth                   |
 
   Threshold-gating errors still throw even if the DB write fails.
 
@@ -31,7 +31,7 @@ Offline LLM-judge evaluation pipeline running as a Railway cron service every Mo
 - `railway logs -s polymorph-evals -n 50` — last 50 evals cron log lines
 - `railway logs -s polymorph-evals --filter "DB WRITE FAILED"` — grep for dashboard-write failures (Phoenix succeeded, Postgres write failed)
 - `railway logs -s polymorph-evals --filter "PHOENIX UNAVAILABLE"` — grep for Phoenix HTTP-layer failures (experiment never created; suite never reached DB write)
-- `railway logs -s polymorph-evals --filter "JUDGE UNAVAILABLE"` — judge-degraded run (OpenRouter credits/provider), NOT a product regression
+- `railway logs -s polymorph-evals --filter "JUDGE UNAVAILABLE"` — judge-degraded run (Anthropic API credits/provider), NOT a product regression
 - `railway logs -s polymorph-evals --filter "NO TRAFFIC"` — healthy skip: no chats in the lookback window
 - `railway logs -s polymorph-evals --filter "SMOKE FAILED"` — smoke auth failed or zero smoke chats succeeded
 - `railway variable list -s phoenix` — list Phoenix env vars

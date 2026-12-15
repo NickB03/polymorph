@@ -85,17 +85,40 @@ describe('createConfig', () => {
     expect(config.evalRunMode).toBe('capability')
   })
 
-  it('defaults judgeModel to google/gemini-3.1-flash-lite-preview', async () => {
+  it('defaults to the Anthropic judge on claude-sonnet-5-5 at low effort', async () => {
     vi.stubEnv('DATABASE_URL', 'postgresql://db')
     vi.stubEnv('PHOENIX_HOST', 'http://phoenix')
     vi.stubEnv('PHOENIX_API_KEY', 'phoenix-key')
     vi.stubEnv('EVAL_RUNNER_URL', 'https://app.example.com')
     vi.stubEnv('EVAL_RUNNER_SECRET', 'secret')
+    vi.stubEnv('ANTHROPIC_API_KEY', 'anthropic-key')
 
     const { createConfig } = await import('./config')
     const config = createConfig()
 
+    expect(config.judgeProvider).toBe('anthropic')
+    expect(config.judgeModel).toBe('claude-sonnet-5-5')
+    expect(config.judgeBaseUrl).toBeUndefined()
+    expect(config.judgeApiKey).toBe('anthropic-key')
+    expect(config.judgeEffort).toBe('low')
+  })
+
+  it('keeps the OpenRouter judge defaults when JUDGE_PROVIDER=openrouter', async () => {
+    vi.stubEnv('DATABASE_URL', 'postgresql://db')
+    vi.stubEnv('PHOENIX_HOST', 'http://phoenix')
+    vi.stubEnv('PHOENIX_API_KEY', 'phoenix-key')
+    vi.stubEnv('EVAL_RUNNER_URL', 'https://app.example.com')
+    vi.stubEnv('EVAL_RUNNER_SECRET', 'secret')
+    vi.stubEnv('JUDGE_PROVIDER', 'openrouter')
+    vi.stubEnv('ANTHROPIC_API_KEY', 'anthropic-key')
+
+    const { createConfig } = await import('./config')
+    const config = createConfig()
+
+    expect(config.judgeProvider).toBe('openrouter')
     expect(config.judgeModel).toBe('google/gemini-3.1-flash-lite-preview')
+    expect(config.judgeBaseUrl).toBe('https://openrouter.ai/api/v1')
+    expect(config.judgeApiKey).toBeUndefined()
   })
 
   it('defaults traffic-monitor settings for low-volume usage', async () => {
@@ -347,6 +370,16 @@ describe('fail-fast validation', () => {
     const { createConfig } = await import('./config')
     return createConfig
   }
+
+  it('throws on unknown JUDGE_EFFORT', async () => {
+    const createConfig = await importCreateConfig()
+    expect(() =>
+      createConfig(
+        { ...baseEnv, JUDGE_EFFORT: 'extreme' },
+        { validateRunnerSettings: false }
+      )
+    ).toThrow(/Invalid JUDGE_EFFORT/)
+  })
 
   it('throws on unknown EVAL_RUN_MODE', async () => {
     const createConfig = await importCreateConfig()

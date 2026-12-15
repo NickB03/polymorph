@@ -52,8 +52,8 @@ Open `.env.local` and set the variables for the default local path:
 DATABASE_URL=postgresql://postgres:postgres@localhost:44322/postgres
 DATABASE_SSL_DISABLED=true
 
-# AI -- OpenRouter (powers the default shipped text models)
-OPENROUTER_API_KEY=your_openrouter_key
+# AI -- Anthropic (powers the default shipped text models)
+ANTHROPIC_API_KEY=your_anthropic_key
 # Optional: Vercel AI Gateway powers image generation
 # AI_GATEWAY_API_KEY=your_vercel_gateway_key
 # Search -- Brave (default primary search provider)
@@ -104,7 +104,7 @@ Here's the flow your search triggered:
 2. **Chat agent** (`lib/agents/chat/factory.ts` via the registry in `lib/agents/chat/registry.ts`) received the query and selected tools — one of three agents (`search`, `research`, or `build`) based on the requested mode
 3. **Search tool** called Brave (or your configured provider) to find relevant web pages
 4. **Fetch tool** extracted content from top results
-5. **LLM** (GLM-5.3 via OpenRouter by default) synthesized an answer with citations
+5. **LLM** (Claude Opus 5.5 via the Anthropic API by default) synthesized an answer with citations
 6. **Streaming** sent message parts back to the browser incrementally
 7. **Generative UI** rendered each part as an interactive component
 

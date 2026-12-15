@@ -197,6 +197,9 @@ export async function generateTrendingSuggestions(): Promise<TrendingSuggestions
     model: getModel(modelId),
     output: Output.object({ schema: trendingSuggestionsSchema }),
     system: SYSTEM_PROMPT,
+    // Set explicitly: the provider SDK doesn't know every current model's
+    // output limit and warns when it has to guess.
+    maxOutputTokens: 8192,
     ...(suggestionsModel.providerOptions && {
       providerOptions: suggestionsModel.providerOptions
     }),

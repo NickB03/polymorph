@@ -1,13 +1,31 @@
+import { createAnthropic } from '@ai-sdk/anthropic'
 import { createOpenRouter } from '@openrouter/ai-sdk-provider'
 import type { LanguageModel, LanguageModelMiddleware } from 'ai'
 import { defaultSettingsMiddleware, wrapLanguageModel } from 'ai'
 
-import { createJudgeConfig } from './judge-config'
+import { createJudgeConfig, type JudgeConfig } from './judge-config'
 
 export const JUDGE_DEFAULT_SETTINGS = {
   temperature: 0,
   topP: 1
 } as const
+
+// Current Claude models reject non-default sampling parameters, so the
+// Anthropic judge sends none and steers thinking depth with effort instead.
+// `fallbacks: 'default'` lets the API retry a safety-classifier refusal on
+// another model rather than failing the judge call (the safety and refusal
+// evaluators deliberately judge borderline content).
+export function anthropicJudgeProviderOptions(
+  judgeConfig: Pick<JudgeConfig, 'judgeEffort'>
+) {
+  return {
+    anthropic: {
+      thinking: { type: 'adaptive' as const },
+      effort: judgeConfig.judgeEffort,
+      fallbacks: 'default' as const
+    }
+  }
+}
 
 // `LanguageModel` is `string | LanguageModelV3 | LanguageModelV2`, but
 // `wrapLanguageModel` only accepts `LanguageModelV3`. Narrow via `unknown` so
@@ -39,19 +57,36 @@ const paramLoggerMiddleware: LanguageModelMiddleware = {
   }
 }
 
-export function applyJudgeDefaults(model: LanguageModel): LanguageModel {
+export function applyJudgeDefaults(
+  model: LanguageModel,
+  settings: Parameters<
+    typeof defaultSettingsMiddleware
+  >[0]['settings'] = JUDGE_DEFAULT_SETTINGS
+): LanguageModel {
   const withLogger = wrapLanguageModel({
     model: model as unknown as WrappableModel,
     middleware: paramLoggerMiddleware
   })
   return wrapLanguageModel({
     model: withLogger,
-    middleware: defaultSettingsMiddleware({ settings: JUDGE_DEFAULT_SETTINGS })
+    middleware: defaultSettingsMiddleware({ settings })
   }) as unknown as LanguageModel
 }
 
 export function createJudgeModel(): LanguageModel {
   const judgeConfig = createJudgeConfig()
+
+  if (judgeConfig.judgeProvider === 'anthropic') {
+    const provider = createAnthropic({
+      ...(judgeConfig.judgeBaseUrl && { baseURL: judgeConfig.judgeBaseUrl }),
+      ...(judgeConfig.judgeApiKey && { apiKey: judgeConfig.judgeApiKey })
+    })
+    return applyJudgeDefaults(
+      provider(judgeConfig.judgeModel) as unknown as LanguageModel,
+      { providerOptions: anthropicJudgeProviderOptions(judgeConfig) }
+    )
+  }
+
   const provider = createOpenRouter({
     ...(judgeConfig.judgeBaseUrl && { baseURL: judgeConfig.judgeBaseUrl }),
     ...(judgeConfig.judgeApiKey && { apiKey: judgeConfig.judgeApiKey })

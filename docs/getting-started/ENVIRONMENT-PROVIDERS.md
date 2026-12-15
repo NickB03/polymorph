@@ -24,10 +24,10 @@ When using SearXNG, the following optional tuning variables are read by `lib/too
 
 ## AI provider options (Direct)
 
-- `OPENROUTER_API_KEY` (default text model provider)
+- `ANTHROPIC_API_KEY` (default text model provider)
 - `AI_GATEWAY_API_KEY` (image generation via Vercel AI Gateway)
 - `OPENAI_API_KEY`
-- `ANTHROPIC_API_KEY`
+- `OPENROUTER_API_KEY`
 - `GOOGLE_GENERATIVE_AI_API_KEY`
 - `OPENAI_COMPATIBLE_API_KEY` + `OPENAI_COMPATIBLE_API_BASE_URL` (any OpenAI-compatible API)
 - `OLLAMA_BASE_URL`

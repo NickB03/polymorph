@@ -4,92 +4,98 @@
     "byMode": {
       "chat": {
         "speed": {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "GLM-5.3 Flash",
-          "provider": "Z.ai",
-          "providerId": "openrouter",
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "provider": "Anthropic",
+          "providerId": "anthropic",
           "providerOptions": {
-            "openrouter": {
-              "reasoning": { "enabled": true, "effort": "low" }
+            "anthropic": {
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "effort": "low",
+              "fallbacks": "default"
             }
           }
         },
         "quality": {
-          "id": "z-ai/glm-5.3",
-          "name": "GLM-5.3",
-          "provider": "Z.ai",
-          "providerId": "openrouter",
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "provider": "Anthropic",
+          "providerId": "anthropic",
           "providerOptions": {
-            "openrouter": {
-              "reasoning": { "enabled": true, "effort": "high" }
+            "anthropic": {
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "effort": "medium",
+              "fallbacks": "default"
             }
           }
         }
       },
       "research": {
         "speed": {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "GLM-5.3 Flash",
-          "provider": "Z.ai",
-          "providerId": "openrouter",
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "provider": "Anthropic",
+          "providerId": "anthropic",
           "providerOptions": {
-            "openrouter": {
-              "reasoning": { "enabled": true, "effort": "low" }
+            "anthropic": {
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "effort": "low",
+              "fallbacks": "default"
             }
           }
         },
         "quality": {
-          "id": "z-ai/glm-5.3",
-          "name": "GLM-5.3",
-          "provider": "Z.ai",
-          "providerId": "openrouter",
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "provider": "Anthropic",
+          "providerId": "anthropic",
           "providerOptions": {
-            "openrouter": {
-              "reasoning": { "enabled": true, "effort": "high" }
+            "anthropic": {
+              "thinking": {
+                "type": "adaptive",
+                "display": "summarized"
+              },
+              "effort": "medium",
+              "fallbacks": "default"
             }
           }
         }
       }
     },
     "relatedQuestions": {
-      "id": "z-ai/glm-5.3-flash",
-      "name": "GLM-5.3 Flash",
-      "provider": "Z.ai",
-      "providerId": "openrouter",
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "providerId": "anthropic",
       "providerOptions": {
-        "openrouter": {
-          "reasoning": { "effort": "low", "exclude": true },
-          "provider": {
-            "only": [
-              "together",
-              "fireworks",
-              "baseten",
-              "parasail",
-              "cloudflare",
-              "friendli"
-            ]
-          }
+        "anthropic": {
+          "thinking": {
+            "type": "disabled"
+          },
+          "effort": "low"
         }
       }
     },
     "trendingSuggestions": {
-      "id": "z-ai/glm-5.3-flash",
-      "name": "GLM-5.3 Flash",
-      "provider": "Z.ai",
-      "providerId": "openrouter",
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "providerId": "anthropic",
       "providerOptions": {
-        "openrouter": {
-          "reasoning": { "effort": "low", "exclude": true },
-          "provider": {
-            "only": [
-              "together",
-              "fireworks",
-              "baseten",
-              "parasail",
-              "cloudflare",
-              "friendli"
-            ]
-          }
+        "anthropic": {
+          "thinking": {
+            "type": "disabled"
+          },
+          "effort": "low"
         }
       }
     }

@@ -23,7 +23,7 @@ npx supabase start
 ```bash
 DATABASE_URL=postgresql://postgres:postgres@localhost:44322/postgres
 DATABASE_SSL_DISABLED=true
-OPENROUTER_API_KEY=your_openrouter_key
+ANTHROPIC_API_KEY=your_anthropic_key
 BRAVE_SEARCH_API_KEY=your_brave_key
 ```
 

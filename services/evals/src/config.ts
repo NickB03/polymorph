@@ -1,6 +1,8 @@
 import { DEFAULT_EVAL_RUNNER_TIMEOUT_MS } from './eval-runner-client'
 import {
   createJudgeConfig,
+  type JudgeEffort,
+  type JudgeProvider,
   requirePositiveInt,
   validBool,
   validPositiveInt
@@ -15,11 +17,13 @@ export interface EvalsConfig {
   phoenixHost: string
   phoenixPublicUrl: string
   phoenixApiKey: string
+  judgeProvider: JudgeProvider
   judgeModel: string
   judgeBaseUrl?: string
   judgeApiKey?: string
   judgeReasoningEnabled: boolean
   judgeReasoningMaxTokens: number
+  judgeEffort: JudgeEffort
   sampleSize: number
   lookbackHours: number
   databaseSslDisabled: boolean

@@ -22,7 +22,7 @@ flowchart TD
     Enabled{"Provider enabled?<br/>(API key present)"}
     Return["Return model"]
     Next["Next candidate"]
-    Default["Return DEFAULT_MODEL<br/>(GLM-5.3 Flash via OpenRouter)"]
+    Default["Return DEFAULT_MODEL<br/>(Claude Opus 5.5 via Anthropic)"]
 
     Start --> ReadType --> ReadMode --> BuildOrder --> Loop
     Loop --> LoadJSON --> Found
@@ -37,12 +37,12 @@ flowchart TD
 
 From `config/models/default.json`:
 
-| Mode     | Type    | Model                | Provider   |
-| -------- | ------- | -------------------- | ---------- |
-| Chat     | Speed   | `z-ai/glm-5.3-flash` | OpenRouter |
-| Chat     | Quality | `z-ai/glm-5.3`       | OpenRouter |
-| Research | Speed   | `z-ai/glm-5.3-flash` | OpenRouter |
-| Research | Quality | `z-ai/glm-5.3`       | OpenRouter |
+| Mode     | Type    | Model                             | Provider  |
+| -------- | ------- | --------------------------------- | --------- |
+| Chat     | Speed   | `claude-opus-5-5` (effort low)    | Anthropic |
+| Chat     | Quality | `claude-opus-5-5` (effort medium) | Anthropic |
+| Research | Speed   | `claude-opus-5-5` (effort low)    | Anthropic |
+| Research | Quality | `claude-opus-5-5` (effort medium) | Anthropic |
 
 ### Provider Registry
 
