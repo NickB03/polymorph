@@ -62,9 +62,26 @@ export function validBool(raw: string | undefined, fallback: boolean): boolean {
   return raw === 'true'
 }
 
-export function parseJudgeProvider(raw: string | undefined): JudgeProvider {
+function baseUrlHost(raw: string | undefined): string | undefined {
   const value = raw?.trim()
-  if (!value) return 'anthropic'
+  if (!value) return undefined
+  try {
+    return new URL(value).host
+  } catch {
+    return undefined
+  }
+}
+
+// With JUDGE_PROVIDER unset, an OpenRouter JUDGE_BASE_URL keeps the judge on
+// OpenRouter, so an env written for the old judge keeps working until it is
+// switched over.
+export function resolveJudgeProvider(env: NodeJS.ProcessEnv): JudgeProvider {
+  const value = env.JUDGE_PROVIDER?.trim()
+  if (!value) {
+    return baseUrlHost(env.JUDGE_BASE_URL) === 'openrouter.ai'
+      ? 'openrouter'
+      : 'anthropic'
+  }
   if (value === 'anthropic' || value === 'openrouter') return value
   throw new Error(
     `Invalid JUDGE_PROVIDER: "${value}". Valid providers: anthropic, openrouter`
@@ -98,7 +115,7 @@ function resolveJudgeApiKey(
 export function validateJudgeCredentials(
   env: NodeJS.ProcessEnv = process.env
 ): void {
-  const provider = parseJudgeProvider(env.JUDGE_PROVIDER)
+  const provider = resolveJudgeProvider(env)
   parseJudgeEffort(env.JUDGE_EFFORT)
 
   if (!resolveJudgeApiKey(provider, env)) {
@@ -125,12 +142,20 @@ export function validateJudgeCredentials(
       )
     }
   }
+
+  // OpenRouter model ids look like "vendor/model"; Anthropic ids never do.
+  const model = env.JUDGE_MODEL?.trim()
+  if (provider === 'anthropic' && model?.includes('/')) {
+    throw new Error(
+      `JUDGE_MODEL "${model}" is an OpenRouter model id but the judge is on Anthropic. Unset JUDGE_MODEL or set it to an Anthropic model id.`
+    )
+  }
 }
 
 export function createJudgeConfig(
   env: NodeJS.ProcessEnv = process.env
 ): JudgeConfig {
-  const judgeProvider = parseJudgeProvider(env.JUDGE_PROVIDER)
+  const judgeProvider = resolveJudgeProvider(env)
   const baseUrl = env.JUDGE_BASE_URL?.trim()
   return {
     judgeProvider,

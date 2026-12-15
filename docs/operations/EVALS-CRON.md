@@ -83,7 +83,7 @@ The `services/evals/` directory contains a scheduled evaluation pipeline:
 | `PHOENIX_API_KEY`               | Phoenix System API key                                                                                            |
 | `JUDGE_API_KEY`                 | Optional judge key; falls back to `ANTHROPIC_API_KEY`. One of the two is required by startup validation           |
 | `ANTHROPIC_API_KEY`             | Anthropic API key used by the judge when `JUDGE_API_KEY` is unset                                                 |
-| `JUDGE_PROVIDER`                | `anthropic` (default) or `openrouter`                                                                             |
+| `JUDGE_PROVIDER`                | `anthropic` (default) or `openrouter`; when unset, an OpenRouter `JUDGE_BASE_URL` keeps the judge on `openrouter` |
 | `JUDGE_EFFORT`                  | `low` (default); Anthropic judge effort (`low`, `medium`, `high`, `xhigh`, `max`)                                 |
 | `JUDGE_BASE_URL`                | unset for Anthropic; `https://openrouter.ai/api/v1` (default) when `JUDGE_PROVIDER=openrouter`                    |
 | `JUDGE_MODEL`                   | `claude-sonnet-5-5` (Anthropic default); `google/gemini-3.1-flash-lite-preview` (OpenRouter default)              |
