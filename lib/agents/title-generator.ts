@@ -47,6 +47,9 @@ export async function generateChatTitle({
       system: systemPrompt,
       prompt: userMessageContent,
       abortSignal,
+      // Set explicitly: the provider SDK doesn't know every current model's
+      // output limit and warns when it has to guess.
+      maxOutputTokens: 256,
       // Titles never benefit from reasoning; the configured small-task model
       // carries the provider options that turn it down or off.
       ...(titleModel.providerOptions && {
