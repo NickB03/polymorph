@@ -47201,15 +47201,6 @@
       "community": 75
     },
     {
-      "id": "src_judge_config_parsejudgeprovider",
-      "label": "parseJudgeProvider()",
-      "file_type": "code",
-      "source_file": "services/evals/src/judge-config.ts",
-      "source_location": "L65",
-      "_origin": "ast",
-      "community": 75
-    },
-    {
       "id": "src_judge_config_parsejudgeeffort",
       "label": "parseJudgeEffort()",
       "file_type": "code",
@@ -47253,6 +47244,24 @@
       "source_location": "L7",
       "_origin": "ast",
       "community": 138
+    },
+    {
+      "id": "src_judge_config_baseurlhost",
+      "label": "baseUrlHost()",
+      "file_type": "code",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L65",
+      "_origin": "ast",
+      "community": 75
+    },
+    {
+      "id": "src_judge_config_resolvejudgeprovider",
+      "label": "resolveJudgeProvider()",
+      "file_type": "code",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L78",
+      "_origin": "ast",
+      "community": 75
     }
   ],
   "links": [
@@ -150683,16 +150692,6 @@
     },
     {
       "source": "src_judge_config",
-      "target": "src_judge_config_parsejudgeprovider",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "services/evals/src/judge-config.ts",
-      "source_location": "L65",
-      "weight": 1.0,
-      "confidence_score": 1.0
-    },
-    {
-      "source": "src_judge_config",
       "target": "src_judge_config_parsejudgeeffort",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -150708,17 +150707,6 @@
       "confidence": "EXTRACTED",
       "source_file": "services/evals/src/judge-config.ts",
       "source_location": "L87",
-      "weight": 1.0,
-      "confidence_score": 1.0
-    },
-    {
-      "source": "src_judge_config_validatejudgecredentials",
-      "target": "src_judge_config_parsejudgeprovider",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "services/evals/src/judge-config.ts",
-      "source_location": "L101",
       "weight": 1.0,
       "confidence_score": 1.0
     },
@@ -150741,17 +150729,6 @@
       "confidence": "EXTRACTED",
       "source_file": "services/evals/src/judge-config.ts",
       "source_location": "L104",
-      "weight": 1.0,
-      "confidence_score": 1.0
-    },
-    {
-      "source": "src_judge_config_createjudgeconfig",
-      "target": "src_judge_config_parsejudgeprovider",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "services/evals/src/judge-config.ts",
-      "source_location": "L133",
       "weight": 1.0,
       "confidence_score": 1.0
     },
@@ -150861,6 +150838,59 @@
       "source_file": "services/evals/src/runners/shared.ts",
       "source_location": "L271",
       "weight": 1.0
+    },
+    {
+      "source": "src_judge_config",
+      "target": "src_judge_config_baseurlhost",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "src_judge_config",
+      "target": "src_judge_config_resolvejudgeprovider",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "src_judge_config_resolvejudgeprovider",
+      "target": "src_judge_config_baseurlhost",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "src_judge_config_validatejudgecredentials",
+      "target": "src_judge_config_resolvejudgeprovider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L118",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "src_judge_config_createjudgeconfig",
+      "target": "src_judge_config_resolvejudgeprovider",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "services/evals/src/judge-config.ts",
+      "source_location": "L158",
+      "weight": 1.0,
+      "confidence_score": 1.0
     }
   ]
 }
