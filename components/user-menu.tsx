@@ -11,15 +11,12 @@ import {
   MessageSquare,
   Palette,
   Shield,
-  Trash2,
-  Wrench
+  Trash2
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { clearChats } from '@/lib/actions/chat-actions'
 import { createClient } from '@/lib/supabase/client'
-
-import { useUnderTheHood } from '@/hooks/use-under-the-hood'
 
 import {
   AlertDialog,
@@ -49,7 +46,7 @@ import { Button } from './ui/button'
 import { Spinner } from './ui/spinner'
 import { ExternalLinkItems } from './external-link-items'
 import { ThemeMenuItems } from './theme-menu-items'
-import { UnderTheHoodSwitch } from './under-the-hood-switch'
+import { UnderTheHoodMenuItem } from './under-the-hood-menu-item'
 
 interface UserMenuProps {
   user: User
@@ -67,7 +64,6 @@ export default function UserMenu({
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [isClearAlertOpen, setIsClearAlertOpen] = useState(false)
-  const underTheHood = useUnderTheHood()
 
   const handleClearHistory = useCallback(() => {
     startTransition(async () => {
@@ -163,21 +159,7 @@ export default function UserMenu({
             <ExternalLinkItems />
           </DropdownMenuSubContent>
         </DropdownMenuSub>
-        <DropdownMenuItem
-          onSelect={event => {
-            // Keep the menu open. Selecting the row (Enter, Space or a click
-            // beside the switch) toggles the setting.
-            event.preventDefault()
-            underTheHood.setEnabled(!underTheHood.enabled)
-          }}
-        >
-          <Wrench className="mr-2 h-4 w-4" />
-          {/* why: the switch and its label toggle on their own, so their
-              clicks must not also reach the row's onSelect (double toggle). */}
-          <div className="flex-1" onClick={event => event.stopPropagation()}>
-            <UnderTheHoodSwitch />
-          </div>
-        </DropdownMenuItem>
+        <UnderTheHoodMenuItem />
         {onFeedbackClick ? (
           <DropdownMenuItem onClick={onFeedbackClick}>
             <MessageSquare className="mr-2 h-4 w-4" />
