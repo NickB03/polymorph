@@ -8275,16 +8275,6 @@
       "id": "components_render_message_test"
     },
     {
-      "label": "{ mockResearchProcessSection }",
-      "file_type": "code",
-      "source_file": "components/render-message.test.tsx",
-      "source_location": "L8",
-      "_origin": "ast",
-      "community": 2,
-      "norm_label": "{ mockresearchprocesssection }",
-      "id": "components_render_message_test_mockresearchprocesssection"
-    },
-    {
       "label": "render-message.tsx",
       "file_type": "code",
       "source_file": "components/render-message.tsx",
@@ -47262,6 +47252,1482 @@
       "source_location": "L78",
       "_origin": "ast",
       "community": 75
+    },
+    {
+      "id": "activity_activity_context_test",
+      "label": "activity-context.test.ts",
+      "file_type": "code",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_context_test_lead",
+      "label": "lead",
+      "file_type": "code",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_context_test_sub",
+      "label": "sub",
+      "file_type": "code",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_context_test_basestate",
+      "label": "baseState",
+      "file_type": "code",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_panel_test",
+      "label": "activity-panel.test.tsx",
+      "file_type": "code",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_panel_test_selectnode",
+      "label": "selectNode",
+      "file_type": "code",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_activity_panel_test_runnodes",
+      "label": "runNodes",
+      "file_type": "code",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_test",
+      "label": "run-tree.test.tsx",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_test_nodes",
+      "label": "nodes",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_test_rowfor",
+      "label": "rowFor()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree",
+      "label": "run-tree.tsx",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_runtreeprops",
+      "label": "RunTreeProps",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_kind_label",
+      "label": "KIND_LABEL",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_status_phase",
+      "label": "STATUS_PHASE",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_formatduration",
+      "label": "formatDuration()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_getduration",
+      "label": "getDuration()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_groupbyparent",
+      "label": "groupByParent()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_runtree",
+      "label": "RunTree()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L68",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_runtreerowprops",
+      "label": "RunTreeRowProps",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L110",
+      "_origin": "ast"
+    },
+    {
+      "id": "activity_run_tree_runtreerow",
+      "label": "RunTreeRow()",
+      "file_type": "code",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L118",
+      "_origin": "ast"
+    },
+    {
+      "id": "canvas_canvas_context_useoptionalcanvas",
+      "label": "useOptionalCanvas()",
+      "file_type": "code",
+      "source_file": "components/canvas/canvas-context.tsx",
+      "source_location": "L562",
+      "_origin": "ast",
+      "community": 8
+    },
+    {
+      "id": "components_message_actions_test",
+      "label": "message-actions.test.tsx",
+      "file_type": "code",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_message_actions_test_renderactions",
+      "label": "renderActions()",
+      "file_type": "code",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_message_actions_test_querytracelink",
+      "label": "queryTraceLink()",
+      "file_type": "code",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_render_message_test_mockresearchprocesssection_mockresearchplan",
+      "label": "{ mockResearchProcessSection, mockResearchPlan }",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L16",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_subagentpart",
+      "label": "subagentPart()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L1975",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_todowritepart",
+      "label": "todoWritePart()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2003",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_renderassistant",
+      "label": "renderAssistant()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2019",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_lastresearchplanprops",
+      "label": "lastResearchPlanProps()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2041",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_activityprobe",
+      "label": "ActivityProbe()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2215",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_runnode",
+      "label": "runNode()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2233",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_render_message_test_renderinactivity",
+      "label": "renderInActivity()",
+      "file_type": "code",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2243",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test",
+      "label": "run-tree-linked-status-line.test.tsx",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_subagentpart",
+      "label": "subagentPart()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_latesttree",
+      "label": "latestTree",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_activityprobe",
+      "label": "ActivityProbe()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_canvasprobe",
+      "label": "CanvasProbe()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_renderline",
+      "label": "renderLine()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L75",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_test_probe",
+      "label": "probe()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line",
+      "label": "run-tree-linked-status-line.tsx",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "label": "RunTreeLinkedStatusLine()",
+      "file_type": "code",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test",
+      "label": "subagent-status-line.test.tsx",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_searchpart",
+      "label": "searchPart()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_fetchpart",
+      "label": "fetchPart()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_failedfetchpart",
+      "label": "failedFetchPart()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_subagentmessage",
+      "label": "subagentMessage()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_makepart",
+      "label": "makePart()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_test_finishedoutput",
+      "label": "finishedOutput",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L62",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line",
+      "label": "subagent-status-line.tsx",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_subagentstatuslineprops",
+      "label": "SubagentStatusLineProps",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_phase",
+      "label": "Phase",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_countsourcesread",
+      "label": "countSourcesRead()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_getparts",
+      "label": "getParts()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_isfinishedsourcestep",
+      "label": "isFinishedSourceStep()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_getphase",
+      "label": "getPhase()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_getnestedsteps",
+      "label": "getNestedSteps()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_getsummary",
+      "label": "getSummary()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L70",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_gettask",
+      "label": "getTask()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L76",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_getstatustext",
+      "label": "getStatusText()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L81",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_formatsources",
+      "label": "formatSources()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L94",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_subagentstatusline",
+      "label": "SubagentStatusLine()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L98",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_subagent_status_line_phaseicon",
+      "label": "PhaseIcon()",
+      "file_type": "code",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L217",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_test",
+      "label": "under-the-hood-menu-item.test.tsx",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_test_renderopenmenu",
+      "label": "renderOpenMenu()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_test_pointerclick",
+      "label": "pointerClick()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_test_countwrite",
+      "label": "countWrite()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_test_expectonceonandmenuopen",
+      "label": "expectOnceOnAndMenuOpen()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item",
+      "label": "under-the-hood-menu-item.tsx",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "label": "UnderTheHoodMenuItem()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_switch",
+      "label": "under-the-hood-switch.tsx",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_under_the_hood_switch_underthehoodswitch",
+      "label": "UnderTheHoodSwitch()",
+      "file_type": "code",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_activity_feed_test_mockunderthehood",
+      "label": "mockUnderTheHood",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L18",
+      "_origin": "ast",
+      "community": 3
+    },
+    {
+      "id": "hooks_use_activity_feed_test_subagentmessage",
+      "label": "subagentMessage()",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L458",
+      "_origin": "ast",
+      "community": 3
+    },
+    {
+      "id": "hooks_use_activity_feed_test_lastrunnodes",
+      "label": "lastRunNodes()",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L482",
+      "_origin": "ast",
+      "community": 3
+    },
+    {
+      "id": "hooks_use_activity_feed_nodetimes",
+      "label": "NodeTimes",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L36",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "hooks_use_activity_feed_stamprunnodetimes",
+      "label": "stampRunNodeTimes()",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L44",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "hooks_use_activity_feed_arerunnodesequal",
+      "label": "areRunNodesEqual()",
+      "file_type": "code",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L69",
+      "_origin": "ast",
+      "community": 2
+    },
+    {
+      "id": "hooks_use_under_the_hood_test",
+      "label": "use-under-the-hood.test.tsx",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_under_the_hood",
+      "label": "use-under-the-hood.ts",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_under_the_hood_readunderthehood",
+      "label": "readUnderTheHood()",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_under_the_hood_subscribetounderthehood",
+      "label": "subscribeToUnderTheHood()",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_under_the_hood_setunderthehood",
+      "label": "setUnderTheHood()",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_under_the_hood_useunderthehood",
+      "label": "useUnderTheHood()",
+      "file_type": "code",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test",
+      "label": "run-updates.test.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_page",
+      "label": "PAGE",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_long_snippet",
+      "label": "LONG_SNIPPET",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_fetchpart",
+      "label": "fetchPart()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_searchpart",
+      "label": "searchPart()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_message",
+      "label": "message()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_text",
+      "label": "text()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_run_updates_test_collect",
+      "label": "collect()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test",
+      "label": "web-researcher.test.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_createargs",
+      "label": "CreateArgs",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_usage",
+      "label": "usage",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_textchunks",
+      "label": "textChunks()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_streamingmodel",
+      "label": "streamingModel()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_toolcallchunks",
+      "label": "toolCallChunks()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_sequencemodel",
+      "label": "sequenceModel()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L91",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_failingsearch",
+      "label": "failingSearch",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L102",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_stubsearch",
+      "label": "stubSearch",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L110",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_stubfetch",
+      "label": "stubFetch",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L116",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_maketool",
+      "label": "makeTool()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L122",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_executeoptions",
+      "label": "ExecuteOptions",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L138",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_ctx",
+      "label": "ctx",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L142",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_collectall",
+      "label": "collectAll()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L148",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_messagewithsearchandtext",
+      "label": "messageWithSearchAndText",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L164",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_messagewithnotext",
+      "label": "messageWithNoText",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L182",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_tomodeloutput",
+      "label": "toModelOutput()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L196",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_test_toolhungrymodel",
+      "label": "toolHungryModel()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L418",
+      "_origin": "ast"
+    },
+    {
+      "id": "chat_specialists_webresearcheroutputschema",
+      "label": "webResearcherOutputSchema",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L48",
+      "_origin": "ast",
+      "community": 56
+    },
+    {
+      "id": "chat_specialists_webresearcherspecialist",
+      "label": "webResearcherSpecialist",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L56",
+      "_origin": "ast",
+      "community": 56
+    },
+    {
+      "id": "subagents_names",
+      "label": "names.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_names_subagent_tool_names",
+      "label": "SUBAGENT_TOOL_NAMES",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_names_subagenttoolname",
+      "label": "SubagentToolName",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_names_issubagenttoolname",
+      "label": "isSubagentToolName()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates",
+      "label": "run-updates.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_part",
+      "label": "Part",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_resultitem",
+      "label": "ResultItem",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_isrecord",
+      "label": "isRecord()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_getoutput",
+      "label": "getOutput()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_slimfetchresult",
+      "label": "slimFetchResult()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_capsearchresult",
+      "label": "capSearchResult()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_slimresults",
+      "label": "slimResults()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_slimpart",
+      "label": "slimPart()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_slimsubagentmessage",
+      "label": "slimSubagentMessage()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L78",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_getshape",
+      "label": "getShape()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L83",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_gettext",
+      "label": "getText()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_run_updates_throttleoptions",
+      "label": "ThrottleOptions",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L111",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_stopped_run",
+      "label": "stopped-run.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_stopped_run_marksubagentstopped",
+      "label": "markSubagentStopped()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_stopped_run_wassubagentstopped",
+      "label": "wasSubagentStopped()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_stopped_run_isrecord",
+      "label": "isRecord()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_web_researcher",
+      "label": "web-researcher.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_web_researcher_webresearcherinputschema",
+      "label": "webResearcherInputSchema",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_web_researcher_capturefatalerror",
+      "label": "captureFatalError()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_web_researcher_createwebresearchertoolargs",
+      "label": "CreateWebResearcherToolArgs",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "subagents_web_researcher_createwebresearchertool",
+      "label": "createWebResearcherTool()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L78",
+      "_origin": "ast"
+    },
+    {
+      "id": "config_load_models_config_getsubagentmodelconfig",
+      "label": "getSubagentModelConfig()",
+      "file_type": "code",
+      "source_file": "lib/config/load-models-config.ts",
+      "source_location": "L117",
+      "_origin": "ast",
+      "community": 16
+    },
+    {
+      "id": "observability_trace_url_test",
+      "label": "trace-url.test.ts",
+      "file_type": "code",
+      "source_file": "lib/observability/trace-url.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "observability_trace_url",
+      "label": "trace-url.ts",
+      "file_type": "code",
+      "source_file": "lib/observability/trace-url.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "observability_trace_url_buildtraceurl",
+      "label": "buildTraceUrl()",
+      "file_type": "code",
+      "source_file": "lib/observability/trace-url.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_eval_chat_runner_test_subagentsearchpart",
+      "label": "subagentSearchPart()",
+      "file_type": "code",
+      "source_file": "lib/streaming/__tests__/eval-chat-runner.test.ts",
+      "source_location": "L174",
+      "_origin": "ast",
+      "community": 32
+    },
+    {
+      "id": "streaming_eval_chat_runner_getfinishedsubagentparts",
+      "label": "getFinishedSubagentParts()",
+      "file_type": "code",
+      "source_file": "lib/streaming/eval-chat-runner.ts",
+      "source_location": "L111",
+      "_origin": "ast",
+      "community": 32
+    },
+    {
+      "id": "tests_convert_chat_messages_test",
+      "label": "convert-chat-messages.test.ts",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_createargs",
+      "label": "CreateArgs",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_stub",
+      "label": "stub",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_webresearcher",
+      "label": "webResearcher",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_usermsg",
+      "label": "userMsg",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_subagentoutput",
+      "label": "subagentOutput()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_fetchpart",
+      "label": "fetchPart",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_assistantwith",
+      "label": "assistantWith()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_webresearcherpart",
+      "label": "webResearcherPart()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_toolresultvalue",
+      "label": "toolResultValue()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L60",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_convert_chat_messages_test_finishedpart",
+      "label": "finishedPart",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L71",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages",
+      "label": "convert-chat-messages.ts",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages_settlepreliminaryoutputs",
+      "label": "settlePreliminaryOutputs()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages_settlestoppedoutput",
+      "label": "settleStoppedOutput()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages_isuimessagelike",
+      "label": "isUIMessageLike()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages_ispreliminaryoutput",
+      "label": "isPreliminaryOutput()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "helpers_convert_chat_messages_convertchatmessages",
+      "label": "convertChatMessages()",
+      "file_type": "code",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "types_subagent",
+      "label": "subagent.ts",
+      "file_type": "code",
+      "source_file": "lib/types/subagent.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "types_subagent_subagenttoolpart",
+      "label": "SubagentToolPart",
+      "file_type": "code",
+      "source_file": "lib/types/subagent.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_test",
+      "label": "run-tree.test.ts",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_test_searchpart",
+      "label": "searchPart()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_test_fetchpart",
+      "label": "fetchPart()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_test_subagentpart",
+      "label": "subagentPart()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_test_leadmessage",
+      "label": "leadMessage()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree",
+      "label": "run-tree.ts",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_runnodestatus",
+      "label": "RunNodeStatus",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_runnode",
+      "label": "RunNode",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_loosetoolpart",
+      "label": "LooseToolPart",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_gettoolrunstatus",
+      "label": "getToolRunStatus()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_getsourcestepstatus",
+      "label": "getSourceStepStatus()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_interactive_part_types",
+      "label": "INTERACTIVE_PART_TYPES",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L68",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_iswaitingonuser",
+      "label": "isWaitingOnUser()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L75",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_gettoolparts",
+      "label": "getToolParts()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L84",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_issourcestep",
+      "label": "isSourceStep()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L96",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_readinputstring",
+      "label": "readInputString()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L100",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_isinputstreaming",
+      "label": "isInputStreaming()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_getsourcesteplabel",
+      "label": "getSourceStepLabel()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L116",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_getsubagentlabel",
+      "label": "getSubagentLabel()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L129",
+      "_origin": "ast"
+    },
+    {
+      "id": "utils_run_tree_buildrunnodes",
+      "label": "buildRunNodes()",
+      "file_type": "code",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L139",
+      "_origin": "ast"
     }
   ],
   "links": [
@@ -73161,16 +74627,6 @@
       "confidence_score": 1.0,
       "source": "components_render_message_test",
       "target": "components_render_message_rendermessage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/render-message.test.tsx",
-      "source_location": "L8",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "components_render_message_test",
-      "target": "components_render_message_test_mockresearchprocesssection"
     },
     {
       "relation": "imports_from",
@@ -150891,6 +152347,4427 @@
       "source_location": "L158",
       "weight": 1.0,
       "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context_activityreducer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context_activitystate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context_test_lead",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context_test_sub",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "activity_activity_context_test_basestate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "activity_activity_panel",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "activity_activity_panel_activitypanel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "activity_activity_panel_test_selectnode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel_test",
+      "target": "activity_activity_panel_test_runnodes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel",
+      "target": "activity_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_panel",
+      "target": "activity_run_tree_runtree",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-panel.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "activity_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "activity_run_tree_formatduration",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "activity_run_tree_runtree",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "activity_run_tree_test_nodes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_test",
+      "target": "activity_run_tree_test_rowfor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.test.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "utils_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "utils_index_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "utils_run_tree_runnodestatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "components_subagent_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "components_subagent_status_line_phase",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "components_subagent_status_line_phaseicon",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_runtreeprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_kind_label",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_status_phase",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_formatduration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_getduration",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_groupbyparent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_runtree",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_runtreerowprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L110",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree",
+      "target": "activity_run_tree_runtreerow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L118",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_getduration",
+      "target": "activity_run_tree_formatduration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_runtree",
+      "target": "activity_run_tree_groupbyparent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_runtreerow",
+      "target": "activity_run_tree_getduration",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L126",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "canvas_canvas_context",
+      "target": "canvas_canvas_context_useoptionalcanvas",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/canvas/canvas-context.tsx",
+      "source_location": "L562",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_guest_menu",
+      "target": "components_under_the_hood_menu_item",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/guest-menu.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_guest_menu",
+      "target": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/guest-menu.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "utils_cookies",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "utils_cookies_deletecookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "utils_cookies_setcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "components_message_actions",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "components_message_actions_messageactions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "components_message_actions_test_renderactions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions_test",
+      "target": "components_message_actions_test_querytracelink",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.test.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions",
+      "target": "observability_trace_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions",
+      "target": "observability_trace_url_buildtraceurl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_message_actions",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_mockresearchprocesssection_mockresearchplan",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_subagentpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L1975",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_todowritepart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2003",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_renderassistant",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2019",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_lastresearchplanprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2041",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_activityprobe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2215",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_runnode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2233",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "components_render_message_test_renderinactivity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2243",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "subagents_names",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "types_subagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "components_run_tree_linked_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "components_subagent_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message",
+      "target": "components_subagent_status_line_subagentstatusline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "types_subagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "activity_activity_context",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "activity_activity_context_activityprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "activity_activity_context_useactivity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "canvas_canvas_context",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "canvas_canvas_context_canvasprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "canvas_canvas_context_usecanvas",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_subagentpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_latesttree",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_activityprobe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_canvasprobe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_renderline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "components_run_tree_linked_status_line_test_probe",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test_renderline",
+      "target": "components_run_tree_linked_status_line_test_subagentpart",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "types_subagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "activity_activity_context",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "activity_activity_context_useactivity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "canvas_canvas_context",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "canvas_canvas_context_useoptionalcanvas",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "components_subagent_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "components_subagent_status_line_subagentstatusline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line",
+      "target": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "types_subagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_countsourcesread",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_subagentstatusline",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_searchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_fetchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_failedfetchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_subagentmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_makepart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test",
+      "target": "components_subagent_status_line_test_finishedoutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_test_makepart",
+      "target": "components_subagent_status_line_test_subagentmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.test.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "types_ai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "types_ai_toolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "types_subagent",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "utils_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "utils_index_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "utils_run_tree_gettoolrunstatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_tool_section",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_tool_section_toolsection",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_subagentstatuslineprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_phase",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_countsourcesread",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_getparts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_isfinishedsourcestep",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_getphase",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_getnestedsteps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_getsummary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_gettask",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L76",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_getstatustext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_formatsources",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_subagentstatusline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L98",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line",
+      "target": "components_subagent_status_line_phaseicon",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L217",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_countsourcesread",
+      "target": "components_subagent_status_line_getparts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_getnestedsteps",
+      "target": "components_subagent_status_line_getparts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L65",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_getsummary",
+      "target": "components_subagent_status_line_getparts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L71",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_getstatustext",
+      "target": "components_subagent_status_line_formatsources",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_getphase",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L108",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_gettask",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L109",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_getnestedsteps",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L111",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_getsummary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_countsourcesread",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L113",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_getstatustext",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L131",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "components_subagent_status_line_formatsources",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L160",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "utils_cookies",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "utils_cookies_deletecookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "utils_cookies_getcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "ui_dropdown_menu",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "ui_dropdown_menu_dropdownmenucontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item_test_renderopenmenu",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item_test_pointerclick",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item_test_countwrite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test",
+      "target": "components_under_the_hood_menu_item_test_expectonceonandmenuopen",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "ui_dropdown_menu",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "ui_dropdown_menu_dropdownmenuitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "components_under_the_hood_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "components_under_the_hood_switch_underthehoodswitch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item",
+      "target": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "ui_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "ui_switch_switch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch",
+      "target": "components_under_the_hood_switch_underthehoodswitch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_user_menu",
+      "target": "components_under_the_hood_menu_item",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/user-menu.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_user_menu",
+      "target": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/user-menu.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed_test",
+      "target": "hooks_use_activity_feed_test_mockunderthehood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed_test",
+      "target": "hooks_use_activity_feed_test_subagentmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L458",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed_test",
+      "target": "hooks_use_activity_feed_test_lastrunnodes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L482",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "utils_run_tree_buildrunnodes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "hooks_use_activity_feed_nodetimes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "hooks_use_activity_feed_stamprunnodetimes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed",
+      "target": "hooks_use_activity_feed_arerunnodesequal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "utils_cookies",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "utils_cookies_deletecookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "utils_cookies_getcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "utils_cookies_setcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "hooks_use_under_the_hood",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_test",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "utils_cookies",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "utils_cookies_getcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "utils_cookies_setcookie",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "hooks_use_under_the_hood_readunderthehood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "hooks_use_under_the_hood_subscribetounderthehood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "hooks_use_under_the_hood_setunderthehood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "subagents_run_updates",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "subagents_run_updates_slimsubagentmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_long_snippet",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_fetchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_searchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_message",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_text",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_run_updates_test",
+      "target": "tests_run_updates_test_collect",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/run-updates.test.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_names",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_names_subagent_tool_names",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_stopped_run",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_stopped_run_marksubagentstopped",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_stopped_run_wassubagentstopped",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_web_researcher",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "subagents_web_researcher_webresearcherinputschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_createargs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_usage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_textchunks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_streamingmodel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_toolcallchunks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_sequencemodel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L91",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_failingsearch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L102",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_stubsearch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L110",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_stubfetch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_maketool",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L122",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_executeoptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L138",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_ctx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_collectall",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L148",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_messagewithsearchandtext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L164",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_messagewithnotext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L182",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_tomodeloutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L196",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test",
+      "target": "tests_web_researcher_test_toolhungrymodel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L418",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test_tomodeloutput",
+      "target": "tests_web_researcher_test_maketool",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L197",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test_tomodeloutput",
+      "target": "tests_web_researcher_test_streamingmodel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L197",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test_tomodeloutput",
+      "target": "tests_web_researcher_test_textchunks",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L197",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_specialists",
+      "target": "subagents_web_researcher",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_specialists",
+      "target": "subagents_web_researcher_webresearcherinputschema",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_specialists",
+      "target": "chat_specialists_webresearcheroutputschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_specialists",
+      "target": "chat_specialists_webresearcherspecialist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/specialists.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_names",
+      "target": "subagents_names_subagent_tool_names",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_names",
+      "target": "subagents_names_subagenttoolname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_names",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/names.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_part",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_resultitem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_isrecord",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_getoutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_slimfetchresult",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_capsearchresult",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_slimresults",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_slimpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_slimsubagentmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_getshape",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L83",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_gettext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L103",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates",
+      "target": "subagents_run_updates_throttleoptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_getoutput",
+      "target": "subagents_run_updates_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_slimfetchresult",
+      "target": "subagents_run_updates_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_capsearchresult",
+      "target": "subagents_run_updates_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_slimresults",
+      "target": "subagents_run_updates_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_slimpart",
+      "target": "subagents_run_updates_getoutput",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L66",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_run_updates_slimpart",
+      "target": "subagents_run_updates_slimresults",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/run-updates.ts",
+      "source_location": "L70",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_stopped_run",
+      "target": "subagents_stopped_run_marksubagentstopped",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_stopped_run",
+      "target": "subagents_stopped_run_wassubagentstopped",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_stopped_run",
+      "target": "subagents_stopped_run_isrecord",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_stopped_run_marksubagentstopped",
+      "target": "subagents_stopped_run_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_stopped_run_wassubagentstopped",
+      "target": "subagents_stopped_run_isrecord",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/stopped-run.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "config_load_models_config",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "config_load_models_config_getsubagentmodelconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "fetch_server",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "fetch_server_fetchtool",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "search_server",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "search_server_createsearchtool",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_index_createmodelid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_registry",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_registry_getmodel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_telemetry",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_telemetry_istracingenabled",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "utils_telemetry_telemetryrecordingoptions",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_run_updates",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_stopped_run",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_stopped_run_wassubagentstopped",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_web_researcher_webresearcherinputschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_web_researcher_capturefatalerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_web_researcher_createwebresearchertoolargs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "subagents_web_researcher_capturefatalerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_toolset",
+      "target": "subagents_web_researcher",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/toolset.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "chat_toolset",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/toolset.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_load_models_config_test",
+      "target": "config_load_models_config_getsubagentmodelconfig",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/config/__tests__/load-models-config.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "config_load_models_config",
+      "target": "config_load_models_config_getsubagentmodelconfig",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/config/load-models-config.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "config_load_models_config_getsubagentmodelconfig",
+      "target": "config_load_models_config_getmodelsconfig",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/config/load-models-config.ts",
+      "source_location": "L118",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "observability_trace_url_test",
+      "target": "observability_trace_url",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/observability/trace-url.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "observability_trace_url_test",
+      "target": "observability_trace_url_buildtraceurl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/observability/trace-url.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "observability_trace_url",
+      "target": "observability_trace_url_buildtraceurl",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/observability/trace-url.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_eval_chat_runner_test",
+      "target": "tests_eval_chat_runner_test_subagentsearchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/__tests__/eval-chat-runner.test.ts",
+      "source_location": "L174",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_create_chat_stream_response",
+      "target": "helpers_convert_chat_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/create-chat-stream-response.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_create_chat_stream_response",
+      "target": "helpers_convert_chat_messages_convertchatmessages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/create-chat-stream-response.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_create_ephemeral_chat_stream_response",
+      "target": "helpers_convert_chat_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/create-ephemeral-chat-stream-response.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_create_ephemeral_chat_stream_response",
+      "target": "helpers_convert_chat_messages_convertchatmessages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/create-ephemeral-chat-stream-response.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_eval_chat_runner",
+      "target": "helpers_convert_chat_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/eval-chat-runner.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_eval_chat_runner",
+      "target": "helpers_convert_chat_messages_convertchatmessages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/eval-chat-runner.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_eval_chat_runner",
+      "target": "streaming_eval_chat_runner_getfinishedsubagentparts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/eval-chat-runner.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "streaming_eval_chat_runner_normalizeevalrunresult",
+      "target": "streaming_eval_chat_runner_getfinishedsubagentparts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/eval-chat-runner.ts",
+      "source_location": "L205",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "chat_registry",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "chat_registry_createchatagentbyid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "subagents_stopped_run",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "subagents_web_researcher",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "types_ai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "types_ai_uimessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "helpers_convert_chat_messages",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "helpers_convert_chat_messages_convertchatmessages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_createargs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_stub",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_webresearcher",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_usermsg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_subagentoutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_fetchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_assistantwith",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_webresearcherpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_toolresultvalue",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_convert_chat_messages_test",
+      "target": "tests_convert_chat_messages_test_finishedpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/__tests__/convert-chat-messages.test.ts",
+      "source_location": "L71",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "subagents_names",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "subagents_stopped_run",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "subagents_stopped_run_marksubagentstopped",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "types_ai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "types_ai_uimessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "helpers_convert_chat_messages_settlepreliminaryoutputs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "helpers_convert_chat_messages_settlestoppedoutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "helpers_convert_chat_messages_isuimessagelike",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "helpers_convert_chat_messages_ispreliminaryoutput",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages",
+      "target": "helpers_convert_chat_messages_convertchatmessages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages_settlestoppedoutput",
+      "target": "helpers_convert_chat_messages_isuimessagelike",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages_convertchatmessages",
+      "target": "helpers_convert_chat_messages_settlepreliminaryoutputs",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "types_subagent",
+      "target": "subagents_names",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/types/subagent.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "types_subagent",
+      "target": "subagents_names_subagenttoolname",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/types/subagent.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "types_subagent",
+      "target": "types_subagent_subagenttoolpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/types/subagent.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "types_ai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "types_ai_uimessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree_buildrunnodes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree_test_searchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree_test_fetchpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree_test_subagentpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_test",
+      "target": "utils_run_tree_test_leadmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.test.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "subagents_names",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "tool_ui_metadata",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "tool_ui_metadata_interactive_tool_part_types",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "types_ai",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "types_ai_uimessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_domain",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_domain_getdomain",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_runnodestatus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_runnode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_loosetoolpart",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_gettoolrunstatus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_getsourcestepstatus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_interactive_part_types",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_iswaitingonuser",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_gettoolparts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_issourcestep",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_readinputstring",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_isinputstreaming",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_getsourcesteplabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_getsubagentlabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree",
+      "target": "utils_run_tree_buildrunnodes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L139",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsourcestepstatus",
+      "target": "utils_run_tree_gettoolrunstatus",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsourcesteplabel",
+      "target": "utils_run_tree_isinputstreaming",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsourcesteplabel",
+      "target": "utils_run_tree_readinputstring",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsubagentlabel",
+      "target": "utils_run_tree_isinputstreaming",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsubagentlabel",
+      "target": "utils_run_tree_readinputstring",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L131",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_gettoolparts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L156",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_issourcestep",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L159",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_getsourcesteplabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L164",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_getsourcestepstatus",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L165",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_iswaitingonuser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L173",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_gettoolrunstatus",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L174",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "utils_run_tree_getsubagentlabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L186",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed_test",
+      "target": "utils_run_tree_runnode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-activity-feed.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_render_message_scantodowriteparts",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/render-message.tsx",
+      "source_location": "L74",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_getphase",
+      "target": "utils_run_tree_gettoolrunstatus",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_test_expectonceonandmenuopen",
+      "target": "utils_cookies_getcookie",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/under-the-hood-menu-item.test.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_readunderthehood",
+      "target": "utils_cookies_getcookie",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "hooks_use_under_the_hood_setunderthehood",
+      "target": "utils_cookies_setcookie",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-under-the-hood.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_test_maketool",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher.test.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages_settlestoppedoutput",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "helpers_convert_chat_messages_settlestoppedoutput",
+      "target": "subagents_stopped_run_marksubagentstopped",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/streaming/helpers/convert-chat-messages.ts",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "utils_run_tree_getsourcesteplabel",
+      "target": "utils_domain_getdomain",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L126",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_activitystate",
+      "target": "utils_run_tree_runnode",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_activity_context_activitycontextvalue",
+      "target": "utils_run_tree_runnode",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "components/activity/activity-context.tsx",
+      "source_location": "L140",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "activity_run_tree_runtreerow",
+      "target": "utils_index_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/activity/run-tree.tsx",
+      "source_location": "L135",
+      "weight": 1.0
+    },
+    {
+      "source": "components_message_actions_messageactions",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "components_message_actions_messageactions",
+      "target": "observability_trace_url_buildtraceurl",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/message-actions.tsx",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "components_render_message_test_activityprobe",
+      "target": "activity_activity_context_useactivity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/render-message.test.tsx",
+      "source_location": "L2216",
+      "weight": 1.0
+    },
+    {
+      "source": "components_render_message_rendermessage",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/render-message.tsx",
+      "source_location": "L473",
+      "weight": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test_activityprobe",
+      "target": "activity_activity_context_useactivity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_test_canvasprobe",
+      "target": "canvas_canvas_context_usecanvas",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/run-tree-linked-status-line.test.tsx",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "target": "activity_activity_context_useactivity",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "components_run_tree_linked_status_line_runtreelinkedstatusline",
+      "target": "canvas_canvas_context_useoptionalcanvas",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/run-tree-linked-status-line.tsx",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "components_subagent_status_line_subagentstatusline",
+      "target": "utils_index_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/subagent-status-line.tsx",
+      "source_location": "L167",
+      "weight": 1.0
+    },
+    {
+      "source": "components_under_the_hood_menu_item_underthehoodmenuitem",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/under-the-hood-menu-item.tsx",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "components_under_the_hood_switch_underthehoodswitch",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/under-the-hood-switch.tsx",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "hooks_use_activity_feed_useactivityfeed",
+      "target": "hooks_use_under_the_hood_useunderthehood",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-activity-feed.ts",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "config_load_models_config_getsubagentmodelconfig",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "utils_registry_getmodel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L91",
+      "weight": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "utils_index_createmodelid",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L91",
+      "weight": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "utils_telemetry_istracingenabled",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "subagents_web_researcher_createwebresearchertool",
+      "target": "utils_telemetry_telemetryrecordingoptions",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/subagents/web-researcher.ts",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "chat_toolset_createchatagenttools",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/toolset.ts",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
+      "source": "utils_run_tree_buildrunnodes",
+      "target": "subagents_names_issubagenttoolname",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/utils/run-tree.ts",
+      "source_location": "L171",
+      "weight": 1.0
     }
   ]
 }
