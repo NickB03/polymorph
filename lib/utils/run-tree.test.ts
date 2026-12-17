@@ -318,6 +318,52 @@ describe('buildRunNodes', () => {
 
       expect(buildRunNodes(message, false)[0].status).toBe('done')
     })
+
+    it.each(['displayOptionList', 'displayQuestionWizard'])(
+      'is done when a %s part waits for the user at input-available',
+      toolName => {
+        const message = leadMessage([
+          {
+            type: `tool-${toolName}`,
+            toolCallId: 'ask-1',
+            state: 'input-available',
+            input: {}
+          }
+        ])
+
+        expect(buildRunNodes(message, false)[0].status).toBe('done')
+      }
+    )
+
+    it('is still stopped when an interactive part never got its input', () => {
+      const message = leadMessage([
+        {
+          type: 'tool-displayOptionList',
+          toolCallId: 'ask-1',
+          state: 'input-streaming',
+          input: {}
+        }
+      ])
+
+      expect(buildRunNodes(message, false)[0].status).toBe('stopped')
+    })
+
+    it.each(['approval-requested', 'approval-responded'])(
+      'is done when a tool part waits on the user in %s',
+      state => {
+        const message = leadMessage([
+          {
+            type: 'tool-todoWrite',
+            toolCallId: 't1',
+            state,
+            input: {},
+            approval: { id: 'ap-1' }
+          }
+        ])
+
+        expect(buildRunNodes(message, false)[0].status).toBe('done')
+      }
+    )
   })
 
   it('tolerates malformed saved data', () => {

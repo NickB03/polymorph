@@ -2,6 +2,7 @@
 // list of nodes the Under the hood run tree draws.
 
 import { isSubagentToolName } from '@/lib/agents/chat/subagents/names'
+import { INTERACTIVE_TOOL_PART_TYPES } from '@/lib/tools/tool-ui/metadata'
 import type { UIMessage } from '@/lib/types/ai'
 import { getDomain } from '@/lib/utils/domain'
 
@@ -62,6 +63,21 @@ function getSourceStepStatus(
     ?.state
   if (outputState === 'complete') return 'done'
   return isStreaming ? 'running' : 'stopped'
+}
+
+const INTERACTIVE_PART_TYPES = new Set<string>(INTERACTIVE_TOOL_PART_TYPES)
+
+/**
+ * A part waiting on the user didn't get cut short: an interactive display
+ * tool ends the stream at input-available until the user picks, and an
+ * approval waits for the user's answer.
+ */
+function isWaitingOnUser(part: LooseToolPart): boolean {
+  if (part.state === 'approval-requested') return true
+  if (part.state === 'approval-responded') return true
+  return (
+    part.state === 'input-available' && INTERACTIVE_PART_TYPES.has(part.type)
+  )
 }
 
 /** Saved data may be malformed: skip anything that isn't a typed object. */
@@ -127,7 +143,8 @@ export function buildRunNodes(
   const children: RunNode[] = []
   const seen = new Set<string>([message.id])
   // Set when a top-level tool part that gets no node of its own (todoWrite,
-  // display tools and the like) never finished.
+  // display tools and the like) never finished. A part waiting on the user
+  // (an interactive pick or an approval) counts as finished.
   let hasUnfinishedOtherPart = false
 
   const add = (node: RunNode) => {
@@ -152,7 +169,10 @@ export function buildRunNodes(
 
     const toolName = part.type.slice('tool-'.length)
     if (!isSubagentToolName(toolName)) {
-      if (getToolRunStatus(part, isStreaming) === 'stopped') {
+      if (
+        !isWaitingOnUser(part) &&
+        getToolRunStatus(part, isStreaming) === 'stopped'
+      ) {
         hasUnfinishedOtherPart = true
       }
       continue
