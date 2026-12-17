@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode, useCallback, useMemo } from 'react'
+import { Fragment, type ReactNode, useMemo } from 'react'
 
 import { UseChatHelpers } from '@ai-sdk/react'
 
@@ -21,7 +21,6 @@ import { isChatLoading } from '@/lib/utils'
 
 import { useUnderTheHood } from '@/hooks/use-under-the-hood'
 
-import { useActivity } from './activity/activity-context'
 import {
   CanvasArtifactCard,
   tryParseCanvasArtifactCardData
@@ -35,6 +34,7 @@ import { DynamicToolDisplay } from './dynamic-tool-display'
 import { MessageActions } from './message-actions'
 import { ResearchPlan } from './research-plan'
 import ResearchProcessSection from './research-process-section'
+import { RunTreeLinkedStatusLine } from './run-tree-linked-status-line'
 import { SubagentStatusLine } from './subagent-status-line'
 import { UserFileSection } from './user-file-section'
 import { UserTextSection } from './user-text-section'
@@ -108,43 +108,6 @@ function scanTodoWriteParts(
     completedToolCalls,
     hasActiveToolCall
   }
-}
-
-/**
- * A subagent status line wired to the Under the hood run tree. Rendered only
- * while the switch is on, so with it off no message reads the activity state.
- *
- * A click opens the panel and selects the run. The tree holds only the latest
- * assistant message's runs; a line from an earlier message (or one clicked
- * before the tree caught up) still opens the panel but clears the selection,
- * so no unrelated run stays highlighted.
- */
-function RunTreeLinkedStatusLine({
-  part,
-  isMessageStreaming
-}: {
-  part: SubagentToolPart
-  isMessageStreaming: boolean
-}) {
-  const { state, selectNode, open } = useActivity()
-  const { runNodes } = state
-
-  const handleSelect = useCallback(
-    (toolCallId: string) => {
-      const isInTree = runNodes.some(node => node.id === toolCallId)
-      selectNode(isInTree ? toolCallId : null)
-      open()
-    },
-    [runNodes, selectNode, open]
-  )
-
-  return (
-    <SubagentStatusLine
-      part={part}
-      isMessageStreaming={isMessageStreaming}
-      onSelect={handleSelect}
-    />
-  )
 }
 
 /** Segments produced by extractToolUIFromText */

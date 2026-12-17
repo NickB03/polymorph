@@ -131,9 +131,10 @@ export function SubagentStatusLine({
         {getStatusText(phase, task, sourcesRead)}
       </span>
       {/* Outside the button, so it describes the click without joining the
-          button's name. */}
+          button's name. Hidden so browse mode doesn't read it as a line of
+          its own; aria-describedby still resolves hidden elements. */}
       {!togglesInline && (
-        <span id={hintId} className="sr-only">
+        <span id={hintId} hidden>
           Show in Under the hood
         </span>
       )}

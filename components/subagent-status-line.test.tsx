@@ -300,6 +300,12 @@ describe('SubagentStatusLine', () => {
     expect(container.querySelector('[data-icon="expand"]')).toBeNull()
     // The hint is a description, not part of the button's name.
     expect(button).not.toHaveAccessibleName(/Under the hood/)
+    // Hidden, so browse mode doesn't read it as a line of its own;
+    // aria-describedby still resolves it.
+    const hint = container.querySelector(
+      `[id="${button.getAttribute('aria-describedby')}"]`
+    )
+    expect(hint).toHaveAttribute('hidden')
   })
 
   it('without onSelect, shows the expand chevron and no Under the hood hint', () => {

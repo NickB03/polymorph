@@ -5,6 +5,7 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useMemo,
   useReducer
 } from 'react'
 
@@ -187,21 +188,35 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'RESET' })
   }, [])
 
+  const value = useMemo<ActivityContextValue>(
+    () => ({
+      state,
+      open,
+      close,
+      toggle,
+      setResearchMode,
+      addItem,
+      updateItem,
+      setRunNodes,
+      selectNode,
+      reset
+    }),
+    [
+      state,
+      open,
+      close,
+      toggle,
+      setResearchMode,
+      addItem,
+      updateItem,
+      setRunNodes,
+      selectNode,
+      reset
+    ]
+  )
+
   return (
-    <ActivityContext.Provider
-      value={{
-        state,
-        open,
-        close,
-        toggle,
-        setResearchMode,
-        addItem,
-        updateItem,
-        setRunNodes,
-        selectNode,
-        reset
-      }}
-    >
+    <ActivityContext.Provider value={value}>
       {children}
     </ActivityContext.Provider>
   )
