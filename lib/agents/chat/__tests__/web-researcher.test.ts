@@ -213,6 +213,9 @@ describe('webResearcher subagent tool', () => {
   it('asks the subagent for a short summary with source URLs', () => {
     expect(WEB_RESEARCHER_SYSTEM_PROMPT).toMatch(/300 words/)
     expect(WEB_RESEARCHER_SYSTEM_PROMPT).toMatch(/URL/)
+    expect(WEB_RESEARCHER_SYSTEM_PROMPT).toContain(
+      'full source URL for each finding'
+    )
   })
 
   it('yields growing UIMessages and ends with the final text', async () => {

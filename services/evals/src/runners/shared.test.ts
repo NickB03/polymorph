@@ -244,7 +244,12 @@ describe('buildDatasetExamples', () => {
       '- [Source](https://example.com)'
     )
     expect(examples[0].input.availableTools).toEqual(
-      expect.arrayContaining(['search', 'fetch', 'displayCallout'])
+      expect.arrayContaining([
+        'search',
+        'fetch',
+        'webResearcher',
+        'displayCallout'
+      ])
     )
     expect(examples[0].input.availableTools).not.toContain(
       'createCanvasArtifact'

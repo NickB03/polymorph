@@ -106,6 +106,16 @@ describe('search-mode-prompts', () => {
     })
   }
 
+  it('RESEARCH_MODE_PROMPT tells the lead how to cite webResearcher findings', () => {
+    expect(RESEARCH_MODE_PROMPT).toContain(
+      'cite it inline as `[n](https://source-url)`'
+    )
+    expect(RESEARCH_MODE_PROMPT).toContain(
+      'Never invent a `#toolCallId` for subagent findings'
+    )
+    expect(CHAT_MODE_PROMPT).not.toContain('webResearcher')
+  })
+
   it('RESEARCH_MODE_PROMPT makes explicit competitorResearch requests mandatory', () => {
     expect(RESEARCH_MODE_PROMPT).toContain(
       'If the user explicitly asks to call or use competitorResearch'

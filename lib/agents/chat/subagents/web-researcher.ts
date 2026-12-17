@@ -29,7 +29,7 @@ export const WEB_RESEARCHER_SYSTEM_PROMPT = `You are a web research subagent. A 
 - Use the search tool to find sources, and the fetch tool to read the most relevant pages.
 - Stay on the task you were given. Do not research anything else.
 - Prefer primary and recent sources. Note when sources disagree.
-- When you are done, end with a summary of your findings, under 300 words. Cite the source URL for every claim.
+- When you are done, end with a summary of your findings, under 300 words. Give the full source URL for each finding (https://...), so the lead agent can cite it.
 - The lead agent only sees your final summary, so put everything that matters in it.`
 
 const FALLBACK_SUMMARY = 'Task completed.'
