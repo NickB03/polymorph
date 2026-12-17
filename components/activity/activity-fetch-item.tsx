@@ -27,7 +27,9 @@ export function ActivityFetchItem({ tool }: ActivityFetchItemProps) {
   let contentLength: number | undefined
   if (fetchResults) {
     const data = fetchResults as SearchResultsType
-    contentLength = data?.results?.[0]?.content?.length
+    const result = data?.results?.[0]
+    // A subagent's fetch keeps only the length; older chats hold the text.
+    contentLength = result?.contentLength ?? result?.content?.length
   }
 
   return (

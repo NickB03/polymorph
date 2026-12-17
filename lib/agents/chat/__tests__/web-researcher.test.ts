@@ -12,6 +12,7 @@ import {
 } from '../subagents/stopped-run'
 import {
   createWebResearcherTool,
+  WEB_RESEARCHER_MAX_STEPS,
   WEB_RESEARCHER_SYSTEM_PROMPT,
   webResearcherInputSchema
 } from '../subagents/web-researcher'
@@ -120,12 +121,17 @@ const stubFetch = tool({
 
 function makeTool(
   model: CreateArgs['model'],
-  searchTool: unknown = stubSearch
+  searchTool: unknown = stubSearch,
+  {
+    fetchTool = stubFetch,
+    now
+  }: { fetchTool?: unknown; now?: () => number } = {}
 ) {
   return createWebResearcherTool({
     searchTool: searchTool as CreateArgs['searchTool'],
-    fetchTool: stubFetch as unknown as CreateArgs['fetchTool'],
-    model
+    fetchTool: fetchTool as CreateArgs['fetchTool'],
+    model,
+    now
   })
 }
 
@@ -325,6 +331,137 @@ describe('webResearcher subagent tool', () => {
     expect(outputs.length).toBeGreaterThanOrEqual(1)
     const text = outputs.at(-1)!.parts.findLast(p => p.type === 'text')
     expect(text && 'text' in text ? text.text : '').not.toBe('slow answer')
+  })
+
+  describe('streamed updates', () => {
+    const PAGE = 'FULL-PAGE-TEXT '.repeat(4000)
+    const SNIPPET = 'long search result text '.repeat(100)
+    const SUMMARY = 'Finding one https://example.com/a. '.repeat(40).trim()
+
+    const bigFetch = tool({
+      description: 'fetch',
+      inputSchema: z.object({ url: z.string() }),
+      execute: async function* ({ url }) {
+        yield { state: 'fetching' as const, url }
+        yield {
+          state: 'complete' as const,
+          query: url,
+          images: [],
+          results: [{ title: 'Page A', url, content: PAGE }]
+        }
+      }
+    })
+
+    const bigSearch = tool({
+      description: 'search',
+      inputSchema: z.object({ query: z.string() }),
+      execute: async () => ({
+        state: 'complete' as const,
+        query: 'X',
+        images: [],
+        results: [
+          { title: 'Result B', url: 'https://example.com/b', content: SNIPPET }
+        ]
+      })
+    })
+
+    it('sends a bounded number of slim updates and ends with the full summary', async () => {
+      const model = sequenceModel([
+        toolCallChunks('s1', 'search', { query: 'X' }),
+        toolCallChunks('f1', 'fetch', { url: 'https://example.com/a' }),
+        textChunks(SUMMARY, 200)
+      ])
+      const t = makeTool(model, bigSearch, {
+        fetchTool: bigFetch,
+        now: () => 0
+      })
+
+      const outputs = await collectAll<UIMessage>(
+        t.execute!({ task: 'Find X' }, ctx)
+      )
+
+      // 200 text deltas plus the tool steps would be well over 200 updates
+      // unthrottled; only the parts' own changes and the last one are sent.
+      expect(outputs.length).toBeGreaterThan(1)
+      expect(outputs.length).toBeLessThan(20)
+      for (const output of outputs) {
+        expect(JSON.stringify(output)).not.toContain('FULL-PAGE-TEXT')
+      }
+
+      const final = outputs.at(-1)!
+      const fetchPart = final.parts.find(p => p.type === 'tool-fetch') as {
+        output: { results: Array<{ title: string; contentLength: number }> }
+      }
+      expect(fetchPart.output.results[0]).toMatchObject({
+        title: 'Page A',
+        contentLength: PAGE.length
+      })
+      const searchPart = final.parts.find(p => p.type === 'tool-search') as {
+        output: { results: Array<{ content: string }> }
+      }
+      expect(searchPart.output.results[0].content.length).toBeLessThan(
+        SNIPPET.length
+      )
+
+      expect(
+        await t.toModelOutput!({
+          toolCallId: 'call-1',
+          input: { task: 'Find X' },
+          output: final
+        })
+      ).toEqual({ type: 'text', value: SUMMARY })
+    })
+  })
+
+  describe('step cap', () => {
+    /** Calls search whenever it has tools; writes a summary when it has none. */
+    function toolHungryModel() {
+      let call = 0
+      return new MockLanguageModelV3({
+        doStream: async options => {
+          call++
+          const chunks =
+            options.tools && options.tools.length > 0
+              ? toolCallChunks(`s${call}`, 'search', { query: `q${call}` })
+              : textChunks('Final summary: see https://example.com/a')
+          return { stream: simulateReadableStream({ chunks }) }
+        }
+      })
+    }
+
+    it('ends a run still calling tools with a tool-free summary step', async () => {
+      const model = toolHungryModel()
+      const t = makeTool(model)
+
+      const outputs = await collectAll<UIMessage>(
+        t.execute!({ task: 'Find X' }, ctx)
+      )
+
+      expect(model.doStreamCalls).toHaveLength(WEB_RESEARCHER_MAX_STEPS)
+      const lastCall = model.doStreamCalls.at(-1)!
+      expect(lastCall.tools ?? []).toHaveLength(0)
+      for (const earlier of model.doStreamCalls.slice(0, -1)) {
+        expect(earlier.tools?.length).toBeGreaterThan(0)
+      }
+
+      const final = outputs.at(-1)!
+      expect(
+        await t.toModelOutput!({
+          toolCallId: 'call-1',
+          input: { task: 'Find X' },
+          output: final
+        })
+      ).toEqual({
+        type: 'text',
+        value: 'Final summary: see https://example.com/a'
+      })
+    })
+
+    it('tells the subagent to summarise when its tools are withdrawn', () => {
+      expect(WEB_RESEARCHER_SYSTEM_PROMPT).toMatch(
+        /tools are no longer available/
+      )
+    })
   })
 
   describe('errors', () => {

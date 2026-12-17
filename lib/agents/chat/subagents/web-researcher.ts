@@ -20,6 +20,7 @@ import {
   telemetryRecordingOptions
 } from '@/lib/utils/telemetry'
 
+import { throttleSubagentUpdates } from './run-updates'
 import {
   STOPPED_BEFORE_FINISHING_NOTE,
   wasSubagentStopped
@@ -35,7 +36,15 @@ export const WEB_RESEARCHER_SYSTEM_PROMPT = `You are a web research subagent. A 
 - Stay on the task you were given. Do not research anything else.
 - Prefer primary and recent sources. Note when sources disagree.
 - When you are done, end with a summary of your findings, under 300 words. Give the full source URL for each finding (https://...), so the lead agent can cite it.
-- The lead agent only sees your final summary, so put everything that matters in it.`
+- The lead agent only sees your final summary, so put everything that matters in it.
+- If your tools are no longer available, stop researching and write your final summary from what you have found so far.`
+
+/** Steps a run may take. The last one has no tools, so it writes the summary. */
+export const WEB_RESEARCHER_MAX_STEPS = 8
+
+const FINAL_STEP_INSTRUCTIONS = `${WEB_RESEARCHER_SYSTEM_PROMPT}
+
+This is your last step and your tools are no longer available. Write your final summary now, with the full source URL for each finding.`
 
 // Plain wording: the lead must not read an empty run as a success.
 const NO_FINDINGS_SUMMARY =
@@ -62,12 +71,15 @@ type CreateWebResearcherToolArgs = {
   fetchTool: typeof fetchTool
   /** Overrides the configured subagent model (tests). */
   model?: LanguageModel
+  /** Clock for throttling streamed updates (tests). */
+  now?: () => number
 }
 
 export function createWebResearcherTool({
   searchTool,
   fetchTool,
-  model
+  model,
+  now
 }: CreateWebResearcherToolArgs): Tool<{ task: string }, UIMessage> {
   return tool({
     description:
@@ -79,7 +91,13 @@ export function createWebResearcherTool({
         model: model ?? getModel(createModelId(subagentModel)),
         instructions: WEB_RESEARCHER_SYSTEM_PROMPT,
         tools: { search: searchTool, fetch: fetchTool },
-        stopWhen: isStepCount(8),
+        stopWhen: isStepCount(WEB_RESEARCHER_MAX_STEPS),
+        // A run still calling tools at the cap would otherwise end on a tool
+        // step, and the lead would get no summary or URLs to cite.
+        prepareStep: ({ stepNumber }) =>
+          stepNumber === WEB_RESEARCHER_MAX_STEPS - 1
+            ? { activeTools: [], instructions: FINAL_STEP_INSTRUCTIONS }
+            : undefined,
         // Set explicitly: the provider SDK doesn't know every current model's
         // output limit and warns when it has to guess.
         maxOutputTokens: 4096,
@@ -111,9 +129,10 @@ export function createWebResearcherTool({
           }),
           terminateOnError: true
         })
-        for await (const message of messages) {
-          yield message
-        }
+        // Slimmed and coalesced: the UI needs no page text, and every update
+        // re-sends the whole run. Text is kept whole, so the last update holds
+        // the full summary that toModelOutput gives the lead.
+        yield* throttleSubagentUpdates(messages, { now })
       } catch (error) {
         throw fatalError ?? error
       }

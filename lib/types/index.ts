@@ -41,6 +41,8 @@ export type SearchResultItem = {
   title: string
   url: string
   content: string
+  /** Set when `content` was dropped to save space (a subagent's fetch). */
+  contentLength?: number
 }
 
 export type ExaSearchResultItem = {
