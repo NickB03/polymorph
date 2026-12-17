@@ -42,6 +42,7 @@ const toolWiringMocks = vi.hoisted(() => {
     createSearchTool: vi.fn(() => rawSearchTool),
     createServerTool: vi.fn(() => ({ execute: vi.fn() })),
     createTodoTools: vi.fn(() => ({ todoWrite: { execute: vi.fn() } })),
+    createWebResearcherTool: vi.fn(() => ({ execute: vi.fn() })),
     ToolLoopAgent: vi.fn(config => ({ config })),
     isStepCount: vi.fn(maxSteps => ({ maxSteps })),
     tool: vi.fn(config => config),
@@ -166,6 +167,10 @@ vi.mock('@/lib/tools/todo', () => ({
   createTodoTools: toolWiringMocks.createTodoTools
 }))
 
+vi.mock('@/lib/agents/chat/subagents/web-researcher', () => ({
+  createWebResearcherTool: toolWiringMocks.createWebResearcherTool
+}))
+
 vi.mock('@/lib/tools/update-canvas-artifact/server', () => ({
   serverTool: toolWiringMocks.createServerTool
 }))
@@ -268,6 +273,12 @@ describe('chat agent registry', () => {
 
     expect(tools.webResearcher).toBeDefined()
     expect(tools.webResearcher.execute).toEqual(expect.any(Function))
+    expect(toolWiringMocks.createWebResearcherTool).toHaveBeenCalledTimes(1)
+    expect(toolWiringMocks.createWebResearcherTool).toHaveBeenCalledWith(
+      expect.objectContaining({
+        searchTool: toolWiringMocks.configuredSearchTool
+      })
+    )
   })
 
   it('passes the configured search instance through factory-built tools', async () => {

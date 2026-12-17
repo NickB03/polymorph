@@ -116,6 +116,32 @@ describe('search-mode-prompts', () => {
     expect(CHAT_MODE_PROMPT).not.toContain('webResearcher')
   })
 
+  it('RESEARCH_MODE_PROMPT carries the webResearcher citation exception in its general citation rules', () => {
+    const exception =
+      'Exception: findings from webResearcher summaries use `[n](https://source-url)` (see Delegating to webResearcher subagents).'
+    const criticalStart = RESEARCH_MODE_PROMPT.indexOf(
+      '**CRITICAL: You MUST cite sources inline using the [number](#toolCallId) format**'
+    )
+    const criticalItem = RESEARCH_MODE_PROMPT.slice(
+      criticalStart,
+      RESEARCH_MODE_PROMPT.indexOf('\n\n', criticalStart)
+    )
+    const formatStart = RESEARCH_MODE_PROMPT.indexOf('Citation Format:')
+    const formatSection = RESEARCH_MODE_PROMPT.slice(
+      formatStart,
+      RESEARCH_MODE_PROMPT.indexOf(
+        '**CRITICAL CITATION PLACEMENT RULES**',
+        formatStart
+      )
+    )
+
+    expect(criticalStart).toBeGreaterThan(-1)
+    expect(formatStart).toBeGreaterThan(-1)
+    expect(criticalItem).toContain(exception)
+    expect(formatSection).toContain(exception)
+    expect(CHAT_MODE_PROMPT).not.toContain('webResearcher')
+  })
+
   it('RESEARCH_MODE_PROMPT makes explicit competitorResearch requests mandatory', () => {
     expect(RESEARCH_MODE_PROMPT).toContain(
       'If the user explicitly asks to call or use competitorResearch'
