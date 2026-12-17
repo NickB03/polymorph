@@ -48728,6 +48728,54 @@
       "source_file": "lib/utils/run-tree.ts",
       "source_location": "L139",
       "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test",
+      "label": "web-researcher-telemetry.test.ts",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test_agentsettings",
+      "label": "agentSettings",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test_constructor",
+      "label": "constructor()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test_stubtool",
+      "label": "stubTool",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test_args",
+      "label": "Args",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "tests_web_researcher_telemetry_test_runonce",
+      "label": "runOnce()",
+      "file_type": "code",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L34",
+      "_origin": "ast"
     }
   ],
   "links": [
@@ -156767,6 +156815,67 @@
       "confidence_score": 1.0,
       "source_file": "lib/utils/run-tree.ts",
       "source_location": "L171",
+      "weight": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test",
+      "target": "tests_web_researcher_telemetry_test_agentsettings",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test",
+      "target": "tests_web_researcher_telemetry_test_constructor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test",
+      "target": "tests_web_researcher_telemetry_test_stubtool",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test",
+      "target": "tests_web_researcher_telemetry_test_args",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test",
+      "target": "tests_web_researcher_telemetry_test_runonce",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0
+    },
+    {
+      "source": "tests_web_researcher_telemetry_test_runonce",
+      "target": "subagents_web_researcher_createwebresearchertool",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 1.0,
+      "source_file": "lib/agents/chat/__tests__/web-researcher-telemetry.test.ts",
+      "source_location": "L35",
       "weight": 1.0
     }
   ]
