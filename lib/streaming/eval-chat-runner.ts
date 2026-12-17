@@ -1,7 +1,8 @@
-import { convertToModelMessages, pruneMessages, readUIMessageStream } from 'ai'
+import { pruneMessages, readUIMessageStream } from 'ai'
 import { randomUUID } from 'crypto'
 
 import { createChatAgent } from '@/lib/agents/chat/registry'
+import { convertChatMessages } from '@/lib/streaming/helpers/convert-chat-messages'
 import { inlineFileUrls } from '@/lib/streaming/helpers/inline-file-urls'
 import {
   needsReasoningStrip,
@@ -269,16 +270,6 @@ export async function runEvalChat({
     ? stripReasoningParts(uiMessages)
     : uiMessages
 
-  let modelMessages = await convertToModelMessages(messagesToConvert)
-  modelMessages = pruneMessages({
-    messages: modelMessages,
-    reasoning: 'before-last-message',
-    toolCalls: 'before-last-2-messages',
-    emptyMessages: 'remove'
-  })
-  modelMessages = await inlineFileUrls(modelMessages, null)
-  modelMessages = maybeTruncateMessages(modelMessages, model)
-
   const executeReplay = async () => {
     const researchAgent = createChatAgent({
       model: modelId,
@@ -297,6 +288,21 @@ export async function runEvalChat({
         ...(corpusVersion ? { corpusVersion } : {})
       }
     })
+
+    // Converted after the agent exists: its tools turn saved subagent runs
+    // into their summaries.
+    let modelMessages = await convertChatMessages(
+      messagesToConvert,
+      researchAgent.tools
+    )
+    modelMessages = pruneMessages({
+      messages: modelMessages,
+      reasoning: 'before-last-message',
+      toolCalls: 'before-last-2-messages',
+      emptyMessages: 'remove'
+    })
+    modelMessages = await inlineFileUrls(modelMessages, null)
+    modelMessages = maybeTruncateMessages(modelMessages, model)
 
     const result = await researchAgent.stream({
       messages: modelMessages,

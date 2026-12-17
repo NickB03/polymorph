@@ -382,6 +382,40 @@ describe('runEvalChat', () => {
     expect(result.traceId).toBeUndefined()
   })
 
+  it("converts the conversation with the agent's tools", async () => {
+    const tools = { webResearcher: {} }
+    mockReadUIMessageStream.mockImplementation(async function* () {
+      yield { role: 'assistant', parts: [{ type: 'text', text: 'Answer' }] }
+    })
+    mockResearcher.mockReturnValue({
+      tools,
+      stream: vi.fn().mockResolvedValue({
+        toUIMessageStream: vi.fn(() => new ReadableStream())
+      })
+    })
+
+    await runEvalChat({
+      caseId: 'case-1',
+      suite: 'smoke',
+      conversation: [
+        { role: 'user', parts: [{ type: 'text', text: 'Research X' }] }
+      ] as any,
+      searchMode: 'research',
+      modelType: 'quality',
+      model: {
+        id: 'gemini-3-flash',
+        name: 'Gemini 3 Flash',
+        provider: 'Google',
+        providerId: 'gateway'
+      }
+    })
+
+    expect(mockConvertToModelMessages).toHaveBeenCalledWith(expect.any(Array), {
+      tools,
+      ignoreIncompleteToolCalls: true
+    })
+  })
+
   it('emits eval replay telemetry only when both tracing flags are enabled', async () => {
     mockIsTracingEnabled.mockReturnValue(true)
     mockIsEvalReplayTracingEnabled.mockReturnValue(true)

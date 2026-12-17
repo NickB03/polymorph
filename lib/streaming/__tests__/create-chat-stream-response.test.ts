@@ -69,12 +69,6 @@ vi.mock('@/lib/agents/chat/message-contract', () => ({
   }))
 }))
 
-vi.mock('@/lib/agents/researcher', () => ({
-  researcher: vi.fn(() => {
-    throw new Error('stream primitive must not construct researcher directly')
-  })
-}))
-
 vi.mock('@/lib/db/actions', () => ({
   getChatOwnerId: (...args: unknown[]) => mockGetChatOwnerId(...args),
   loadCanvasArtifactByChatId: (...args: unknown[]) =>
@@ -120,6 +114,8 @@ vi.mock('@/lib/utils/telemetry', () => ({
 vi.mock('@/lib/streaming/helpers/stream-related-questions', () => ({
   streamRelatedQuestions: vi.fn()
 }))
+
+import { convertToModelMessages } from 'ai'
 
 import { createChatStreamResponse } from '@/lib/streaming/create-chat-stream-response'
 import { prepareMessages } from '@/lib/streaming/helpers/prepare-messages'
@@ -231,6 +227,22 @@ describe('createChatStreamResponse', () => {
         'otel-trace-1',
         undefined // no stale guard on a completed response
       )
+    })
+  })
+
+  it("converts history with the agent's tools and drops unfinished tool calls", async () => {
+    const tools = { webResearcher: {} }
+    const agentFactory = vi.fn(
+      () => ({ stream: mockAgentStream, tools }) as any
+    )
+
+    await createChatStreamResponse(baseRequestConfig(agentFactory))
+
+    await vi.waitFor(() => {
+      expect(convertToModelMessages).toHaveBeenCalledWith(expect.any(Array), {
+        tools,
+        ignoreIncompleteToolCalls: true
+      })
     })
   })
 
