@@ -12,6 +12,7 @@ export interface ModelsConfig {
     byMode: Record<SearchMode, Record<ModelType, Model>>
     relatedQuestions: Model
     trendingSuggestions: Model
+    subagent: Model
   }
 }
 
@@ -20,7 +21,7 @@ let cachedProfile: string | null = null
 
 const VALID_MODEL_TYPES: ModelType[] = ['speed', 'quality']
 
-function validateModelsConfigStructure(
+export function validateModelsConfigStructure(
   json: unknown
 ): asserts json is ModelsConfig {
   if (!json || typeof json !== 'object') {
@@ -36,7 +37,8 @@ function validateModelsConfigStructure(
   if (
     !parsed.models.byMode ||
     !parsed.models.relatedQuestions ||
-    !parsed.models.trendingSuggestions
+    !parsed.models.trendingSuggestions ||
+    !parsed.models.subagent
   ) {
     throw new Error('Invalid models config: missing required sections')
   }
@@ -50,6 +52,9 @@ function validateModelsConfigStructure(
     throw new Error(
       'Invalid models config: trendingSuggestions must be an object'
     )
+  }
+  if (typeof parsed.models.subagent !== 'object') {
+    throw new Error('Invalid models config: subagent must be an object')
   }
 
   for (const searchMode of VALID_SEARCH_MODES) {
@@ -106,4 +111,9 @@ export function getModelsConfig(): ModelsConfig {
     return loadModelsConfigSync()
   }
   return cachedConfig
+}
+
+// Model for subagents (e.g. webResearcher) that the lead agent delegates to
+export function getSubagentModelConfig(): Model {
+  return getModelsConfig().models.subagent
 }

@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { loadModelsConfigSync } from '../load-models-config'
+import defaultConfig from '@/config/models/default.json'
+
+import {
+  getSubagentModelConfig,
+  loadModelsConfigSync,
+  validateModelsConfigStructure
+} from '../load-models-config'
 
 // Both default and cloud profiles run chat/research on Claude Opus 5.5 with
 // adaptive thinking (it cannot be disabled; effort sets the depth) and a
@@ -69,5 +75,30 @@ describe('loadModelsConfig — Anthropic provider options', () => {
         })
       }
     })
+
+    it('exposes a subagent model copied from relatedQuestions at effort low', () => {
+      const config = loadModelsConfigSync()
+      const model = getSubagentModelConfig()
+      expect(model.id).toBeTruthy()
+      expect(model.providerOptions?.anthropic?.effort).toBe('low')
+      expect(model).toEqual(config.models.relatedQuestions)
+    })
+  })
+})
+
+describe('validateModelsConfigStructure', () => {
+  const valid = structuredClone(defaultConfig)
+
+  it('accepts the default config', () => {
+    expect(() => validateModelsConfigStructure(valid)).not.toThrow()
+  })
+
+  it('rejects a config without models.subagent', () => {
+    expect(() =>
+      validateModelsConfigStructure({
+        ...valid,
+        models: { ...valid.models, subagent: undefined }
+      })
+    ).toThrow('Invalid models config: missing required sections')
   })
 })

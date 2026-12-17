@@ -98,6 +98,20 @@
           "effort": "low"
         }
       }
+    },
+    "subagent": {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "providerId": "anthropic",
+      "providerOptions": {
+        "anthropic": {
+          "thinking": {
+            "type": "disabled"
+          },
+          "effort": "low"
+        }
+      }
     }
   }
 }
