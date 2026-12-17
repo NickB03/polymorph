@@ -52,10 +52,12 @@ Decisions made where the spec was silent: subagents run in Research mode only; o
 ### Task 1: Subagent model entry in the models config
 
 **Files:**
+
 - Modify: `config/models/default.json`, `config/models/cloud.json`, `lib/config/load-models-config.ts`
 - Test: `lib/config/__tests__/load-models-config.test.ts`
 
 **Interfaces:**
+
 - Produces: `ModelsConfig['models']['subagent']: Model`; `getSubagentModelConfig(): Model` (sync, uses `getModelsConfig()`).
 
 - [ ] **Step 1: Write the failing tests**
@@ -67,8 +69,9 @@ it('exposes a subagent model in both profiles', () => {
   expect(model.providerOptions?.anthropic?.effort).toBe('low')
 })
 it('rejects a config without models.subagent', () => {
-  expect(() => validateWith({ ...valid, models: { ...valid.models, subagent: undefined } }))
-    .toThrow('Invalid models config: missing required sections')
+  expect(() =>
+    validateWith({ ...valid, models: { ...valid.models, subagent: undefined } })
+  ).toThrow('Invalid models config: missing required sections')
 })
 ```
 
@@ -82,10 +85,12 @@ it('rejects a config without models.subagent', () => {
 ### Task 2: The `webResearcher` subagent tool
 
 **Files:**
+
 - Create: `lib/agents/chat/subagents/web-researcher.ts`, `lib/agents/chat/subagents/names.ts`
 - Test: `lib/agents/chat/__tests__/web-researcher.test.ts`
 
 **Interfaces:**
+
 - Consumes: `getSubagentModelConfig()` (Task 1); `createSearchTool`, `fetchTool`; `getModel`, `createModelId`; `isTracingEnabled`, `telemetryRecordingOptions`.
 - Produces:
   - `names.ts` (client-safe, no server imports): `export const SUBAGENT_TOOL_NAMES = ['webResearcher'] as const`, `export type SubagentToolName = (typeof SUBAGENT_TOOL_NAMES)[number]`, `export function isSubagentToolName(name: string): name is SubagentToolName`.
@@ -97,22 +102,34 @@ it('rejects a config without models.subagent', () => {
 it('yields growing UIMessages and ends with the final text', async () => {
   const outputs = await collectAll(tool.execute!({ task: 'Find X' }, ctx))
   expect(outputs.length).toBeGreaterThan(1)
-  expect(outputs.at(-1)!.parts.findLast(p => p.type === 'text')?.text).toBe('Summary of X')
+  expect(outputs.at(-1)!.parts.findLast(p => p.type === 'text')?.text).toBe(
+    'Summary of X'
+  )
 })
 it('gives the lead only the last text part', () => {
-  expect(tool.toModelOutput!({ output: messageWithSearchAndText })).toEqual({ type: 'text', value: 'Summary of X' })
+  expect(tool.toModelOutput!({ output: messageWithSearchAndText })).toEqual({
+    type: 'text',
+    value: 'Summary of X'
+  })
 })
 it('falls back when the subagent wrote no text', () => {
-  expect(tool.toModelOutput!({ output: messageWithNoText })).toEqual({ type: 'text', value: 'Task completed.' })
+  expect(tool.toModelOutput!({ output: messageWithNoText })).toEqual({
+    type: 'text',
+    value: 'Task completed.'
+  })
 })
 it('stops when the parent aborts', async () => {
   const controller = new AbortController()
-  const run = collectAll(tool.execute!({ task: 'slow' }, { ...ctx, abortSignal: controller.signal }))
+  const run = collectAll(
+    tool.execute!({ task: 'slow' }, { ...ctx, abortSignal: controller.signal })
+  )
   controller.abort()
   await expect(run).rejects.toThrow()
 })
 it('surfaces a model error as a thrown error', async () => {
-  await expect(collectAll(failingTool.execute!({ task: 'x' }, ctx))).rejects.toThrow()
+  await expect(
+    collectAll(failingTool.execute!({ task: 'x' }, ctx))
+  ).rejects.toThrow()
 })
 ```
 
@@ -124,10 +141,12 @@ it('surfaces a model error as a thrown error', async () => {
 ### Task 3: Wire the subagent into Research mode
 
 **Files:**
+
 - Modify: `lib/agents/chat/toolset.ts`, `lib/agents/chat/research.ts`, `lib/agents/chat/specialists.ts`, `lib/agents/prompts/search-mode-prompts.ts`
 - Test: `lib/agents/chat/__tests__/registry.test.ts`, `lib/agents/chat/__tests__/specialists.test.ts`
 
 **Interfaces:**
+
 - Consumes: `createWebResearcherTool` (Task 2).
 - Produces: `ChatAgentTools['webResearcher']`; `webResearcherSpecialist` (via `defineChatSpecialist`, `systemPrompt: WEB_RESEARCHER_SYSTEM_PROMPT`, `toolNames: ['webResearcher']`) added to `chatSpecialistFixtures`.
 
@@ -149,24 +168,32 @@ expect(getResearchModePrompt()).toContain('webResearcher')
 ### Task 4: Convert history with summaries only
 
 **Files:**
+
 - Create: `lib/streaming/helpers/convert-chat-messages.ts`
 - Modify: the three conversion sites named in review item 2
 - Test: `lib/streaming/helpers/__tests__/convert-chat-messages.test.ts` (or beside the existing helper tests)
 
 **Interfaces:**
+
 - Produces: `convertChatMessages(messages: UIMessage[], tools?: ToolSet): Promise<ModelMessage[]>`, which calls `convertToModelMessages(messages, { tools, ignoreIncompleteToolCalls: true })`. Confirm the `tools` option name in `node_modules/ai` type definitions; the test below fails if it is wrong.
 
 - [ ] **Step 1: Write the failing tests**
 
 ```ts
 it('replaces a finished subagent output with its summary', async () => {
-  const model = await convertChatMessages([userMsg, assistantWithWebResearcherPart], { webResearcher: tool })
+  const model = await convertChatMessages(
+    [userMsg, assistantWithWebResearcherPart],
+    { webResearcher: tool }
+  )
   const json = JSON.stringify(model)
   expect(json).toContain('Summary of X')
   expect(json).not.toContain('raw page text from fetch')
 })
 it('drops tool calls that never finished', async () => {
-  const model = await convertChatMessages([userMsg, assistantWithInputOnlyPart], {})
+  const model = await convertChatMessages(
+    [userMsg, assistantWithInputOnlyPart],
+    {}
+  )
   expect(JSON.stringify(model)).not.toContain('tool-call')
 })
 ```
@@ -183,12 +210,14 @@ it('drops tool calls that never finished', async () => {
 ### Task 5: `SubagentStatusLine`
 
 **Files:**
+
 - Create: `components/subagent-status-line.tsx`, `lib/types/subagent.ts`
 - Test: `components/subagent-status-line.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `ResearchStatusLine`, `ProcessHeader`, `CollapsibleMessage` patterns; `SubagentToolName` (Task 2).
-- Produces: `type SubagentToolPart = ToolUIPart & { type: \`tool-${SubagentToolName}\`; preliminary?: boolean; input?: { task?: string }; output?: UIMessage }`; `SubagentStatusLine(props: { part: SubagentToolPart; isMessageStreaming: boolean; onSelect?: (toolCallId: string) => void })`; `countSourcesRead(output?: UIMessage): number` (finished nested `tool-search` and `tool-fetch` parts).
+- Produces: `type SubagentToolPart = ToolUIPart & { type: \`tool-${SubagentToolName}\`; preliminary?: boolean; input?: { task?: string }; output?: UIMessage }`; `SubagentStatusLine(props: { part: SubagentToolPart; isMessageStreaming: boolean; onSelect?: (toolCallId: string) => void })`; `countSourcesRead(output?: UIMessage): number`(finished nested`tool-search`and`tool-fetch` parts).
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -209,10 +238,12 @@ it('calls onSelect with the toolCallId on click', ...)
 ### Task 6: Route subagent parts and count them in the plan card
 
 **Files:**
+
 - Modify: `components/render-message.tsx` (tool branch near lines 909 to 934; `scanTodoWriteParts`, lines 37 to 82)
 - Test: `components/render-message.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `isSubagentToolName` (Task 2), `SubagentStatusLine` (Task 5).
 
 - [ ] **Step 1: Write the failing tests**
@@ -236,11 +267,13 @@ it('renders an old message with only search and fetch parts exactly as before', 
 ### Task 7: The switch and its setting
 
 **Files:**
+
 - Create: `hooks/use-under-the-hood.ts`, `components/under-the-hood-switch.tsx`
 - Modify: `components/user-menu.tsx`, `components/header.tsx`
 - Test: `hooks/use-under-the-hood.test.tsx`, `components/user-menu.test.tsx`
 
 **Interfaces:**
+
 - Produces: `UNDER_THE_HOOD_COOKIE = 'underTheHood'`; `useUnderTheHood(): { enabled: boolean; setEnabled: (on: boolean) => void }` (reads `getCookie`, writes `setCookie(name, on ? '1' : '0', 365)`); `UnderTheHoodSwitch()` using `components/ui/switch.tsx`, label "Under the hood".
 
 - [ ] **Step 1: Write the failing tests:** off when no cookie; `setEnabled(true)` writes `underTheHood=1`; a fresh hook reads it back as on; the user menu shows the switch.
@@ -252,11 +285,13 @@ it('renders an old message with only search and fetch parts exactly as before', 
 ### Task 8: Run tree data
 
 **Files:**
+
 - Create: `lib/utils/run-tree.ts`
 - Modify: `components/activity/activity-context.tsx`, `hooks/use-activity-feed.ts`
 - Test: `lib/utils/run-tree.test.ts`, `hooks/use-activity-feed.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `isSubagentToolName`, `SubagentToolPart`, `useUnderTheHood`.
 - Produces:
   - `type RunNode = { id: string; parentId: string | null; kind: 'lead' | 'subagent' | 'tool'; label: string; status: 'running' | 'done' | 'error' | 'stopped'; startedAt?: number; endedAt?: number }`
@@ -272,11 +307,13 @@ it('renders an old message with only search and fetch parts exactly as before', 
 ### Task 9: `RunTree` in the activity panel
 
 **Files:**
+
 - Create: `components/activity/run-tree.tsx`
 - Modify: `components/activity/activity-panel.tsx`, `components/activity/activity-drawer.tsx`
 - Test: `components/activity/run-tree.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `RunNode`, `selectNode`, `selectedNodeId` (Task 8).
 - Produces: `RunTree(props: { nodes: RunNode[]; selectedId: string | null; onSelect: (id: string) => void })`.
 
@@ -289,10 +326,12 @@ it('renders an old message with only search and fetch parts exactly as before', 
 ### Task 10: Status line opens the tree
 
 **Files:**
+
 - Modify: `components/render-message.tsx`
 - Test: `components/render-message.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `SubagentStatusLine.onSelect` (Task 5), `selectNode`, `open`, `useUnderTheHood`.
 
 - [ ] **Step 1: Write the failing tests:** with the switch on, clicking a status line calls `selectNode(toolCallId)` and `open()`; with it off, clicking only expands the line.
@@ -302,20 +341,25 @@ it('renders an old message with only search and fetch parts exactly as before', 
 ### Task 11: Owner-only trace link
 
 **Files:**
+
 - Create: `lib/observability/trace-url.ts`
 - Modify: `app/(chat)/search/[id]/page.tsx`, `app/(chat)/page.tsx`, `components/chat.tsx`, `components/render-message.tsx`, `components/message-actions.tsx`, `.env.local.example`
 - Test: `lib/observability/trace-url.test.ts`, `components/message-actions.test.tsx`
 
 **Interfaces:**
+
 - Produces: `buildTraceUrl(traceId: string): string | null`, reading `NEXT_PUBLIC_PHOENIX_TRACE_URL_TEMPLATE` (must contain `{traceId}`; returns null when unset or missing the token). New prop `isOwner: boolean` on `Chat` → `RenderMessage` → `MessageActions` (default `false`).
 
 - [ ] **Step 1: Write the failing tests**
 
 ```ts
-expect(buildTraceUrl('abc')).toBeNull()                                   // env unset
+expect(buildTraceUrl('abc')).toBeNull() // env unset
 // with template 'https://phoenix.example/projects/p/traces/{traceId}'
-expect(buildTraceUrl('abc')).toBe('https://phoenix.example/projects/p/traces/abc')
+expect(buildTraceUrl('abc')).toBe(
+  'https://phoenix.example/projects/p/traces/abc'
+)
 ```
+
 ```tsx
 it('shows "Open trace" for the owner with the switch on', ...)
 it('hides it for a visitor even with the switch on', ...)
