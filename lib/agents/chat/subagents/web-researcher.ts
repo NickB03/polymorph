@@ -1,0 +1,104 @@
+import {
+  isStepCount,
+  type LanguageModel,
+  readUIMessageStream,
+  type Tool,
+  tool,
+  ToolLoopAgent,
+  toUIMessageStream,
+  type UIMessage
+} from 'ai'
+import { z } from 'zod'
+
+import { getSubagentModelConfig } from '@/lib/config/load-models-config'
+import type { fetchTool } from '@/lib/tools/fetch/server'
+import type { createSearchTool } from '@/lib/tools/search/server'
+import { createModelId } from '@/lib/utils'
+import { getModel } from '@/lib/utils/registry'
+import {
+  isTracingEnabled,
+  telemetryRecordingOptions
+} from '@/lib/utils/telemetry'
+
+export const webResearcherInputSchema = z.object({
+  task: z.string().min(1).max(2000)
+})
+
+export const WEB_RESEARCHER_SYSTEM_PROMPT = `You are a web research subagent. A lead agent has handed you one focused research task.
+
+- Use the search tool to find sources, and the fetch tool to read the most relevant pages.
+- Stay on the task you were given. Do not research anything else.
+- Prefer primary and recent sources. Note when sources disagree.
+- When you are done, end with a summary of your findings, under 300 words. Cite the source URL for every claim.
+- The lead agent only sees your final summary, so put everything that matters in it.`
+
+const FALLBACK_SUMMARY = 'Task completed.'
+
+type CreateWebResearcherToolArgs = {
+  searchTool: ReturnType<typeof createSearchTool>
+  fetchTool: typeof fetchTool
+  /** Overrides the configured subagent model (tests). */
+  model?: LanguageModel
+}
+
+export function createWebResearcherTool({
+  searchTool,
+  fetchTool,
+  model
+}: CreateWebResearcherToolArgs): Tool<{ task: string }, UIMessage> {
+  return tool({
+    description:
+      'Delegate one focused web research task to a subagent that searches and reads pages on its own, then returns a short summary with source URLs. Call it several times in one step to research separate questions in parallel. Give each call a self-contained task.',
+    inputSchema: webResearcherInputSchema,
+    execute: async function* ({ task }, { abortSignal }) {
+      const subagentModel = getSubagentModelConfig()
+      const agent = new ToolLoopAgent({
+        model: model ?? getModel(createModelId(subagentModel)),
+        instructions: WEB_RESEARCHER_SYSTEM_PROMPT,
+        tools: { search: searchTool, fetch: fetchTool },
+        stopWhen: isStepCount(8),
+        // Set explicitly: the provider SDK doesn't know every current model's
+        // output limit and warns when it has to guess.
+        maxOutputTokens: 4096,
+        ...(subagentModel.providerOptions && {
+          providerOptions: subagentModel.providerOptions
+        }),
+        telemetry: {
+          isEnabled: isTracingEnabled(),
+          functionId: 'web-researcher-subagent',
+          ...telemetryRecordingOptions()
+        }
+      })
+
+      // toUIMessageStream hides error details behind a generic message;
+      // keep the original so the tool fails with the real cause.
+      let streamError: unknown
+      try {
+        const result = await agent.stream({ prompt: task, abortSignal })
+        const messages = readUIMessageStream<UIMessage>({
+          stream: toUIMessageStream({
+            stream: result.stream,
+            onError: error => {
+              streamError ??= error
+              return 'The web researcher hit an error.'
+            }
+          }),
+          terminateOnError: true
+        })
+        for await (const message of messages) {
+          yield message
+        }
+      } catch (error) {
+        throw streamError ?? error
+      }
+
+      // An abort ends the stream quietly; fail the tool so the run stops.
+      abortSignal?.throwIfAborted()
+    },
+    toModelOutput: ({ output }) => {
+      const lastText = output?.parts.findLast(part => part.type === 'text')
+      const value = lastText?.text.trim()
+      return { type: 'text', value: value || FALLBACK_SUMMARY }
+    }
+  })
+}
