@@ -4,6 +4,10 @@ import { useEffect, useRef } from 'react'
 
 import type { ToolPart, UIMessage, UIMessageMetadata } from '@/lib/types/ai'
 import type { ChatStatus } from '@/lib/utils'
+import { isChatLoading } from '@/lib/utils'
+import { buildRunNodes, type RunNode } from '@/lib/utils/run-tree'
+
+import { useUnderTheHood } from '@/hooks/use-under-the-hood'
 
 import type { ActivityItem } from '@/components/activity/activity-context'
 import { useActivity } from '@/components/activity/activity-context'
@@ -29,6 +33,57 @@ function getActivityItemId(
   return `${type}:${rawId}`
 }
 
+type NodeTimes = { startedAt?: number; endedAt?: number }
+
+/**
+ * Adds client-observed times to run nodes. A node gets startedAt when it is
+ * first seen running (only possible while its message streams live) and
+ * endedAt when a timed node reaches a final status. Nodes first seen already
+ * finished, as in saved chats, get no times. Mutates the times map.
+ */
+function stampRunNodeTimes(
+  nodes: RunNode[],
+  times: Map<string, NodeTimes>,
+  now: number
+): RunNode[] {
+  return nodes.map(node => {
+    let entry = times.get(node.id)
+    if (!entry) {
+      entry = node.status === 'running' ? { startedAt: now } : {}
+      times.set(node.id, entry)
+    } else if (
+      entry.startedAt !== undefined &&
+      entry.endedAt === undefined &&
+      node.status !== 'running'
+    ) {
+      entry.endedAt = now
+    }
+    return {
+      ...node,
+      ...(entry.startedAt !== undefined && { startedAt: entry.startedAt }),
+      ...(entry.endedAt !== undefined && { endedAt: entry.endedAt })
+    }
+  })
+}
+
+function areRunNodesEqual(a: RunNode[], b: RunNode[]): boolean {
+  return (
+    a.length === b.length &&
+    a.every((node, index) => {
+      const other = b[index]
+      return (
+        node.id === other.id &&
+        node.parentId === other.parentId &&
+        node.kind === other.kind &&
+        node.label === other.label &&
+        node.status === other.status &&
+        node.startedAt === other.startedAt &&
+        node.endedAt === other.endedAt
+      )
+    })
+  )
+}
+
 function shouldUpdateItem(
   item: ActivityItem | undefined,
   nextState: ActivityItem['state']
@@ -41,9 +96,17 @@ export function useActivityFeed(
   status: ChatStatus | undefined,
   chatId: string | undefined
 ): { isResearchMode: boolean } {
-  const { state, addItem, updateItem, setResearchMode, reset, open } =
-    useActivity()
+  const {
+    state,
+    addItem,
+    updateItem,
+    setResearchMode,
+    setRunNodes,
+    reset,
+    open
+  } = useActivity()
   const canvas = useCanvas()
+  const { enabled: isUnderTheHoodOn } = useUnderTheHood()
   const seenIds = useRef<Set<string>>(new Set())
   const hasAutoOpened = useRef(false)
   const pendingAutoOpen = useRef(false)
@@ -54,12 +117,18 @@ export function useActivityFeed(
   // detect a chat change from inside its own body — reads are allowed in
   // effects, but the previous render-time compare flagged react-hooks/refs.
   const scanChatIdRef = useRef<string | undefined>(undefined)
+  // Client-observed run tree times, keyed by node id. UI parts carry no
+  // timestamps, so only runs watched live in this session get times.
+  const runNodeTimes = useRef<Map<string, NodeTimes>>(new Map())
+  const lastRunNodes = useRef<RunNode[]>([])
 
   // Reset on chatId change
   useEffect(() => {
     if (chatId !== prevChatId.current) {
       prevChatId.current = chatId
       seenIds.current.clear()
+      runNodeTimes.current.clear()
+      lastRunNodes.current = []
       hasAutoOpened.current = false
       pendingAutoOpen.current = false
       reset()
@@ -100,6 +169,20 @@ export function useActivityFeed(
     const label = isResearch ? 'Report' : 'Quick Search'
     if (isResearch !== state.isResearchMode) {
       setResearchMode(isResearch, label)
+    }
+
+    // The run tree follows the same message as the feed: the latest
+    // assistant message. It is live only while it is also the last message.
+    const isLastAssistantStreaming =
+      messages[messages.length - 1] === lastAssistant && isChatLoading(status)
+    const runNodes = stampRunNodeTimes(
+      buildRunNodes(lastAssistant, isLastAssistantStreaming),
+      runNodeTimes.current,
+      Date.now()
+    )
+    if (!areRunNodesEqual(runNodes, lastRunNodes.current)) {
+      lastRunNodes.current = runNodes
+      setRunNodes(runNodes)
     }
 
     if (!lastAssistant.parts) return
@@ -216,8 +299,9 @@ export function useActivityFeed(
       }
     }
 
-    // Auto-open panel on first activity in research mode
-    if (addedNew && isResearch && !hasAutoOpened.current) {
+    // Auto-open panel on first activity in research mode, only when the
+    // Under the hood switch is on. With it off the chat stays calm.
+    if (addedNew && isResearch && isUnderTheHoodOn && !hasAutoOpened.current) {
       if (canvas.isWorkspaceOpen) {
         pendingAutoOpen.current = true
       } else {
@@ -232,7 +316,9 @@ export function useActivityFeed(
     addItem,
     updateItem,
     setResearchMode,
+    setRunNodes,
     canvas.isWorkspaceOpen,
+    isUnderTheHoodOn,
     open,
     chatId
   ])

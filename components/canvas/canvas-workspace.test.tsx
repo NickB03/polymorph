@@ -56,7 +56,9 @@ const mockActivityState: ActivityState = {
   isOpen: false,
   isResearchMode: false,
   items: [],
-  searchModeLabel: null
+  searchModeLabel: null,
+  runNodes: [],
+  selectedNodeId: null
 }
 
 vi.mock('@/components/activity/activity-context', () => ({

@@ -14,6 +14,7 @@ import {
 import type { ToolPart } from '@/lib/types/ai'
 import type { SubagentToolPart } from '@/lib/types/subagent'
 import { cn } from '@/lib/utils'
+import { getToolRunStatus } from '@/lib/utils/run-tree'
 
 import { ToolSection } from './tool-section'
 
@@ -51,15 +52,12 @@ function isFinishedSourceStep(part: UIMessage['parts'][number]): boolean {
 }
 
 function getPhase(part: SubagentToolPart, isMessageStreaming: boolean): Phase {
-  // Subagent tools never use approvals (global constraint), so a denied part
-  // is unexpected; show it as failed rather than as a spinner.
-  if (part.state === 'output-error' || part.state === 'output-denied') {
-    return 'failed'
-  }
-  if (part.state === 'output-available' && !part.preliminary) return 'done'
-  // Not finished. A saved part can stay preliminary after Stop was pressed,
-  // so once the message is no longer streaming the run has stopped.
-  return isMessageStreaming ? 'running' : 'stopped'
+  // Shared with the run tree. Subagent tools never use approvals (global
+  // constraint), so a denied part counts as failed rather than a spinner. A
+  // saved part can stay preliminary after Stop was pressed, so once the
+  // message is no longer streaming an unfinished run has stopped.
+  const status = getToolRunStatus(part, isMessageStreaming)
+  return status === 'error' ? 'failed' : status
 }
 
 function getNestedSteps(output?: UIMessage): ToolPart[] {
