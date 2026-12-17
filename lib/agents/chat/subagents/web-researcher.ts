@@ -20,6 +20,11 @@ import {
   telemetryRecordingOptions
 } from '@/lib/utils/telemetry'
 
+import {
+  STOPPED_BEFORE_FINISHING_NOTE,
+  wasSubagentStopped
+} from './stopped-run'
+
 export const webResearcherInputSchema = z.object({
   task: z.string().min(1).max(2000)
 })
@@ -32,7 +37,9 @@ export const WEB_RESEARCHER_SYSTEM_PROMPT = `You are a web research subagent. A 
 - When you are done, end with a summary of your findings, under 300 words. Give the full source URL for each finding (https://...), so the lead agent can cite it.
 - The lead agent only sees your final summary, so put everything that matters in it.`
 
-const FALLBACK_SUMMARY = 'Task completed.'
+// Plain wording: the lead must not read an empty run as a success.
+const NO_FINDINGS_SUMMARY =
+  'The subagent stopped before reporting any findings.'
 const STEP_ERROR_TEXT = 'This step failed.'
 
 /** Passes a stream through, reporting the error of any `error` part. */
@@ -116,8 +123,14 @@ export function createWebResearcherTool({
     },
     toModelOutput: ({ output }) => {
       const lastText = output?.parts.findLast(part => part.type === 'text')
-      const value = lastText?.text.trim()
-      return { type: 'text', value: value || FALLBACK_SUMMARY }
+      const summary = lastText?.text.trim()
+      if (!summary) return { type: 'text', value: NO_FINDINGS_SUMMARY }
+      return {
+        type: 'text',
+        value: wasSubagentStopped(output)
+          ? `${summary}\n\n${STOPPED_BEFORE_FINISHING_NOTE}`
+          : summary
+      }
     }
   })
 }

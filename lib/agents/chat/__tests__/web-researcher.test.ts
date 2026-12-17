@@ -6,6 +6,11 @@ import { z } from 'zod'
 
 import { isSubagentToolName, SUBAGENT_TOOL_NAMES } from '../subagents/names'
 import {
+  markSubagentStopped,
+  STOPPED_BEFORE_FINISHING_NOTE,
+  wasSubagentStopped
+} from '../subagents/stopped-run'
+import {
   createWebResearcherTool,
   WEB_RESEARCHER_SYSTEM_PROMPT,
   webResearcherInputSchema
@@ -199,6 +204,31 @@ describe('subagent names', () => {
   })
 })
 
+describe('markSubagentStopped', () => {
+  it('returns a marked copy and keeps existing metadata', () => {
+    const message: UIMessage = {
+      ...messageWithSearchAndText,
+      metadata: { kept: true }
+    }
+    const before = JSON.stringify(message)
+
+    const marked = markSubagentStopped(message)
+
+    expect(JSON.stringify(message)).toBe(before)
+    expect(wasSubagentStopped(message)).toBe(false)
+    expect(wasSubagentStopped(marked)).toBe(true)
+    expect(marked.metadata).toMatchObject({ kept: true })
+    expect(marked.parts).toBe(message.parts)
+  })
+
+  it('treats messages without the mark as not stopped', () => {
+    expect(wasSubagentStopped(messageWithNoText)).toBe(false)
+    expect(wasSubagentStopped({ ...messageWithNoText, metadata: 'text' })).toBe(
+      false
+    )
+  })
+})
+
 describe('webResearcher subagent tool', () => {
   it('validates the task input', () => {
     expect(webResearcherInputSchema.safeParse({ task: '' }).success).toBe(false)
@@ -235,11 +265,36 @@ describe('webResearcher subagent tool', () => {
     })
   })
 
-  it('falls back when the subagent wrote no text', async () => {
-    expect(await toModelOutput(messageWithNoText)).toEqual({
+  it('says no findings were reported when the subagent wrote no text', async () => {
+    const result = await toModelOutput(messageWithNoText)
+    expect(result).toEqual({
       type: 'text',
-      value: 'Task completed.'
+      value: 'The subagent stopped before reporting any findings.'
     })
+    expect(JSON.stringify(result)).not.toMatch(/completed/i)
+  })
+
+  it('marks the summary of a run that was stopped before finishing', async () => {
+    expect(
+      await toModelOutput(markSubagentStopped(messageWithSearchAndText))
+    ).toEqual({
+      type: 'text',
+      value: `Summary of X\n\n${STOPPED_BEFORE_FINISHING_NOTE}`
+    })
+  })
+
+  it('does not add the stopped note twice when a stopped run wrote no text', async () => {
+    expect(await toModelOutput(markSubagentStopped(messageWithNoText))).toEqual(
+      {
+        type: 'text',
+        value: 'The subagent stopped before reporting any findings.'
+      }
+    )
+  })
+
+  it('leaves a finished summary unmarked', async () => {
+    const result = await toModelOutput(messageWithSearchAndText)
+    expect(JSON.stringify(result)).not.toContain(STOPPED_BEFORE_FINISHING_NOTE)
   })
 
   it('stops when the parent aborts before it starts', async () => {

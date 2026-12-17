@@ -1,7 +1,11 @@
-import { tool } from 'ai'
-import { describe, expect, it } from 'vitest'
+// @vitest-environment node
+
+import { type ModelMessage, tool } from 'ai'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
+import { createChatAgentById } from '@/lib/agents/chat/registry'
+import { STOPPED_BEFORE_FINISHING_NOTE } from '@/lib/agents/chat/subagents/stopped-run'
 import { createWebResearcherTool } from '@/lib/agents/chat/subagents/web-researcher'
 import type { UIMessage } from '@/lib/types/ai'
 
@@ -53,12 +57,27 @@ function webResearcherPart(extra: Record<string, unknown>) {
   }
 }
 
+function toolResultValue(model: ModelMessage[]): unknown {
+  const toolMessage = model.find(message => message.role === 'tool')
+  const content = toolMessage?.content
+  const result = Array.isArray(content)
+    ? content.find(part => part.type === 'tool-result')
+    : undefined
+  return result && 'output' in result && result.output.type === 'text'
+    ? result.output.value
+    : undefined
+}
+
 const finishedPart = webResearcherPart({
   state: 'output-available',
   output: subagentOutput([fetchPart, { type: 'text', text: 'Summary of X' }])
 })
 
 describe('convertChatMessages', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('replaces a finished subagent output with its summary', async () => {
     const model = await convertChatMessages(
       [userMsg, assistantWith([finishedPart])],
@@ -105,6 +124,36 @@ describe('convertChatMessages', () => {
 
     expect(json).toContain('Partial summary of X')
     expect(json).not.toContain('raw page text from fetch')
+    expect(toolResultValue(model)).toBe(
+      `Partial summary of X\n\n${STOPPED_BEFORE_FINISHING_NOTE}`
+    )
+  })
+
+  it('tells the lead a stopped subagent reported nothing when it wrote no text', async () => {
+    const stoppedPart = webResearcherPart({
+      state: 'output-available',
+      preliminary: true,
+      output: subagentOutput([fetchPart])
+    })
+
+    const model = await convertChatMessages(
+      [userMsg, assistantWith([stoppedPart])],
+      { webResearcher }
+    )
+
+    expect(toolResultValue(model)).toBe(
+      'The subagent stopped before reporting any findings.'
+    )
+  })
+
+  it('does not mark a subagent run that finished', async () => {
+    const model = await convertChatMessages(
+      [userMsg, assistantWith([finishedPart])],
+      { webResearcher }
+    )
+
+    expect(toolResultValue(model)).toBe('Summary of X')
+    expect(JSON.stringify(model)).not.toContain(STOPPED_BEFORE_FINISHING_NOTE)
   })
 
   it('does not change the messages it is given', async () => {
@@ -130,6 +179,8 @@ describe('convertChatMessages', () => {
     )
 
     expect(JSON.stringify(model)).not.toContain('tool-call')
+    expect(model[0]).toMatchObject({ role: 'user' })
+    expect(JSON.stringify(model[0])).toContain('Research X')
   })
 
   it('leaves outputs of tools without toModelOutput as they are', async () => {
@@ -148,4 +199,27 @@ describe('convertChatMessages', () => {
 
     expect(JSON.stringify(model)).toContain('Result title')
   })
+
+  // Every mode builds the same base tool set (activeTools only limits what
+  // the lead may call), so a webResearcher run saved in Research mode still
+  // converts to its summary after the user switches mode.
+  it.each(['search', 'build', 'research'] as const)(
+    'converts a saved subagent run with the %s agent tools',
+    async agentId => {
+      vi.spyOn(console, 'log').mockImplementation(() => {})
+      const agent = createChatAgentById(agentId, {
+        model: 'anthropic:claude-opus-5-5'
+      })
+
+      expect(agent.tools).toHaveProperty('webResearcher')
+
+      const model = await convertChatMessages(
+        [userMsg, assistantWith([finishedPart])],
+        agent.tools
+      )
+
+      expect(toolResultValue(model)).toBe('Summary of X')
+      expect(JSON.stringify(model)).not.toContain('raw page text from fetch')
+    }
+  )
 })
