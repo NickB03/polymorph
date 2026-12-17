@@ -30,6 +30,8 @@ interface ChatMessagesProps {
   status: UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>['status']
   chatId?: string
   isGuest?: boolean
+  /** True only when the viewer owns the chat; gates the trace link. */
+  isOwner?: boolean
   submitInteractiveToolOutput?: (params: {
     toolCallId: string
     output: unknown
@@ -49,6 +51,7 @@ export function ChatMessages({
   status,
   chatId,
   isGuest = false,
+  isOwner = false,
   submitInteractiveToolOutput,
   scrollContainerRef,
   onUpdateMessage,
@@ -232,6 +235,7 @@ export function ChatMessages({
                     citationMaps={allCitationMaps}
                     isResearchMode={isLatestMessage && isResearchMode}
                     onCanvasArtifactClick={onCanvasArtifactClick}
+                    isOwner={isOwner}
                   />
                 </div>
               )

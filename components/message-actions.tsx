@@ -3,14 +3,17 @@
 import { useMemo, useState } from 'react'
 
 import { UseChatHelpers } from '@ai-sdk/react'
-import { Copy, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Copy, ExternalLink, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { buildTraceUrl } from '@/lib/observability/trace-url'
 import type { SearchResultItem } from '@/lib/types'
 import type { UIDataTypes, UIMessage, UITools } from '@/lib/types/ai'
 import { cn, isChatLoading } from '@/lib/utils'
 import { processCitations } from '@/lib/utils/citation'
 import { isVoiceEnabled } from '@/lib/voice/config'
+
+import { useUnderTheHood } from '@/hooks/use-under-the-hood'
 
 import { Button } from './ui/button'
 import { SpeakButton } from './voice/speak-button'
@@ -27,6 +30,8 @@ interface MessageActionsProps {
   status?: UseChatHelpers<UIMessage<unknown, UIDataTypes, UITools>>['status']
   visible?: boolean
   citationMaps?: Record<string, Record<number, SearchResultItem>>
+  /** True only when the viewer owns the chat; gates the trace link. */
+  isOwner?: boolean
 }
 
 export function MessageActions({
@@ -39,7 +44,8 @@ export function MessageActions({
   className,
   status,
   visible = true,
-  citationMaps
+  citationMaps,
+  isOwner = false
 }: MessageActionsProps) {
   const [feedbackScore, setFeedbackScore] = useState<number | null>(
     initialFeedbackScore ?? null
@@ -51,6 +57,10 @@ export function MessageActions({
 
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false)
   const isLoading = isChatLoading(status)
+  const { enabled: isUnderTheHoodOn } = useUnderTheHood()
+  // Visitors never get a trace link, whatever their switch says.
+  const traceUrl =
+    isOwner && isUnderTheHoodOn && traceId ? buildTraceUrl(traceId) : null
 
   // Keep the element mounted during loading to preserve layout; otherwise skip rendering.
   if (!visible && !isLoading) {
@@ -145,6 +155,24 @@ export function MessageActions({
             size={14}
             className={feedbackScore === -1 ? 'fill-current' : ''}
           />
+        </Button>
+      )}
+      {traceUrl && (
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="rounded-full h-8 w-8"
+        >
+          <a
+            href={traceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open trace"
+            title="Open trace"
+          >
+            <ExternalLink size={14} />
+          </a>
         </Button>
       )}
     </div>

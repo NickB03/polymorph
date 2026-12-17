@@ -55,6 +55,7 @@ export default async function SearchPage(props: {
       id={id}
       savedMessages={messages}
       isGuest={!userId}
+      isOwner={!!userId && chat.userId === userId}
       initialCanvasArtifactId={canvasArtifact?.id}
     />
   )

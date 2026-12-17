@@ -63,12 +63,15 @@ export function Chat({
   savedMessages = EMPTY_MESSAGES,
   query,
   isGuest = false,
+  isOwner = false,
   initialCanvasArtifactId
 }: {
   id?: string
   savedMessages?: UIMessage[]
   query?: string
   isGuest?: boolean
+  /** Computed on the server: true only when the viewer owns this chat. */
+  isOwner?: boolean
   initialCanvasArtifactId?: string
 }) {
   const router = useRouter()
@@ -918,6 +921,7 @@ export function Chat({
           status={status}
           chatId={chatId}
           isGuest={isGuest}
+          isOwner={isOwner}
           submitInteractiveToolOutput={({
             toolCallId,
             output

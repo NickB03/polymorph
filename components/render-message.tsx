@@ -443,6 +443,8 @@ interface RenderMessageProps {
   isResearchMode?: boolean
   /** Callback when a canvas artifact card is clicked */
   onCanvasArtifactClick?: (artifactId: string) => void
+  /** True only when the viewer owns the chat; gates the trace link. */
+  isOwner?: boolean
 }
 
 export function RenderMessage({
@@ -459,7 +461,8 @@ export function RenderMessage({
   isLatestMessage = false,
   citationMaps = {},
   isResearchMode = false,
-  onCanvasArtifactClick
+  onCanvasArtifactClick,
+  isOwner = false
 }: RenderMessageProps) {
   const metadata = message.metadata as UIMessageMetadata | undefined
   // Only the latest message can be the one streaming; saved and earlier
@@ -770,6 +773,7 @@ export function RenderMessage({
               reload={reload}
               status={status}
               citationMaps={citationMaps}
+              isOwner={isOwner}
             />
           )
         }
@@ -1087,6 +1091,7 @@ export function RenderMessage({
         status={status}
         visible={shouldShow}
         citationMaps={citationMaps}
+        isOwner={isOwner}
       />
     )
   }

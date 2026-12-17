@@ -29,6 +29,7 @@ export type AnswerSectionProps = {
     options?: ChatRequestOptions
   ) => Promise<void | string | null | undefined>
   citationMaps?: Record<string, Record<number, SearchResultItem>>
+  isOwner?: boolean
 }
 
 export function AnswerSection({
@@ -41,7 +42,8 @@ export function AnswerSection({
   metadata,
   status,
   reload,
-  citationMaps
+  citationMaps,
+  isOwner = false
 }: AnswerSectionProps) {
   const handleReload = () => {
     if (reload) {
@@ -72,6 +74,7 @@ export function AnswerSection({
             status={status}
             visible={showActions}
             citationMaps={citationMaps}
+            isOwner={isOwner}
           />
         </div>
       )}
