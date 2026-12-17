@@ -43,6 +43,12 @@ describe('buildTraceUrl', () => {
     expect(buildTraceUrl('abc')).toBeNull()
   })
 
+  it('returns null for a dot-only trace id', () => {
+    vi.stubEnv(ENV, 'https://phoenix.example/traces/{traceId}')
+    expect(buildTraceUrl('.')).toBeNull()
+    expect(buildTraceUrl('..')).toBeNull()
+  })
+
   it('returns null for an empty trace id', () => {
     vi.stubEnv(ENV, 'https://phoenix.example/traces/{traceId}')
     expect(buildTraceUrl('')).toBeNull()

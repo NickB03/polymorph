@@ -10,8 +10,12 @@ const TRACE_ID_TOKEN = '{traceId}'
  * every call so tests can change it.
  */
 export function buildTraceUrl(traceId: string): string | null {
-  const template = process.env.NEXT_PUBLIC_PHOENIX_TRACE_URL_TEMPLATE?.trim()
+  // Plain static read so Next.js inlines it into the client bundle.
+  const rawTemplate = process.env.NEXT_PUBLIC_PHOENIX_TRACE_URL_TEMPLATE
+  const template = rawTemplate ? rawTemplate.trim() : ''
   if (!template || !traceId) return null
+  // '.' and '..' survive encodeURIComponent and would climb the URL path.
+  if (/^\.+$/.test(traceId)) return null
   if (!template.includes(TRACE_ID_TOKEN)) return null
   if (!/^https?:\/\//i.test(template)) return null
 
