@@ -8,7 +8,8 @@ import {
   Check,
   ChevronDown,
   CircleStop,
-  Loader2
+  Loader2,
+  PanelRightOpen
 } from 'lucide-react'
 
 import type { ToolPart } from '@/lib/types/ai'
@@ -102,6 +103,7 @@ export function SubagentStatusLine({
   const [isOpen, setIsOpen] = useState(false)
   const [openStepId, setOpenStepId] = useState<string | null>(null)
   const contentId = useId()
+  const hintId = useId()
 
   const phase = getPhase(part, isMessageStreaming)
   const task = getTask(part)
@@ -128,11 +130,19 @@ export function SubagentStatusLine({
       <span role="status" aria-live="polite" className="sr-only">
         {getStatusText(phase, task, sourcesRead)}
       </span>
+      {/* Outside the button, so it describes the click without joining the
+          button's name. */}
+      {!togglesInline && (
+        <span id={hintId} className="sr-only">
+          Show in Under the hood
+        </span>
+      )}
       <button
         type="button"
         onClick={handleClick}
         aria-expanded={togglesInline ? isExpanded : undefined}
         aria-controls={isExpanded ? contentId : undefined}
+        aria-describedby={togglesInline ? undefined : hintId}
         className="flex w-full min-w-0 items-center justify-between gap-2 px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
       >
         <span className="flex min-w-0 items-center gap-2">
@@ -149,13 +159,22 @@ export function SubagentStatusLine({
               Read {formatSources(sourcesRead)}
             </span>
           )}
-          <ChevronDown
-            aria-hidden="true"
-            className={cn(
-              'size-3.5 transition-transform duration-200',
-              isExpanded && 'rotate-180'
-            )}
-          />
+          {togglesInline ? (
+            <ChevronDown
+              aria-hidden="true"
+              data-icon="expand"
+              className={cn(
+                'size-3.5 transition-transform duration-200',
+                isExpanded && 'rotate-180'
+              )}
+            />
+          ) : (
+            <PanelRightOpen
+              aria-hidden="true"
+              data-icon="opens-panel"
+              className="size-3.5"
+            />
+          )}
         </span>
       </button>
       {isExpanded && (

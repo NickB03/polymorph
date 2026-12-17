@@ -1,8 +1,16 @@
+import { useEffect } from 'react'
+
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { UIMessage } from '@/lib/types/ai'
+import { deleteCookie, setCookie } from '@/lib/utils/cookies'
 
+import {
+  ActivityProvider,
+  type RunNode,
+  useActivity
+} from './activity/activity-context'
 import { RenderMessage } from './render-message'
 
 const { mockResearchProcessSection, mockResearchPlan } = vi.hoisted(() => ({
@@ -2200,5 +2208,132 @@ describe('RenderMessage subagent parts', () => {
     })
     expect(screen.queryByRole('button')).toBeNull()
     expect(screen.getByTestId('answer-section')).toHaveTextContent('Answer')
+  })
+})
+
+/** Shows the activity state and can seed the run tree, as the feed would. */
+function ActivityProbe({ runNodes }: { runNodes?: RunNode[] }) {
+  const { state, setRunNodes, selectNode } = useActivity()
+  useEffect(() => {
+    if (runNodes) setRunNodes(runNodes)
+  }, [runNodes, setRunNodes])
+  return (
+    <div
+      data-testid="activity-probe"
+      data-open={String(state.isOpen)}
+      data-selected={state.selectedNodeId ?? ''}
+    >
+      <button type="button" onClick={() => selectNode('call-2')}>
+        probe-select-call-2
+      </button>
+    </div>
+  )
+}
+
+function runNode(id: string, parentId: string | null): RunNode {
+  return {
+    id,
+    parentId,
+    kind: parentId ? 'subagent' : 'lead',
+    label: id,
+    status: 'done'
+  }
+}
+
+function renderInActivity(
+  parts: unknown[],
+  runNodes?: RunNode[],
+  props: Partial<Parameters<typeof RenderMessage>[0]> = {}
+) {
+  const message = {
+    id: 'assistant-subagents',
+    role: 'assistant',
+    parts
+  } as UIMessage
+  return render(
+    <ActivityProvider>
+      <RenderMessage
+        message={message}
+        messageId={message.id}
+        getIsOpen={() => false}
+        onOpenChange={() => {}}
+        onQuerySelect={() => {}}
+        isResearchMode
+        {...props}
+      />
+      <ActivityProbe runNodes={runNodes} />
+    </ActivityProvider>
+  )
+}
+
+describe('RenderMessage subagent status lines and the run tree', () => {
+  afterEach(() => {
+    deleteCookie('underTheHood')
+  })
+
+  const latestTree = [
+    runNode('assistant-subagents', null),
+    runNode('call-1', 'assistant-subagents')
+  ]
+
+  it('with the switch on, a click selects the run in the tree and opens the panel', () => {
+    setCookie('underTheHood', '1')
+    renderInActivity([subagentPart('call-1', 'Find pricing')], latestTree)
+
+    const button = screen.getByRole('button', { name: /Find pricing/ })
+    expect(button).not.toHaveAttribute('aria-expanded')
+
+    fireEvent.click(button)
+
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'true')
+    expect(probe).toHaveAttribute('data-selected', 'call-1')
+    // The run tree shows the steps, so the line does not expand inline.
+    expect(screen.queryByText('Summary for Find pricing')).toBeNull()
+  })
+
+  it('with the switch on, a line whose run is not in the tree (earlier message) opens the panel and clears the selection', () => {
+    setCookie('underTheHood', '1')
+    renderInActivity(
+      [subagentPart('call-old', 'Old task')],
+      [runNode('latest', null), runNode('call-2', 'latest')],
+      { isLatestMessage: false, status: 'ready' }
+    )
+    // A run of the latest message is selected.
+    fireEvent.click(screen.getByRole('button', { name: 'probe-select-call-2' }))
+    expect(screen.getByTestId('activity-probe')).toHaveAttribute(
+      'data-selected',
+      'call-2'
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /Old task/ }))
+
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'true')
+    expect(probe).toHaveAttribute('data-selected', '')
+  })
+
+  it('with the switch off, a click only expands the line inline', () => {
+    renderInActivity([subagentPart('call-1', 'Find pricing')], latestTree)
+
+    const button = screen.getByRole('button', {
+      name: /Find pricing/,
+      expanded: false
+    })
+    fireEvent.click(button)
+
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Summary for Find pricing')).toBeInTheDocument()
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'false')
+    expect(probe).toHaveAttribute('data-selected', '')
+  })
+
+  it('with the switch off, renders without an activity provider', () => {
+    renderAssistant([subagentPart('call-1', 'Find pricing')])
+
+    expect(
+      screen.getByRole('button', { name: /Find pricing/, expanded: false })
+    ).toBeInTheDocument()
   })
 })

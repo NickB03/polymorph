@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode, useMemo } from 'react'
+import { Fragment, type ReactNode, useCallback, useMemo } from 'react'
 
 import { UseChatHelpers } from '@ai-sdk/react'
 
@@ -19,6 +19,9 @@ import type { DynamicToolPart } from '@/lib/types/dynamic-tools'
 import type { SubagentToolPart } from '@/lib/types/subagent'
 import { isChatLoading } from '@/lib/utils'
 
+import { useUnderTheHood } from '@/hooks/use-under-the-hood'
+
+import { useActivity } from './activity/activity-context'
 import {
   CanvasArtifactCard,
   tryParseCanvasArtifactCardData
@@ -105,6 +108,43 @@ function scanTodoWriteParts(
     completedToolCalls,
     hasActiveToolCall
   }
+}
+
+/**
+ * A subagent status line wired to the Under the hood run tree. Rendered only
+ * while the switch is on, so with it off no message reads the activity state.
+ *
+ * A click opens the panel and selects the run. The tree holds only the latest
+ * assistant message's runs; a line from an earlier message (or one clicked
+ * before the tree caught up) still opens the panel but clears the selection,
+ * so no unrelated run stays highlighted.
+ */
+function RunTreeLinkedStatusLine({
+  part,
+  isMessageStreaming
+}: {
+  part: SubagentToolPart
+  isMessageStreaming: boolean
+}) {
+  const { state, selectNode, open } = useActivity()
+  const { runNodes } = state
+
+  const handleSelect = useCallback(
+    (toolCallId: string) => {
+      const isInTree = runNodes.some(node => node.id === toolCallId)
+      selectNode(isInTree ? toolCallId : null)
+      open()
+    },
+    [runNodes, selectNode, open]
+  )
+
+  return (
+    <SubagentStatusLine
+      part={part}
+      isMessageStreaming={isMessageStreaming}
+      onSelect={handleSelect}
+    />
+  )
 }
 
 /** Segments produced by extractToolUIFromText */
@@ -462,6 +502,9 @@ export function RenderMessage({
   // Only the latest message can be the one streaming; saved and earlier
   // messages are never live, even while a later message streams.
   const isMessageStreaming = isLatestMessage && isChatLoading(status)
+  // Changes only when the switch is toggled, so messages don't re-render on
+  // activity updates.
+  const { enabled: isUnderTheHoodOn } = useUnderTheHood()
 
   // Single pass over message.parts — hoisted above the user-message early
   // return so the hook runs unconditionally (rules of hooks).
@@ -946,12 +989,21 @@ export function RenderMessage({
       if (isSubagentToolName(toolName)) {
         const subagentPart = part as unknown as SubagentToolPart
         flushBuffer(`seg-${index}`)
+        const subagentKey = `${messageId}-subagent-${subagentPart.toolCallId ?? index}`
         elements.push(
-          <SubagentStatusLine
-            key={`${messageId}-subagent-${subagentPart.toolCallId ?? index}`}
-            part={subagentPart}
-            isMessageStreaming={isMessageStreaming}
-          />
+          isUnderTheHoodOn ? (
+            <RunTreeLinkedStatusLine
+              key={subagentKey}
+              part={subagentPart}
+              isMessageStreaming={isMessageStreaming}
+            />
+          ) : (
+            <SubagentStatusLine
+              key={subagentKey}
+              part={subagentPart}
+              isMessageStreaming={isMessageStreaming}
+            />
+          )
         )
         return
       }

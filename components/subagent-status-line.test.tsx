@@ -285,6 +285,37 @@ describe('SubagentStatusLine', () => {
     expect(screen.queryByText('x pricing')).toBeNull()
   })
 
+  it('with onSelect, shows a panel icon and describes the click as opening Under the hood', () => {
+    const { container } = render(
+      <SubagentStatusLine
+        part={makePart({ output: finishedOutput })}
+        isMessageStreaming={false}
+        onSelect={vi.fn()}
+      />
+    )
+
+    const button = screen.getByRole('button', { name: /Find X/ })
+    expect(button).toHaveAccessibleDescription('Show in Under the hood')
+    expect(container.querySelector('[data-icon="opens-panel"]')).toBeTruthy()
+    expect(container.querySelector('[data-icon="expand"]')).toBeNull()
+    // The hint is a description, not part of the button's name.
+    expect(button).not.toHaveAccessibleName(/Under the hood/)
+  })
+
+  it('without onSelect, shows the expand chevron and no Under the hood hint', () => {
+    const { container } = render(
+      <SubagentStatusLine
+        part={makePart({ output: finishedOutput })}
+        isMessageStreaming={false}
+      />
+    )
+
+    const button = screen.getByRole('button', { name: /Find X/ })
+    expect(button).not.toHaveAttribute('aria-describedby')
+    expect(container.querySelector('[data-icon="expand"]')).toBeTruthy()
+    expect(container.querySelector('[data-icon="opens-panel"]')).toBeNull()
+  })
+
   it('renders malformed saved output without throwing', () => {
     render(
       <SubagentStatusLine
