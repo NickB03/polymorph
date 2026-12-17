@@ -25,6 +25,7 @@ import {
 
 import { ExternalLinkItems } from './external-link-items'
 import { ThemeMenuItems } from './theme-menu-items'
+import { UnderTheHoodMenuItem } from './under-the-hood-menu-item'
 
 interface GuestMenuProps {
   onFeedbackClick?: () => void
@@ -78,6 +79,7 @@ export default function GuestMenu({ onFeedbackClick }: GuestMenuProps) {
             <ExternalLinkItems />
           </DropdownMenuSubContent>
         </DropdownMenuSub>
+        <UnderTheHoodMenuItem />
         {onFeedbackClick ? (
           <DropdownMenuItem onClick={onFeedbackClick}>
             <MessageSquare className="mr-2 h-4 w-4" />

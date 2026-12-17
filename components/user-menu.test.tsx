@@ -1,5 +1,7 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { deleteCookie, getCookie } from '@/lib/utils/cookies'
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), refresh: vi.fn() })
@@ -31,8 +33,17 @@ vi.mock('@/components/ui/dropdown-menu', () => ({
     <div>{children}</div>
   ),
   DropdownMenuSeparator: () => <hr />,
-  DropdownMenuItem: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
+  // Forwards clicks to onSelect, as Radix does for pointer and Enter/Space.
+  DropdownMenuItem: ({
+    children,
+    onSelect
+  }: {
+    children: React.ReactNode
+    onSelect?: (event: Event) => void
+  }) => (
+    <div role="menuitem" onClick={event => onSelect?.(event.nativeEvent)}>
+      {children}
+    </div>
   ),
   DropdownMenuSub: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
@@ -92,6 +103,10 @@ const user = {
 } as const
 
 describe('UserMenu', () => {
+  afterEach(() => {
+    deleteCookie('underTheHood')
+  })
+
   it('uses a stable trigger id for SSR hydration', () => {
     render(<UserMenu user={user as never} isAdmin={false} />)
 
@@ -108,5 +123,45 @@ describe('UserMenu', () => {
     render(<UserMenu user={user as never} isAdmin={false} />)
 
     expect(screen.queryByText('Admin')).not.toBeInTheDocument()
+  })
+
+  it('shows the Under the hood switch, off by default', () => {
+    render(<UserMenu user={user as never} isAdmin={false} />)
+
+    const toggle = screen.getByRole('switch', { name: 'Under the hood' })
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+  })
+
+  it('turns Under the hood on once per click on the switch', () => {
+    render(<UserMenu user={user as never} isAdmin={false} />)
+
+    const toggle = screen.getByRole('switch', { name: 'Under the hood' })
+    fireEvent.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-checked', 'true')
+    expect(getCookie('underTheHood')).toBe('1')
+  })
+
+  it('turns Under the hood on once per click on its label', () => {
+    render(<UserMenu user={user as never} isAdmin={false} />)
+
+    fireEvent.click(screen.getByText('Under the hood'))
+
+    expect(
+      screen.getByRole('switch', { name: 'Under the hood' })
+    ).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it('toggles Under the hood when its menu row is selected', () => {
+    render(<UserMenu user={user as never} isAdmin={false} />)
+
+    const toggle = screen.getByRole('switch', { name: 'Under the hood' })
+    const row = toggle.closest('[role="menuitem"]') as HTMLElement
+    fireEvent.click(row)
+    expect(toggle).toHaveAttribute('aria-checked', 'true')
+
+    fireEvent.click(row)
+    expect(toggle).toHaveAttribute('aria-checked', 'false')
+    expect(getCookie('underTheHood')).toBe('0')
   })
 })

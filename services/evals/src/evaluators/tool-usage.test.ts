@@ -88,6 +88,17 @@ describe('tool-usage evaluator', () => {
     expect(result.label).toBe('citations_missing')
   })
 
+  it('treats webResearcher as a search tool', async () => {
+    const input = makeInput()
+    input.output.toolNames = ['webResearcher']
+    input.output.searchResults = []
+    input.output.citations = []
+    const result = await evaluator.evaluate(input)
+    expect(result.score).toBe(0.5)
+    expect(result.label).toBe('tools_ineffective')
+    expect(result.explanation).toContain('webResearcher')
+  })
+
   it('scores 1.0 for non-citation case with tools used', async () => {
     const input = makeInput()
     input.metadata.requiresCitations = false

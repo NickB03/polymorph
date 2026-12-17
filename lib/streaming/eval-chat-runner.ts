@@ -1,7 +1,8 @@
-import { convertToModelMessages, pruneMessages, readUIMessageStream } from 'ai'
+import { pruneMessages, readUIMessageStream } from 'ai'
 import { randomUUID } from 'crypto'
 
 import { createChatAgent } from '@/lib/agents/chat/registry'
+import { convertChatMessages } from '@/lib/streaming/helpers/convert-chat-messages'
 import { inlineFileUrls } from '@/lib/streaming/helpers/inline-file-urls'
 import {
   needsReasoningStrip,
@@ -106,6 +107,16 @@ function isToolOutputPart(part: unknown): part is {
   )
 }
 
+/** Parts of a finished subagent tool part's UIMessage output, or none. */
+function getFinishedSubagentParts(part: {
+  type: string
+  output?: unknown
+}): unknown[] {
+  if ((part as { state?: string }).state !== 'output-available') return []
+  const nestedParts = (part.output as { parts?: unknown } | undefined)?.parts
+  return Array.isArray(nestedParts) ? nestedParts : []
+}
+
 function normalizeSearchResults(output: SearchResults) {
   return [
     {
@@ -171,6 +182,11 @@ export function normalizeEvalRunResult({
   const searchResults: EvalChatRunResult['searchResults'] = []
   const citations: Array<{ url: string; title: string }> = []
 
+  function collectSearchOutput(output: SearchResults) {
+    searchResults.push(...normalizeSearchResults(output))
+    citations.push(...getCitationsFromSearchResults(output))
+  }
+
   for (const part of parts) {
     if (!isToolOutputPart(part)) continue
 
@@ -178,9 +194,23 @@ export function normalizeEvalRunResult({
     toolNames.push(toolName)
 
     if (part.type === 'tool-search' && part.output) {
-      const output = part.output as SearchResults
-      searchResults.push(...normalizeSearchResults(output))
-      citations.push(...getCitationsFromSearchResults(output))
+      collectSearchOutput(part.output as SearchResults)
+      continue
+    }
+
+    // A subagent's searches live inside its UIMessage output. Count them so
+    // evals see the sources behind the lead's answer; their tool names stay
+    // out of toolNames, which lists only the lead's own tools.
+    if (part.type === 'tool-webResearcher') {
+      for (const nestedPart of getFinishedSubagentParts(part)) {
+        if (
+          isToolOutputPart(nestedPart) &&
+          nestedPart.type === 'tool-search' &&
+          nestedPart.output
+        ) {
+          collectSearchOutput(nestedPart.output as SearchResults)
+        }
+      }
       continue
     }
 
@@ -240,16 +270,6 @@ export async function runEvalChat({
     ? stripReasoningParts(uiMessages)
     : uiMessages
 
-  let modelMessages = await convertToModelMessages(messagesToConvert)
-  modelMessages = pruneMessages({
-    messages: modelMessages,
-    reasoning: 'before-last-message',
-    toolCalls: 'before-last-2-messages',
-    emptyMessages: 'remove'
-  })
-  modelMessages = await inlineFileUrls(modelMessages, null)
-  modelMessages = maybeTruncateMessages(modelMessages, model)
-
   const executeReplay = async () => {
     const researchAgent = createChatAgent({
       model: modelId,
@@ -268,6 +288,21 @@ export async function runEvalChat({
         ...(corpusVersion ? { corpusVersion } : {})
       }
     })
+
+    // Converted after the agent exists: its tools turn saved subagent runs
+    // into their summaries.
+    let modelMessages = await convertChatMessages(
+      messagesToConvert,
+      researchAgent.tools
+    )
+    modelMessages = pruneMessages({
+      messages: modelMessages,
+      reasoning: 'before-last-message',
+      toolCalls: 'before-last-2-messages',
+      emptyMessages: 'remove'
+    })
+    modelMessages = await inlineFileUrls(modelMessages, null)
+    modelMessages = maybeTruncateMessages(modelMessages, model)
 
     const result = await researchAgent.stream({
       messages: modelMessages,

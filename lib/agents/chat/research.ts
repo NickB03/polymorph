@@ -13,6 +13,7 @@ export const RESEARCH_AGENT_ACTIVE_TOOLS: (keyof ChatAgentTools)[] = [
   'search',
   'fetch',
   'competitorResearch',
+  'webResearcher',
   ...getToolUiToolNamesForMode('research'),
   ...GEO_UTILITY_TOOLS
 ]

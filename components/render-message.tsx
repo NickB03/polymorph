@@ -2,6 +2,7 @@ import { Fragment, type ReactNode, useMemo } from 'react'
 
 import { UseChatHelpers } from '@ai-sdk/react'
 
+import { isSubagentToolName } from '@/lib/agents/chat/subagents/names'
 import { JSON_BLOCK_REGEX } from '@/lib/motion/part-ids'
 import { toProxyFileUrl } from '@/lib/supabase/file-url'
 import type { SearchResultItem } from '@/lib/types'
@@ -15,7 +16,10 @@ import type {
   UITools
 } from '@/lib/types/ai'
 import type { DynamicToolPart } from '@/lib/types/dynamic-tools'
+import type { SubagentToolPart } from '@/lib/types/subagent'
 import { isChatLoading } from '@/lib/utils'
+
+import { useUnderTheHood } from '@/hooks/use-under-the-hood'
 
 import {
   CanvasArtifactCard,
@@ -30,11 +34,23 @@ import { DynamicToolDisplay } from './dynamic-tool-display'
 import { MessageActions } from './message-actions'
 import { ResearchPlan } from './research-plan'
 import ResearchProcessSection from './research-process-section'
+import { RunTreeLinkedStatusLine } from './run-tree-linked-status-line'
+import { SubagentStatusLine } from './subagent-status-line'
 import { UserFileSection } from './user-file-section'
 import { UserTextSection } from './user-text-section'
 
-/** Single-pass scan of message parts for todoWrite state and research tool activity. */
-function scanTodoWriteParts(parts: UIMessage['parts']) {
+/**
+ * Single-pass scan of message parts for todoWrite state and research tool activity.
+ *
+ * A subagent run counts as one research call: finished when its output is
+ * final, active while it runs. A run left unfinished in a message that is no
+ * longer streaming (Stop pressed) is neither, so the plan card does not keep
+ * showing a task as in progress.
+ */
+function scanTodoWriteParts(
+  parts: UIMessage['parts'],
+  isMessageStreaming: boolean
+) {
   let firstTodoWriteIndex: number | undefined
   let latestOutput: TodoWriteOutput | undefined
   let isStreaming = false
@@ -52,6 +68,19 @@ function scanTodoWriteParts(parts: UIMessage['parts']) {
         const state = (part as { state?: string }).state
         if (state === 'output-available') completedToolCalls++
         else if (state === 'input-streaming' || state === 'input-available')
+          hasActiveToolCall = true
+      } else if (
+        type.startsWith('tool-') &&
+        isSubagentToolName(type.substring(5))
+      ) {
+        const { state, preliminary } = part as SubagentToolPart
+        if (state === 'output-available' && !preliminary) completedToolCalls++
+        else if (
+          isMessageStreaming &&
+          (state === 'input-streaming' ||
+            state === 'input-available' ||
+            state === 'output-available')
+        )
           hasActiveToolCall = true
       }
       continue
@@ -414,6 +443,8 @@ interface RenderMessageProps {
   isResearchMode?: boolean
   /** Callback when a canvas artifact card is clicked */
   onCanvasArtifactClick?: (artifactId: string) => void
+  /** True only when the viewer owns the chat; gates the trace link. */
+  isOwner?: boolean
 }
 
 export function RenderMessage({
@@ -430,9 +461,16 @@ export function RenderMessage({
   isLatestMessage = false,
   citationMaps = {},
   isResearchMode = false,
-  onCanvasArtifactClick
+  onCanvasArtifactClick,
+  isOwner = false
 }: RenderMessageProps) {
   const metadata = message.metadata as UIMessageMetadata | undefined
+  // Only the latest message can be the one streaming; saved and earlier
+  // messages are never live, even while a later message streams.
+  const isMessageStreaming = isLatestMessage && isChatLoading(status)
+  // Changes only when the switch is toggled, so messages don't re-render on
+  // activity updates.
+  const { enabled: isUnderTheHoodOn } = useUnderTheHood()
 
   // Single pass over message.parts — hoisted above the user-message early
   // return so the hook runs unconditionally (rules of hooks).
@@ -445,7 +483,7 @@ export function RenderMessage({
     completedDisplayToolResults,
     toolUISegmentsByPartIndex
   } = useMemo(() => {
-    const todoScan = scanTodoWriteParts(message.parts)
+    const todoScan = scanTodoWriteParts(message.parts, isMessageStreaming)
     const { renderParts, latestCanvasArtifactStatuses } =
       normalizeRenderableParts(message.parts)
     const generatedImageUrls = collectGeneratedImageUrls(message.parts)
@@ -488,7 +526,7 @@ export function RenderMessage({
       toolUISegmentsByPartIndex
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- metadata is only read by a console.debug inside stripPseudoDisplayToolPlaceholders and does not affect the cached output; including it would force needless recomputes when the AI SDK reconstructs message metadata after persistence.
-  }, [message.parts, messageId])
+  }, [message.parts, messageId, isMessageStreaming])
 
   // Use provided citation maps (from all messages)
   if (message.role === 'user') {
@@ -735,6 +773,7 @@ export function RenderMessage({
               reload={reload}
               status={status}
               citationMaps={citationMaps}
+              isOwner={isOwner}
             />
           )
         }
@@ -912,6 +951,29 @@ export function RenderMessage({
         output?: unknown
       }
       const toolName = part.type.substring(5)
+      // Subagent runs render as one calm status line each, never as rows in
+      // the research process section.
+      if (isSubagentToolName(toolName)) {
+        const subagentPart = part as unknown as SubagentToolPart
+        flushBuffer(`seg-${index}`)
+        const subagentKey = `${messageId}-subagent-${subagentPart.toolCallId ?? index}`
+        elements.push(
+          isUnderTheHoodOn ? (
+            <RunTreeLinkedStatusLine
+              key={subagentKey}
+              part={subagentPart}
+              isMessageStreaming={isMessageStreaming}
+            />
+          ) : (
+            <SubagentStatusLine
+              key={subagentKey}
+              part={subagentPart}
+              isMessageStreaming={isMessageStreaming}
+            />
+          )
+        )
+        return
+      }
       // Only dispatch through renderDisplayToolElement when the tool name is
       // registered in the Tool UI registry. renderToolPart returns a
       // "could not be rendered" placeholder for any output-available state,
@@ -1029,6 +1091,7 @@ export function RenderMessage({
         status={status}
         visible={shouldShow}
         citationMaps={citationMaps}
+        isOwner={isOwner}
       />
     )
   }

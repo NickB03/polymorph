@@ -53,4 +53,39 @@ describe('fetch reliability UI', () => {
       screen.getByTitle('Tavily extract error 432: Plan usage limit exceeded')
     ).toBeInTheDocument()
   })
+
+  it('shows the length of a slimmed subagent fetch and of an older saved fetch', () => {
+    const complete = (result: { content: string; contentLength?: number }) =>
+      buildFetchTool({
+        state: 'output-available',
+        errorText: undefined,
+        output: {
+          state: 'complete',
+          query: 'https://example.com/article',
+          images: [],
+          results: [
+            { title: 'Article', url: 'https://example.com/article', ...result }
+          ]
+        }
+      } as Partial<ToolPart<'fetch'>>)
+
+    const { unmount } = render(
+      <FetchSection
+        tool={complete({ content: '', contentLength: 12000 })}
+        isOpen={false}
+        onOpenChange={() => {}}
+      />
+    )
+    expect(screen.getByText('12k chars')).toBeInTheDocument()
+    unmount()
+
+    render(
+      <FetchSection
+        tool={complete({ content: 'x'.repeat(500) })}
+        isOpen={false}
+        onOpenChange={() => {}}
+      />
+    )
+    expect(screen.getByText('500 chars')).toBeInTheDocument()
+  })
 })

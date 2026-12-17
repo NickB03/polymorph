@@ -17,5 +17,5 @@ export default async function SearchPage(props: {
 
   const id = generateUUID()
   const userId = await getCurrentUserId()
-  return <Chat id={id} query={q} isGuest={!userId} />
+  return <Chat id={id} query={q} isGuest={!userId} isOwner={!!userId} />
 }

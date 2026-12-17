@@ -1,6 +1,5 @@
 import {
   consumeStream,
-  convertToModelMessages,
   createUIMessageStream,
   createUIMessageStreamResponse,
   pruneMessages,
@@ -25,6 +24,7 @@ import { flushTraces, withOtelRootSpan } from '@/lib/utils/telemetry'
 
 import { maybeTruncateMessages } from '../utils/context-window'
 
+import { convertChatMessages } from './helpers/convert-chat-messages'
 import { hasPendingInteractiveTool } from './helpers/has-pending-interactive-tool'
 import { inlineFileUrls } from './helpers/inline-file-urls'
 import { hasNativeInteractiveToolOutput } from './helpers/native-tool-output-continuation'
@@ -87,22 +87,6 @@ export async function createEphemeralChatStreamResponse(
           ? stripReasoningParts(validatedMessages)
           : validatedMessages
 
-        let modelMessages = await convertToModelMessages(messagesToConvert)
-
-        modelMessages = pruneMessages({
-          messages: modelMessages,
-          reasoning: 'before-last-message',
-          toolCalls: 'before-last-2-messages',
-          emptyMessages: 'remove'
-        })
-
-        // Inline any HTTPS file URLs as binary data so the model receives
-        // image content directly instead of URLs it cannot fetch. Guests have
-        // no authenticated identity, so private storage paths are never inlined.
-        modelMessages = await inlineFileUrls(modelMessages, null)
-
-        modelMessages = maybeTruncateMessages(modelMessages, model)
-
         // Build canvas tool context for guest users. Without a signing secret
         // the guest token can never be issued, so leave canvas tools
         // unregistered instead of failing after the artifact is created.
@@ -156,6 +140,27 @@ export async function createEphemeralChatStreamResponse(
               }
             : {})
         })
+
+        // Converted after the agent exists: its tools turn saved subagent
+        // runs into their summaries.
+        let modelMessages = await convertChatMessages(
+          messagesToConvert,
+          chatAgent.tools
+        )
+
+        modelMessages = pruneMessages({
+          messages: modelMessages,
+          reasoning: 'before-last-message',
+          toolCalls: 'before-last-2-messages',
+          emptyMessages: 'remove'
+        })
+
+        // Inline any HTTPS file URLs as binary data so the model receives
+        // image content directly instead of URLs it cannot fetch. Guests have
+        // no authenticated identity, so private storage paths are never inlined.
+        modelMessages = await inlineFileUrls(modelMessages, null)
+
+        modelMessages = maybeTruncateMessages(modelMessages, model)
 
         const result = await chatAgent.stream({
           messages: modelMessages,

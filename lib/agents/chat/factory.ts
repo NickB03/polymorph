@@ -132,7 +132,8 @@ export function createConfiguredChatAgent(
       writer,
       canvasToolContext,
       imageToolContext,
-      searchTool
+      searchTool,
+      telemetryEnabled
     })
 
     const tools: ChatAgentTools = baseTools

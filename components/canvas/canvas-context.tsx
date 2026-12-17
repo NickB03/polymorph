@@ -554,3 +554,11 @@ export function useCanvas() {
 
   return value
 }
+
+/**
+ * Like useCanvas, but returns null outside a CanvasProvider, for components
+ * that also render where no canvas exists (tests, standalone views).
+ */
+export function useOptionalCanvas(): CanvasContextValue | null {
+  return useContext(CanvasContext)
+}

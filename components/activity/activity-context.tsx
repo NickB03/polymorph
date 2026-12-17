@@ -5,13 +5,17 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useMemo,
   useReducer
 } from 'react'
 
 import type { ToolPart } from '@/lib/types/ai'
+import type { RunNode } from '@/lib/utils/run-tree'
 
 import type { SerializableCitation } from '@/components/tool-ui/citation/schema'
 import type { SerializableLinkPreview } from '@/components/tool-ui/link-preview/schema'
+
+export type { RunNode }
 
 type ModeIndicatorData = {
   label?: string
@@ -37,6 +41,9 @@ export interface ActivityState {
   isResearchMode: boolean
   items: ActivityItem[]
   searchModeLabel: string | null
+  /** Run tree of the latest assistant message, for the Under the hood view. */
+  runNodes: RunNode[]
+  selectedNodeId: string | null
 }
 
 type ActivityAction =
@@ -52,16 +59,20 @@ type ActivityAction =
         updates: Partial<Pick<ActivityItem, 'state' | 'data'>>
       }
     }
+  | { type: 'SET_RUN_NODES'; payload: RunNode[] }
+  | { type: 'SELECT_NODE'; payload: string | null }
   | { type: 'RESET' }
 
 const initialState: ActivityState = {
   isOpen: false,
   isResearchMode: false,
   items: [],
-  searchModeLabel: null
+  searchModeLabel: null,
+  runNodes: [],
+  selectedNodeId: null
 }
 
-function activityReducer(
+export function activityReducer(
   state: ActivityState,
   action: ActivityAction
 ): ActivityState {
@@ -95,6 +106,19 @@ function activityReducer(
             : item
         )
       }
+    case 'SET_RUN_NODES': {
+      // Drop a selection whose node is no longer in the tree.
+      const keepsSelection =
+        state.selectedNodeId !== null &&
+        action.payload.some(node => node.id === state.selectedNodeId)
+      return {
+        ...state,
+        runNodes: action.payload,
+        selectedNodeId: keepsSelection ? state.selectedNodeId : null
+      }
+    }
+    case 'SELECT_NODE':
+      return { ...state, selectedNodeId: action.payload }
     case 'RESET':
       return initialState
     default:
@@ -113,6 +137,8 @@ interface ActivityContextValue {
     id: string,
     updates: Partial<Pick<ActivityItem, 'state' | 'data'>>
   ) => void
+  setRunNodes: (nodes: RunNode[]) => void
+  selectNode: (id: string | null) => void
   reset: () => void
 }
 
@@ -150,23 +176,47 @@ export function ActivityProvider({ children }: { children: ReactNode }) {
     []
   )
 
+  const setRunNodes = useCallback((nodes: RunNode[]) => {
+    dispatch({ type: 'SET_RUN_NODES', payload: nodes })
+  }, [])
+
+  const selectNode = useCallback((id: string | null) => {
+    dispatch({ type: 'SELECT_NODE', payload: id })
+  }, [])
+
   const reset = useCallback(() => {
     dispatch({ type: 'RESET' })
   }, [])
 
+  const value = useMemo<ActivityContextValue>(
+    () => ({
+      state,
+      open,
+      close,
+      toggle,
+      setResearchMode,
+      addItem,
+      updateItem,
+      setRunNodes,
+      selectNode,
+      reset
+    }),
+    [
+      state,
+      open,
+      close,
+      toggle,
+      setResearchMode,
+      addItem,
+      updateItem,
+      setRunNodes,
+      selectNode,
+      reset
+    ]
+  )
+
   return (
-    <ActivityContext.Provider
-      value={{
-        state,
-        open,
-        close,
-        toggle,
-        setResearchMode,
-        addItem,
-        updateItem,
-        reset
-      }}
-    >
+    <ActivityContext.Provider value={value}>
       {children}
     </ActivityContext.Provider>
   )

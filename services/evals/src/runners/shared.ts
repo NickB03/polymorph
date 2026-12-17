@@ -304,10 +304,10 @@ export function buildEvalSummaryMetadata(
  *   (`lib/agents/chat/factory.ts:82-87`), removing `displayOptionList` and
  *   `displayQuestionWizard` (`lib/tools/tool-ui/metadata.ts`).
  *
- * Known overstatement that remains: `competitorResearch` is only active in
- * research-mode cases (`RESEARCH_AGENT_ACTIVE_TOOLS` in
- * `lib/agents/chat/research.ts:12-17`); for search/build cases the judge will
- * see it advertised but the agent could not have called it. Acceptable until
+ * Known overstatement that remains: `competitorResearch` and `webResearcher`
+ * are only active in research-mode cases (`RESEARCH_AGENT_ACTIVE_TOOLS` in
+ * `lib/agents/chat/research.ts`); for search/build cases the judge will see
+ * them advertised but the agent could not have called them. Acceptable until
  * the per-case roster is captured at run time. Until then, prefer the
  * conservative overstatement to omitting a tool research-mode cases genuinely
  * had.
@@ -317,6 +317,7 @@ const KNOWN_AGENT_TOOLS: readonly string[] = [
   'search',
   'fetch',
   'competitorResearch',
+  'webResearcher',
   // Geo (lib/agents/chat/toolset.ts)
   'getDirections',
   'geocodeAddress',

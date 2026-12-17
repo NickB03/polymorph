@@ -12,7 +12,7 @@ Model selection sits between the chat API route (`app/api/chat/route.ts`) and th
 - **Search mode** (`chat` or `research`) — controls the agent's tool budget and research depth
 - **Model type** (`speed` or `quality`) — controls the cost/capability trade-off
 
-The resolved model is passed to the chat agent, which uses it for all LLM calls during the tool loop. The selection logic lives in `lib/utils/model-selection.ts` and reads configuration from JSON files in `config/models/`. The same config file also supplies the `relatedQuestions` model used after answers and the `trendingSuggestions` model used by `/api/suggestions/refresh`.
+The resolved model is passed to the chat agent, which uses it for all LLM calls during the tool loop. The selection logic lives in `lib/utils/model-selection.ts` and reads configuration from JSON files in `config/models/`. The same config file also supplies the `relatedQuestions` model used after answers, the `trendingSuggestions` model used by `/api/suggestions/refresh`, and the `subagent` model used by subagents the lead agent delegates to (the `webResearcher` tool).
 
 ```
 User preferences (cookies)
@@ -51,7 +51,8 @@ Model configurations live in `config/models/` as JSON files. Each file follows t
       }
     },
     "relatedQuestions": {/* Model */},
-    "trendingSuggestions": {/* Model */}
+    "trendingSuggestions": {/* Model */},
+    "subagent": {/* Model */}
   }
 }
 ```
@@ -75,7 +76,7 @@ The config maps two dimensions to a model:
 - **Search Mode** (`chat` | `research`): Controls the agent's research strategy
 - **Model Type** (`speed` | `quality`): Controls the model's capability tier
 
-This creates a 2x2 matrix of possible model assignments. Separate `relatedQuestions` and `trendingSuggestions` models handle post-response question generation and suggestions refresh, respectively.
+This creates a 2x2 matrix of possible model assignments. Separate `relatedQuestions` and `trendingSuggestions` models handle post-response question generation and suggestions refresh, respectively. The `subagent` model runs subagents such as `webResearcher` (`lib/agents/chat/subagents/web-researcher.ts`), read through `getSubagentModelConfig()`; it copies the `relatedQuestions` entry's model and provider options, with `effort: "low"`.
 
 **Source:** `lib/types/models.ts` (Model interface), `lib/types/model-type.ts` (ModelType), `lib/types/search.ts` (SearchMode)
 
@@ -94,7 +95,7 @@ The config loader at `lib/config/load-models-config.ts`:
 
 1. Determines the active profile from environment variables
 2. Loads the corresponding JSON file (statically imported at build time)
-3. Validates the structure against the `ModelsConfig` schema (all modes and types must be present)
+3. Validates the structure against the `ModelsConfig` schema (all modes and types, and the `relatedQuestions`, `trendingSuggestions` and `subagent` models, must be present)
 4. Caches the result (invalidated when the profile changes)
 
 The loader provides both async (`loadModelsConfig`) and sync (`getModelsConfig`) access patterns.

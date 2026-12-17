@@ -1,6 +1,5 @@
 import {
   consumeStream,
-  convertToModelMessages,
   createUIMessageStream,
   createUIMessageStreamResponse,
   pruneMessages,
@@ -26,6 +25,7 @@ import { maybeTruncateMessages } from '../utils/context-window'
 import { getTextFromParts } from '../utils/message-utils'
 import { perfLog, perfTime } from '../utils/perf-logging'
 
+import { convertChatMessages } from './helpers/convert-chat-messages'
 import { hasPendingInteractiveTool } from './helpers/has-pending-interactive-tool'
 import { inlineFileUrls } from './helpers/inline-file-urls'
 import { hasNativeInteractiveToolOutput } from './helpers/native-tool-output-continuation'
@@ -258,8 +258,12 @@ export async function createChatStreamResponse(
               ? stripReasoningParts(validatedMessages)
               : validatedMessages
 
-            // Convert to model messages and apply context window management
-            let modelMessages = await convertToModelMessages(messagesToConvert)
+            // Convert to model messages and apply context window management.
+            // The agent's tools turn saved subagent runs into their summaries.
+            let modelMessages = await convertChatMessages(
+              messagesToConvert,
+              chatAgent.tools
+            )
 
             // Prune messages to reduce token usage while keeping recent context
             modelMessages = pruneMessages({

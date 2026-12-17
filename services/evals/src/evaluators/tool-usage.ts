@@ -10,7 +10,8 @@ import { normalizeEvalRunResult } from '../eval-output'
 export const SEARCH_TOOL_NAMES: readonly string[] = [
   'search',
   'fetch',
-  'competitorResearch'
+  'competitorResearch',
+  'webResearcher'
 ]
 
 /**

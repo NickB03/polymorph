@@ -46,6 +46,7 @@ import { Button } from './ui/button'
 import { Spinner } from './ui/spinner'
 import { ExternalLinkItems } from './external-link-items'
 import { ThemeMenuItems } from './theme-menu-items'
+import { UnderTheHoodMenuItem } from './under-the-hood-menu-item'
 
 interface UserMenuProps {
   user: User
@@ -158,6 +159,7 @@ export default function UserMenu({
             <ExternalLinkItems />
           </DropdownMenuSubContent>
         </DropdownMenuSub>
+        <UnderTheHoodMenuItem />
         {onFeedbackClick ? (
           <DropdownMenuItem onClick={onFeedbackClick}>
             <MessageSquare className="mr-2 h-4 w-4" />

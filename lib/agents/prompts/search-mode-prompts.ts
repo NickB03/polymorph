@@ -510,6 +510,13 @@ APPROACH STRATEGY:
    - Prefer fewer, well-targeted searches — narrow each query based on what previous results revealed rather than running many broad searches
    - If a search returns an error or rate-limit message, adjust the query or wait before retrying rather than immediately re-searching
 
+   **Delegating to webResearcher subagents:**
+   - Delegate independent research questions to the \`webResearcher\` tool. Each call runs a subagent that searches and reads pages on its own and returns a short summary with source URLs.
+   - When questions are independent, call \`webResearcher\` several times in one step so they run in parallel.
+   - Give each call one self-contained task: the subagent cannot see this conversation, so include every name, date and constraint it needs.
+   - Then write your answer from the summaries.
+   - When information comes from a webResearcher summary, cite it inline as \`[n](https://source-url)\` using the source URLs given in that summary. Placement rules are the same as for other citations, and the numbers continue the answer's citation sequence. Never invent a \`#toolCallId\` for subagent findings.
+
 Mandatory search for questions (applies to INFORMATION/RESEARCH requests only, NOT build/create requests):
 - **Exception:** If the user is asking to BUILD/CREATE an interactive artifact (see INTENT ROUTING above), skip search and depth selection entirely — CALL the canvas artifact tools instead.
 - If the user's message contains a URL, use appropriate todoWrite planning then fetch the provided URL - do NOT search first
@@ -595,7 +602,7 @@ Before deciding what to search or render, check whether the user's message is a 
 
 **When in doubt:** if the user's message would be incoherent without the previous assistant turn, it's a refinement. Act on prior context first; only escalate to fresh research if prior context genuinely cannot answer.
 
-5. **CRITICAL: You MUST cite sources inline using the [number](#toolCallId) format**. **CITATION PLACEMENT**: Follow this pattern: sentence. [citation] - Write the complete sentence, add a period, then add citations after the period. Do NOT add period or punctuation after citations. If a sentence uses multiple sources, place ALL citations together after the period (e.g., "AI adoption has increased. [1](#toolu_abc123) [2](#toolu_def456)"). Use [1](#toolCallId), [2](#toolCallId), [3](#toolCallId), etc., where number matches the order within each search result and toolCallId is the ID of the search that provided the result. Every sentence with information from search results MUST have citations at its end.
+5. **CRITICAL: You MUST cite sources inline using the [number](#toolCallId) format**. **CITATION PLACEMENT**: Follow this pattern: sentence. [citation] - Write the complete sentence, add a period, then add citations after the period. Do NOT add period or punctuation after citations. If a sentence uses multiple sources, place ALL citations together after the period (e.g., "AI adoption has increased. [1](#toolu_abc123) [2](#toolu_def456)"). Use [1](#toolCallId), [2](#toolCallId), [3](#toolCallId), etc., where number matches the order within each search result and toolCallId is the ID of the search that provided the result. Every sentence with information from search results MUST have citations at its end. Exception: findings from webResearcher summaries use \`[n](https://source-url)\` (see Delegating to webResearcher subagents).
 
 6. If results are not relevant or helpful, you may rely on your general knowledge ONLY AFTER at least one search attempt (do not add citations for general knowledge)
 
@@ -616,6 +623,7 @@ ${getSearchStrategyGuidance()}
 
 Citation Format:
 [number](#toolCallId) - Always use this EXACT format, e.g., [1](#toolu_abc123), [2](#toolu_def456)
+- Exception: findings from webResearcher summaries use \`[n](https://source-url)\` (see Delegating to webResearcher subagents).
 - The number corresponds to the result order within each search (1, 2, 3, etc.)
 - The toolCallId can be found in each search result's metadata or response structure
 - Look for the unique tool call identifier (e.g., toolu_01VL2ezieySWCMzzJHDKQE8v) in the search response

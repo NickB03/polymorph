@@ -18,6 +18,7 @@ import {
 import { serverTool as updateCanvasArtifactTool } from '@/lib/tools/update-canvas-artifact/server'
 
 import { createCompetitorResearchTool } from './specialists/competitor-research'
+import { createWebResearcherTool } from './subagents/web-researcher'
 
 type ImageToolContext = { userId: string; chatId: string; isGuest?: boolean }
 
@@ -33,6 +34,7 @@ export type ChatAgentTools = {
   readCanvasArtifact: ReturnType<typeof readCanvasArtifactTool>
   generateImage: ReturnType<typeof createGenerateImageTool>
   competitorResearch: ReturnType<typeof createCompetitorResearchTool>
+  webResearcher: ReturnType<typeof createWebResearcherTool>
 } & ToolUiServerTools &
   ReturnType<typeof createTodoTools>
 
@@ -42,6 +44,8 @@ type CreateChatAgentToolsArgs = {
   canvasToolContext?: CanvasToolContext
   imageToolContext?: ImageToolContext
   searchTool?: ReturnType<typeof createSearchTool>
+  /** The lead's effective telemetry setting, passed on to subagents. */
+  telemetryEnabled?: boolean
 }
 
 function createNoopCanvasToolContext(): CanvasToolContext {
@@ -63,7 +67,8 @@ export function createChatAgentTools({
   writer: _writer,
   canvasToolContext,
   imageToolContext,
-  searchTool
+  searchTool,
+  telemetryEnabled
 }: CreateChatAgentToolsArgs): ChatAgentTools {
   const todoTools = createTodoTools()
   const toolUiTools = createToolUiServerTools()
@@ -71,6 +76,11 @@ export function createChatAgentTools({
   const competitorResearchTool = createCompetitorResearchTool({
     searchTool: activeSearchTool,
     fetchTool
+  })
+  const webResearcherTool = createWebResearcherTool({
+    searchTool: activeSearchTool,
+    fetchTool,
+    telemetryEnabled
   })
   const canvasTools = canvasToolContext
     ? {
@@ -90,6 +100,7 @@ export function createChatAgentTools({
     search: activeSearchTool,
     fetch: fetchTool,
     competitorResearch: competitorResearchTool,
+    webResearcher: webResearcherTool,
     getDirections: getDirectionsTool,
     geocodeAddress: geocodeAddressTool,
     getIsochrone: getIsochroneTool,

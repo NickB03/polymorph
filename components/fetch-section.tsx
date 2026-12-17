@@ -59,7 +59,9 @@ export function FetchSection({
     if (data?.results?.[0]) {
       displayStatus = 'success'
       title = data.results[0].title
-      contentLength = data.results[0].content?.length
+      // A subagent's fetch keeps only the length; older chats hold the text.
+      contentLength =
+        data.results[0].contentLength ?? data.results[0].content?.length
     } else {
       displayStatus = 'error'
       error = 'No content retrieved'

@@ -1,12 +1,21 @@
+import { useEffect } from 'react'
+
 import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { UIMessage } from '@/lib/types/ai'
+import { deleteCookie, setCookie } from '@/lib/utils/cookies'
 
+import {
+  ActivityProvider,
+  type RunNode,
+  useActivity
+} from './activity/activity-context'
 import { RenderMessage } from './render-message'
 
-const { mockResearchProcessSection } = vi.hoisted(() => ({
-  mockResearchProcessSection: vi.fn((_props: Record<string, unknown>) => null)
+const { mockResearchProcessSection, mockResearchPlan } = vi.hoisted(() => ({
+  mockResearchProcessSection: vi.fn((_props: Record<string, unknown>) => null),
+  mockResearchPlan: vi.fn((_props: Record<string, unknown>) => null)
 }))
 
 vi.mock('./answer-section', () => ({
@@ -76,7 +85,8 @@ vi.mock('./message-actions', () => ({
 }))
 
 vi.mock('./research-plan', () => ({
-  ResearchPlan: () => null
+  ResearchPlan: (props: Record<string, unknown>) =>
+    mockResearchPlan({ ...props })
 }))
 
 vi.mock('./research-process-section', () => ({
@@ -283,6 +293,7 @@ describe('RenderMessage', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     mockResearchProcessSection.mockClear()
+    mockResearchPlan.mockClear()
   })
 
   it('does not emit a React key warning for suppressed research sidebar tools', () => {
@@ -1958,5 +1969,371 @@ console.log(toolName)
     )
 
     expect(screen.queryByText(/output could not be rendered/i)).toBeNull()
+  })
+})
+
+function subagentPart(
+  toolCallId: string,
+  task: string,
+  overrides: Record<string, unknown> = {}
+) {
+  return {
+    type: 'tool-webResearcher',
+    toolCallId,
+    state: 'output-available',
+    input: { task },
+    output: {
+      id: `sub-${toolCallId}`,
+      role: 'assistant',
+      parts: [
+        {
+          type: 'tool-search',
+          toolCallId: `${toolCallId}-search`,
+          state: 'output-available',
+          input: { query: task },
+          output: { state: 'complete', query: task, results: [], images: [] }
+        },
+        { type: 'text', text: `Summary for ${task}` }
+      ]
+    },
+    ...overrides
+  } as any
+}
+
+function todoWritePart() {
+  return {
+    type: 'tool-todoWrite',
+    toolCallId: 'todo-1',
+    state: 'output-available',
+    input: {},
+    output: {
+      todos: [
+        { content: 'A', status: 'pending' },
+        { content: 'B', status: 'pending' },
+        { content: 'C', status: 'pending' }
+      ]
+    }
+  } as any
+}
+
+function renderAssistant(
+  parts: unknown[],
+  props: Partial<Parameters<typeof RenderMessage>[0]> = {}
+) {
+  const message = {
+    id: 'assistant-subagents',
+    role: 'assistant',
+    parts
+  } as UIMessage
+  return render(
+    <RenderMessage
+      message={message}
+      messageId={message.id}
+      getIsOpen={() => false}
+      onOpenChange={() => {}}
+      onQuerySelect={() => {}}
+      isResearchMode
+      {...props}
+    />
+  )
+}
+
+function lastResearchPlanProps() {
+  return mockResearchPlan.mock.calls.at(-1)?.[0] as
+    { completedToolCalls: number; hasActiveToolCall: boolean } | undefined
+}
+
+describe('RenderMessage subagent parts', () => {
+  afterEach(() => {
+    mockResearchProcessSection.mockClear()
+    mockResearchPlan.mockClear()
+  })
+
+  it('renders one status line per subagent part, not a research section row', () => {
+    renderAssistant([
+      subagentPart('call-1', 'Find pricing'),
+      { type: 'text', text: 'Answer' }
+    ])
+
+    const button = screen.getByRole('button', { name: /Find pricing/ })
+    expect(button).toHaveTextContent('Read 1 source')
+    expect(mockResearchProcessSection).not.toHaveBeenCalled()
+    expect(screen.getByTestId('answer-section')).toHaveTextContent('Answer')
+  })
+
+  it('renders two parallel subagent parts as two lines in order', () => {
+    renderAssistant([
+      subagentPart('call-1', 'Find pricing'),
+      subagentPart('call-2', 'Find reviews'),
+      { type: 'text', text: 'Answer' }
+    ])
+
+    const buttons = screen.getAllByRole('button')
+    expect(buttons).toHaveLength(2)
+    expect(buttons[0]).toHaveTextContent('Find pricing')
+    expect(buttons[1]).toHaveTextContent('Find reviews')
+  })
+
+  it('keeps the lead search rows in the research section beside subagent lines', () => {
+    const leadSearch = {
+      type: 'tool-search',
+      toolCallId: 'lead-search',
+      state: 'output-available',
+      input: { query: 'lead' },
+      output: { state: 'complete', query: 'lead', results: [], images: [] }
+    }
+    renderAssistant([
+      leadSearch,
+      subagentPart('call-1', 'Find pricing'),
+      { type: 'text', text: 'Answer' }
+    ])
+
+    expect(mockResearchProcessSection).toHaveBeenCalledTimes(1)
+    const parts = (
+      mockResearchProcessSection.mock.calls[0][0] as { parts: unknown[] }
+    ).parts
+    expect(parts).toEqual([leadSearch])
+    expect(
+      screen.getByRole('button', { name: /Find pricing/ })
+    ).toBeInTheDocument()
+  })
+
+  it('shows a saved preliminary subagent part as stopped', () => {
+    renderAssistant(
+      [
+        subagentPart('call-1', 'Find pricing', { preliminary: true }),
+        { type: 'text', text: 'Partial answer' }
+      ],
+      { status: 'ready', isLatestMessage: false }
+    )
+
+    expect(
+      screen.getByRole('button', { name: /Stopped: Find pricing/ })
+    ).toBeInTheDocument()
+    expect(document.querySelector('[data-icon="running"]')).toBeNull()
+  })
+
+  it('shows a saved preliminary subagent part as stopped in an earlier message while a later one streams', () => {
+    renderAssistant(
+      [subagentPart('call-1', 'Find pricing', { preliminary: true })],
+      { status: 'streaming', isLatestMessage: false }
+    )
+
+    expect(
+      screen.getByRole('button', { name: /Stopped: Find pricing/ })
+    ).toBeInTheDocument()
+  })
+
+  it('shows a preliminary subagent part as running in the streaming message', () => {
+    renderAssistant(
+      [subagentPart('call-1', 'Find pricing', { preliminary: true })],
+      { status: 'streaming', isLatestMessage: true }
+    )
+
+    expect(document.querySelector('[data-icon="running"]')).toBeTruthy()
+  })
+
+  it('counts finished subagents as completed plan progress', () => {
+    renderAssistant(
+      [
+        todoWritePart(),
+        subagentPart('call-1', 'A'),
+        subagentPart('call-2', 'B'),
+        subagentPart('call-3', 'C'),
+        subagentPart('call-4', 'D', { preliminary: true })
+      ],
+      { status: 'streaming', isLatestMessage: true }
+    )
+
+    // ResearchPlan still caps inferred progress at N-1; render-message only
+    // passes the raw counts.
+    expect(lastResearchPlanProps()).toMatchObject({
+      completedToolCalls: 3,
+      hasActiveToolCall: true
+    })
+  })
+
+  it('does not count a stopped subagent in a saved message as active', () => {
+    renderAssistant(
+      [
+        todoWritePart(),
+        subagentPart('call-1', 'A'),
+        subagentPart('call-2', 'B', { preliminary: true })
+      ],
+      { status: 'ready', isLatestMessage: false }
+    )
+
+    expect(lastResearchPlanProps()).toMatchObject({
+      completedToolCalls: 1,
+      hasActiveToolCall: false
+    })
+  })
+
+  it('renders an old message with only search and fetch parts exactly as before', () => {
+    const searchPart = {
+      type: 'tool-search',
+      toolCallId: 'search-1',
+      state: 'output-available',
+      input: { query: 'foo' },
+      output: { state: 'complete', query: 'foo', results: [], images: [] }
+    }
+    const fetchPart = {
+      type: 'tool-fetch',
+      toolCallId: 'fetch-1',
+      state: 'output-available',
+      input: { url: 'https://example.com' },
+      output: {
+        state: 'complete',
+        query: 'https://example.com',
+        results: [],
+        images: []
+      }
+    }
+
+    renderAssistant([
+      todoWritePart(),
+      searchPart,
+      fetchPart,
+      { type: 'text', text: 'Answer' }
+    ])
+
+    expect(mockResearchProcessSection).toHaveBeenCalledTimes(1)
+    expect(
+      (mockResearchProcessSection.mock.calls[0][0] as { parts: unknown[] })
+        .parts
+    ).toEqual([searchPart, fetchPart])
+    expect(lastResearchPlanProps()).toMatchObject({
+      completedToolCalls: 2,
+      hasActiveToolCall: false
+    })
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.getByTestId('answer-section')).toHaveTextContent('Answer')
+  })
+})
+
+/** Shows the activity state and can seed the run tree, as the feed would. */
+function ActivityProbe({ runNodes }: { runNodes?: RunNode[] }) {
+  const { state, setRunNodes, selectNode } = useActivity()
+  useEffect(() => {
+    if (runNodes) setRunNodes(runNodes)
+  }, [runNodes, setRunNodes])
+  return (
+    <div
+      data-testid="activity-probe"
+      data-open={String(state.isOpen)}
+      data-selected={state.selectedNodeId ?? ''}
+    >
+      <button type="button" onClick={() => selectNode('call-2')}>
+        probe-select-call-2
+      </button>
+    </div>
+  )
+}
+
+function runNode(id: string, parentId: string | null): RunNode {
+  return {
+    id,
+    parentId,
+    kind: parentId ? 'subagent' : 'lead',
+    label: id,
+    status: 'done'
+  }
+}
+
+function renderInActivity(
+  parts: unknown[],
+  runNodes?: RunNode[],
+  props: Partial<Parameters<typeof RenderMessage>[0]> = {}
+) {
+  const message = {
+    id: 'assistant-subagents',
+    role: 'assistant',
+    parts
+  } as UIMessage
+  return render(
+    <ActivityProvider>
+      <RenderMessage
+        message={message}
+        messageId={message.id}
+        getIsOpen={() => false}
+        onOpenChange={() => {}}
+        onQuerySelect={() => {}}
+        isResearchMode
+        {...props}
+      />
+      <ActivityProbe runNodes={runNodes} />
+    </ActivityProvider>
+  )
+}
+
+describe('RenderMessage subagent status lines and the run tree', () => {
+  afterEach(() => {
+    deleteCookie('underTheHood')
+  })
+
+  const latestTree = [
+    runNode('assistant-subagents', null),
+    runNode('call-1', 'assistant-subagents')
+  ]
+
+  it('with the switch on, a click selects the run in the tree and opens the panel', () => {
+    setCookie('underTheHood', '1')
+    renderInActivity([subagentPart('call-1', 'Find pricing')], latestTree)
+
+    const button = screen.getByRole('button', { name: /Find pricing/ })
+    expect(button).not.toHaveAttribute('aria-expanded')
+
+    fireEvent.click(button)
+
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'true')
+    expect(probe).toHaveAttribute('data-selected', 'call-1')
+    // The run tree shows the steps, so the line does not expand inline.
+    expect(screen.queryByText('Summary for Find pricing')).toBeNull()
+  })
+
+  it('with the switch on, a line whose run is not in the tree (earlier message) opens the panel and clears the selection', () => {
+    setCookie('underTheHood', '1')
+    renderInActivity(
+      [subagentPart('call-old', 'Old task')],
+      [runNode('latest', null), runNode('call-2', 'latest')],
+      { isLatestMessage: false, status: 'ready' }
+    )
+    // A run of the latest message is selected.
+    fireEvent.click(screen.getByRole('button', { name: 'probe-select-call-2' }))
+    expect(screen.getByTestId('activity-probe')).toHaveAttribute(
+      'data-selected',
+      'call-2'
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /Old task/ }))
+
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'true')
+    expect(probe).toHaveAttribute('data-selected', '')
+  })
+
+  it('with the switch off, a click only expands the line inline', () => {
+    renderInActivity([subagentPart('call-1', 'Find pricing')], latestTree)
+
+    const button = screen.getByRole('button', {
+      name: /Find pricing/,
+      expanded: false
+    })
+    fireEvent.click(button)
+
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Summary for Find pricing')).toBeInTheDocument()
+    const probe = screen.getByTestId('activity-probe')
+    expect(probe).toHaveAttribute('data-open', 'false')
+    expect(probe).toHaveAttribute('data-selected', '')
+  })
+
+  it('with the switch off, renders without an activity provider', () => {
+    renderAssistant([subagentPart('call-1', 'Find pricing')])
+
+    expect(
+      screen.getByRole('button', { name: /Find pricing/, expanded: false })
+    ).toBeInTheDocument()
   })
 })

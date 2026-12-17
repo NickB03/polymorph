@@ -170,6 +170,132 @@ describe('normalizeEvalRunResult', () => {
   })
 })
 
+describe('normalizeEvalRunResult with webResearcher subagents', () => {
+  function subagentSearchPart(id: string, title: string, url: string) {
+    return {
+      type: 'tool-search',
+      toolCallId: id,
+      state: 'output-available',
+      output: {
+        query: `${title} query`,
+        results: [{ title, url, content: `${title} content` }]
+      }
+    }
+  }
+
+  it('counts searches run inside a finished subagent', () => {
+    const result = normalizeEvalRunResult({
+      finalMessage: {
+        role: 'assistant',
+        parts: [
+          { type: 'text', text: 'Lead answer' },
+          {
+            type: 'tool-webResearcher',
+            toolCallId: 'sub-1',
+            state: 'output-available',
+            input: { task: 'Research beta' },
+            output: {
+              id: 'sub-msg-1',
+              role: 'assistant',
+              parts: [
+                subagentSearchPart('inner-1', 'Beta', 'https://beta.test'),
+                {
+                  type: 'tool-fetch',
+                  toolCallId: 'inner-2',
+                  state: 'output-available',
+                  output: { url: 'https://beta.test' }
+                },
+                { type: 'text', text: 'Subagent summary' }
+              ]
+            }
+          }
+        ]
+      } as any,
+      modelId: 'gateway:gemini-3-flash',
+      durationMs: 10
+    })
+
+    expect(result.answerText).toBe('Lead answer')
+    expect(result.searchResults).toEqual([
+      {
+        query: 'Beta query',
+        results: [
+          { title: 'Beta', url: 'https://beta.test', snippet: 'Beta content' }
+        ]
+      }
+    ])
+    expect(result.citations).toEqual([
+      { title: 'Beta', url: 'https://beta.test' }
+    ])
+    expect(result.toolNames).toEqual(['webResearcher'])
+  })
+
+  it('combines lead and subagent searches from parallel calls', () => {
+    const result = normalizeEvalRunResult({
+      finalMessage: {
+        role: 'assistant',
+        parts: [
+          subagentSearchPart('lead-1', 'Alpha', 'https://alpha.test'),
+          ...['Beta', 'Gamma'].map((title, index) => ({
+            type: 'tool-webResearcher',
+            toolCallId: `sub-${index}`,
+            state: 'output-available',
+            output: {
+              id: `sub-msg-${index}`,
+              role: 'assistant',
+              parts: [
+                subagentSearchPart(
+                  `inner-${index}`,
+                  title,
+                  `https://${title.toLowerCase()}.test`
+                )
+              ]
+            }
+          })),
+          { type: 'text', text: 'Answer' }
+        ]
+      } as any,
+      modelId: 'gateway:gemini-3-flash',
+      durationMs: 10
+    })
+
+    expect(result.searchResults.map(search => search.query)).toEqual([
+      'Alpha query',
+      'Beta query',
+      'Gamma query'
+    ])
+    expect(result.citations.map(citation => citation.url)).toEqual([
+      'https://alpha.test',
+      'https://beta.test',
+      'https://gamma.test'
+    ])
+    expect(result.toolNames).toEqual(['search', 'webResearcher'])
+  })
+
+  it('ignores a subagent that has not finished', () => {
+    const result = normalizeEvalRunResult({
+      finalMessage: {
+        role: 'assistant',
+        parts: [
+          {
+            type: 'tool-webResearcher',
+            toolCallId: 'sub-1',
+            state: 'input-available',
+            input: { task: 'Research beta' }
+          },
+          { type: 'text', text: 'Answer' }
+        ]
+      } as any,
+      modelId: 'gateway:gemini-3-flash',
+      durationMs: 10
+    })
+
+    expect(result.searchResults).toEqual([])
+    expect(result.citations).toEqual([])
+    expect(result.toolNames).toEqual(['webResearcher'])
+  })
+})
+
 describe('runEvalChat', () => {
   it('runs the researcher pipeline and returns the normalized result', async () => {
     const finalMessage = {
@@ -254,6 +380,40 @@ describe('runEvalChat', () => {
     expect(result.correlationId).toEqual(expect.any(String))
     expect(result.otelTraceId).toBeUndefined()
     expect(result.traceId).toBeUndefined()
+  })
+
+  it("converts the conversation with the agent's tools", async () => {
+    const tools = { webResearcher: {} }
+    mockReadUIMessageStream.mockImplementation(async function* () {
+      yield { role: 'assistant', parts: [{ type: 'text', text: 'Answer' }] }
+    })
+    mockResearcher.mockReturnValue({
+      tools,
+      stream: vi.fn().mockResolvedValue({
+        toUIMessageStream: vi.fn(() => new ReadableStream())
+      })
+    })
+
+    await runEvalChat({
+      caseId: 'case-1',
+      suite: 'smoke',
+      conversation: [
+        { role: 'user', parts: [{ type: 'text', text: 'Research X' }] }
+      ] as any,
+      searchMode: 'research',
+      modelType: 'quality',
+      model: {
+        id: 'gemini-3-flash',
+        name: 'Gemini 3 Flash',
+        provider: 'Google',
+        providerId: 'gateway'
+      }
+    })
+
+    expect(mockConvertToModelMessages).toHaveBeenCalledWith(expect.any(Array), {
+      tools,
+      ignoreIncompleteToolCalls: true
+    })
   })
 
   it('emits eval replay telemetry only when both tracing flags are enabled', async () => {

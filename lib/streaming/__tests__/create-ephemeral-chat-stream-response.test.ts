@@ -39,18 +39,14 @@ vi.mock('@/lib/canvas/service', () => ({
   saveCanvasArtifactVersion: vi.fn()
 }))
 
+import { convertToModelMessages } from 'ai'
+
 import { loadCanvasArtifactState } from '@/lib/canvas/service'
 import { createEphemeralChatStreamResponse } from '@/lib/streaming/create-ephemeral-chat-stream-response'
 
 vi.mock('@/lib/agents/chat/registry', () => ({
   createChatAgent: vi.fn(() => {
     throw new Error('stream primitive must use the injected agentFactory')
-  })
-}))
-
-vi.mock('@/lib/agents/researcher', () => ({
-  researcher: vi.fn(() => {
-    throw new Error('stream primitive must not construct researcher directly')
   })
 }))
 
@@ -108,6 +104,37 @@ describe('createEphemeralChatStreamResponse', () => {
     })
     expect(agentFactory).toHaveBeenCalledTimes(1)
     expect(mockAgentStream).toHaveBeenCalledTimes(1)
+  })
+
+  it("converts history with the agent's tools and drops unfinished tool calls", async () => {
+    const tools = { webResearcher: {} }
+    const agentFactory = vi.fn(
+      () => ({ stream: mockAgentStream, tools }) as any
+    )
+
+    await createEphemeralChatStreamResponse({
+      messages: [
+        {
+          id: 'user-1',
+          role: 'user',
+          parts: [{ type: 'text', text: 'Research X' }]
+        }
+      ],
+      model: makeModel(),
+      abortSignal: new AbortController().signal,
+      searchMode: 'research',
+      modelType: 'speed',
+      chatId: 'guest-chat-1',
+      trigger: 'submit-message',
+      agentFactory
+    })
+
+    await vi.waitFor(() => {
+      expect(convertToModelMessages).toHaveBeenCalledWith(expect.any(Array), {
+        tools,
+        ignoreIncompleteToolCalls: true
+      })
+    })
   })
 
   it('omits canvas tool context when no guest canvas secret is configured', async () => {
