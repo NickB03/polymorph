@@ -24,7 +24,7 @@ type SubagentStatusLineProps = {
   onSelect?: (toolCallId: string) => void
 }
 
-type Phase = 'running' | 'stopped' | 'failed' | 'done'
+export type Phase = 'running' | 'stopped' | 'failed' | 'done'
 
 const FALLBACK_TASK = 'Research task'
 
@@ -193,7 +193,8 @@ export function SubagentStatusLine({
   )
 }
 
-function PhaseIcon({ phase }: { phase: Phase }) {
+/** Status icon shared with the Under the hood run tree, so both views match. */
+export function PhaseIcon({ phase }: { phase: Phase }) {
   switch (phase) {
     case 'running':
       return (

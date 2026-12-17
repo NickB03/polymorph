@@ -17,9 +17,10 @@ import type { ActivityItem } from './activity-context'
 import { useActivity } from './activity-context'
 import { ActivityFetchItem } from './activity-fetch-item'
 import { ActivitySearchItem } from './activity-search-item'
+import { RunTree } from './run-tree'
 
 export function ActivityPanel() {
-  const { state, close } = useActivity()
+  const { state, close, selectNode } = useActivity()
 
   return (
     <TooltipProvider>
@@ -30,7 +31,7 @@ export function ActivityPanel() {
               <div className="p-2 rounded-md flex items-center gap-2">
                 <Activity size={18} />
               </div>
-              <span className="text-sm font-medium">Research Activity</span>
+              <span className="text-sm font-medium">Under the hood</span>
             </h3>
             <TooltipButton
               variant="ghost"
@@ -43,6 +44,21 @@ export function ActivityPanel() {
             </TooltipButton>
           </div>
           <Separator className="my-1 bg-border/50" />
+          {state.runNodes.length > 0 && (
+            <>
+              <div
+                data-vaul-no-drag
+                className="max-h-[50%] shrink-0 overflow-y-auto px-2 py-2"
+              >
+                <RunTree
+                  nodes={state.runNodes}
+                  selectedId={state.selectedNodeId}
+                  onSelect={selectNode}
+                />
+              </div>
+              <Separator className="my-1 bg-border/50" />
+            </>
+          )}
           <ActivityFeedContent items={state.items} />
         </div>
       </div>

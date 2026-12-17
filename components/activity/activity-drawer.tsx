@@ -25,7 +25,7 @@ export function ActivityDrawer() {
     >
       <DrawerContent className="p-0 max-h-[90vh] md:hidden">
         <DrawerTitle asChild>
-          <VisuallyHidden>Research Activity</VisuallyHidden>
+          <VisuallyHidden>Under the hood</VisuallyHidden>
         </DrawerTitle>
         <ActivityPanel />
       </DrawerContent>
