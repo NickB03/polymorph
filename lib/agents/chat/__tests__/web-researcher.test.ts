@@ -1,7 +1,7 @@
 import type { LanguageModelV3StreamPart } from '@ai-sdk/provider'
 import { simulateReadableStream, tool, type UIMessage } from 'ai'
 import { MockLanguageModelV3 } from 'ai/test'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
 import { isSubagentToolName, SUBAGENT_TOOL_NAMES } from '../subagents/names'
@@ -60,6 +60,47 @@ function streamingModel(
   })
 }
 
+function toolCallChunks(
+  toolCallId: string,
+  toolName: string,
+  input: unknown
+): LanguageModelV3StreamPart[] {
+  return [
+    { type: 'stream-start', warnings: [] },
+    {
+      type: 'tool-call',
+      toolCallId,
+      toolName,
+      input: JSON.stringify(input)
+    },
+    {
+      type: 'finish',
+      finishReason: { unified: 'tool-calls', raw: 'tool_use' },
+      usage
+    }
+  ]
+}
+
+/** A model whose Nth call streams the Nth entry; an Error entry is thrown. */
+function sequenceModel(steps: Array<LanguageModelV3StreamPart[] | Error>) {
+  let call = 0
+  return new MockLanguageModelV3({
+    doStream: async () => {
+      const step = steps[Math.min(call++, steps.length - 1)]
+      if (step instanceof Error) throw step
+      return { stream: simulateReadableStream({ chunks: step }) }
+    }
+  })
+}
+
+const failingSearch = tool({
+  description: 'search',
+  inputSchema: z.object({ query: z.string() }),
+  execute: async (): Promise<{ results: never[] }> => {
+    throw new Error('search provider down')
+  }
+})
+
 const stubSearch = tool({
   description: 'search',
   inputSchema: z.object({ query: z.string() }),
@@ -72,19 +113,26 @@ const stubFetch = tool({
   execute: async () => ({ results: [] })
 })
 
-function makeTool(model: CreateArgs['model']) {
+function makeTool(
+  model: CreateArgs['model'],
+  searchTool: unknown = stubSearch
+) {
   return createWebResearcherTool({
-    searchTool: stubSearch as unknown as CreateArgs['searchTool'],
+    searchTool: searchTool as CreateArgs['searchTool'],
     fetchTool: stubFetch as unknown as CreateArgs['fetchTool'],
     model
   })
 }
 
-const ctx = {
+type ExecuteOptions = Parameters<
+  NonNullable<ReturnType<typeof makeTool>['execute']>
+>[1]
+
+const ctx: ExecuteOptions = {
   toolCallId: 'call-1',
   messages: [],
   context: {}
-} as any
+}
 
 async function collectAll<T>(result: unknown): Promise<T[]> {
   const resolved = await result
@@ -191,7 +239,7 @@ describe('webResearcher subagent tool', () => {
     })
   })
 
-  it('stops when the parent aborts', async () => {
+  it('stops when the parent aborts before it starts', async () => {
     const t = makeTool(streamingModel(textChunks('slow answer', 10), 50))
     const controller = new AbortController()
     const run = collectAll<UIMessage>(
@@ -201,15 +249,83 @@ describe('webResearcher subagent tool', () => {
     await expect(run).rejects.toThrow()
   })
 
-  it('surfaces a model error as a thrown error', async () => {
-    const failing = new MockLanguageModelV3({
-      doStream: async () => {
-        throw new Error('rate limited')
+  it('stops when the parent aborts mid-stream', async () => {
+    const t = makeTool(streamingModel(textChunks('slow answer', 10), 50))
+    const controller = new AbortController()
+    const outputs: UIMessage[] = []
+    const run = (async () => {
+      const iterable = (await t.execute!(
+        { task: 'slow' },
+        { ...ctx, abortSignal: controller.signal }
+      )) as AsyncIterable<UIMessage>
+      for await (const message of iterable) {
+        outputs.push(message)
+        if (outputs.length === 1) controller.abort()
       }
+    })()
+    await expect(run).rejects.toThrow()
+    expect(outputs.length).toBeGreaterThanOrEqual(1)
+    const text = outputs.at(-1)!.parts.findLast(p => p.type === 'text')
+    expect(text && 'text' in text ? text.text : '').not.toBe('slow answer')
+  })
+
+  describe('errors', () => {
+    afterEach(() => {
+      vi.restoreAllMocks()
     })
-    const t = makeTool(failing)
-    await expect(
-      collectAll<UIMessage>(t.execute!({ task: 'x' }, ctx))
-    ).rejects.toThrow('rate limited')
+
+    it('surfaces a model error as a thrown error', async () => {
+      const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+      const failing = new MockLanguageModelV3({
+        doStream: async () => {
+          throw new Error('rate limited')
+        }
+      })
+      const t = makeTool(failing)
+      await expect(
+        collectAll<UIMessage>(t.execute!({ task: 'x' }, ctx))
+      ).rejects.toThrow('rate limited')
+      // The subagent's own stream still logs the failure server-side once.
+      expect(log).toHaveBeenCalledTimes(1)
+    })
+
+    it('finishes when one of its own tool calls fails', async () => {
+      const t = makeTool(
+        sequenceModel([
+          toolCallChunks('s1', 'search', { query: 'X' }),
+          textChunks('Summary of X')
+        ]),
+        failingSearch
+      )
+      const outputs = await collectAll<UIMessage>(
+        t.execute!({ task: 'Find X' }, ctx)
+      )
+      const final = outputs.at(-1)!
+      const searchPart = final.parts.find(p => p.type === 'tool-search')
+      expect(searchPart).toMatchObject({ state: 'output-error' })
+      const errorText =
+        searchPart && 'errorText' in searchPart ? searchPart.errorText : ''
+      // The row must not read as if the whole subagent failed.
+      expect(errorText).not.toMatch(/web researcher/i)
+      expect(errorText).toBe('This step failed.')
+      const last = final.parts.findLast(p => p.type === 'text')
+      expect(last && 'text' in last ? last.text : undefined).toBe(
+        'Summary of X'
+      )
+    })
+
+    it('throws the model error, not an earlier tool error', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {})
+      const t = makeTool(
+        sequenceModel([
+          toolCallChunks('s1', 'search', { query: 'X' }),
+          new Error('rate limited')
+        ]),
+        failingSearch
+      )
+      await expect(
+        collectAll<UIMessage>(t.execute!({ task: 'Find X' }, ctx))
+      ).rejects.toThrow('rate limited')
+    })
   })
 })

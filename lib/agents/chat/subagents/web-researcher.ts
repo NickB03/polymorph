@@ -33,6 +33,22 @@ export const WEB_RESEARCHER_SYSTEM_PROMPT = `You are a web research subagent. A 
 - The lead agent only sees your final summary, so put everything that matters in it.`
 
 const FALLBACK_SUMMARY = 'Task completed.'
+const STEP_ERROR_TEXT = 'This step failed.'
+
+/** Passes a stream through, reporting the error of any `error` part. */
+function captureFatalError<PART extends { type: string }>(
+  stream: ReadableStream<PART>,
+  onFatalError: (error: unknown) => void
+): ReadableStream<PART> {
+  return stream.pipeThrough(
+    new TransformStream<PART, PART>({
+      transform(part, controller) {
+        if (part.type === 'error' && 'error' in part) onFatalError(part.error)
+        controller.enqueue(part)
+      }
+    })
+  )
+}
 
 type CreateWebResearcherToolArgs = {
   searchTool: ReturnType<typeof createSearchTool>
@@ -70,18 +86,21 @@ export function createWebResearcherTool({
         }
       })
 
-      // toUIMessageStream hides error details behind a generic message;
-      // keep the original so the tool fails with the real cause.
-      let streamError: unknown
+      // The UI stream hides error details, so keep the fatal error from the
+      // agent's own stream and fail the tool with the real cause. Only `error`
+      // parts end the run; a failed search or fetch is a `tool-error` part the
+      // subagent recovers from, so it must not be mistaken for the cause.
+      let fatalError: unknown
       try {
         const result = await agent.stream({ prompt: task, abortSignal })
         const messages = readUIMessageStream<UIMessage>({
           stream: toUIMessageStream({
-            stream: result.stream,
-            onError: error => {
-              streamError ??= error
-              return 'The web researcher hit an error.'
-            }
+            stream: captureFatalError(result.stream, error => {
+              fatalError = error
+            }),
+            // Text for the subagent's own failed tool rows. Neutral, so a
+            // failed search doesn't read as the whole subagent failing.
+            onError: () => STEP_ERROR_TEXT
           }),
           terminateOnError: true
         })
@@ -89,7 +108,7 @@ export function createWebResearcherTool({
           yield message
         }
       } catch (error) {
-        throw streamError ?? error
+        throw fatalError ?? error
       }
 
       // An abort ends the stream quietly; fail the tool so the run stops.
