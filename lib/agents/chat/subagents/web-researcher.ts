@@ -73,13 +73,16 @@ type CreateWebResearcherToolArgs = {
   model?: LanguageModel
   /** Clock for throttling streamed updates (tests). */
   now?: () => number
+  /** The lead's effective telemetry setting; defaults to the global flag. */
+  telemetryEnabled?: boolean
 }
 
 export function createWebResearcherTool({
   searchTool,
   fetchTool,
   model,
-  now
+  now,
+  telemetryEnabled
 }: CreateWebResearcherToolArgs): Tool<{ task: string }, UIMessage> {
   return tool({
     description:
@@ -105,7 +108,7 @@ export function createWebResearcherTool({
           providerOptions: subagentModel.providerOptions
         }),
         telemetry: {
-          isEnabled: isTracingEnabled(),
+          isEnabled: telemetryEnabled ?? isTracingEnabled(),
           functionId: 'web-researcher-subagent',
           ...telemetryRecordingOptions()
         }

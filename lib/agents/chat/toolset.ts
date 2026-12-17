@@ -44,6 +44,8 @@ type CreateChatAgentToolsArgs = {
   canvasToolContext?: CanvasToolContext
   imageToolContext?: ImageToolContext
   searchTool?: ReturnType<typeof createSearchTool>
+  /** The lead's effective telemetry setting, passed on to subagents. */
+  telemetryEnabled?: boolean
 }
 
 function createNoopCanvasToolContext(): CanvasToolContext {
@@ -65,7 +67,8 @@ export function createChatAgentTools({
   writer: _writer,
   canvasToolContext,
   imageToolContext,
-  searchTool
+  searchTool,
+  telemetryEnabled
 }: CreateChatAgentToolsArgs): ChatAgentTools {
   const todoTools = createTodoTools()
   const toolUiTools = createToolUiServerTools()
@@ -76,7 +79,8 @@ export function createChatAgentTools({
   })
   const webResearcherTool = createWebResearcherTool({
     searchTool: activeSearchTool,
-    fetchTool
+    fetchTool,
+    telemetryEnabled
   })
   const canvasTools = canvasToolContext
     ? {
