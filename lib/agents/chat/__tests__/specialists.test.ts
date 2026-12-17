@@ -8,6 +8,8 @@ vi.mock('@/lib/tools/search/server', () => ({
   createSearchTool: vi.fn()
 }))
 
+import { getResearchModePrompt } from '@/lib/agents/prompts/search-mode-prompts'
+
 import { createBuildAgentDefinition } from '../build'
 import { createResearchAgentDefinition } from '../research'
 import { createSearchAgentDefinition } from '../search'
@@ -195,5 +197,19 @@ describe('chat specialist fixtures', () => {
     expect(createBuildAgentDefinition().activeTools).not.toContain(
       competitorResearchToolName
     )
+  })
+
+  it('registers the webResearcher subagent only on the research agent', () => {
+    expect(createResearchAgentDefinition().activeTools).toContain(
+      'webResearcher'
+    )
+    expect(createSearchAgentDefinition().activeTools).not.toContain(
+      'webResearcher'
+    )
+    expect(createBuildAgentDefinition().activeTools).not.toContain(
+      'webResearcher'
+    )
+    expect(chatSpecialistFixtures.map(s => s.name)).toContain('webResearcher')
+    expect(getResearchModePrompt()).toContain('webResearcher')
   })
 })

@@ -260,6 +260,16 @@ describe('chat agent registry', () => {
     expect(toolWiringMocks.rawSearchTool.execute).not.toHaveBeenCalled()
   })
 
+  it('builds the webResearcher subagent tool in the toolset', () => {
+    const tools = createChatAgentTools({
+      model: 'gateway:google/gemini-3-flash',
+      searchTool: toolWiringMocks.configuredSearchTool
+    } as any)
+
+    expect(tools.webResearcher).toBeDefined()
+    expect(tools.webResearcher.execute).toEqual(expect.any(Function))
+  })
+
   it('passes the configured search instance through factory-built tools', async () => {
     const definition: ChatAgentDefinition = {
       agentId: 'research',
