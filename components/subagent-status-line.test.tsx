@@ -75,20 +75,24 @@ describe('SubagentStatusLine', () => {
       />
     )
 
-    const status = screen.getByRole('status')
-    expect(status).toHaveTextContent('Find X')
-    expect(status.querySelector('.animate-spin')).toBeTruthy()
+    const button = screen.getByRole('button')
+    expect(button).toHaveTextContent('Find X')
+    expect(button.querySelector('.animate-spin')).toBeTruthy()
+    expect(screen.getByRole('status')).toHaveTextContent('Researching: Find X')
   })
 
   it('shows a spinner while the input is still streaming', () => {
     render(
       <SubagentStatusLine
-        part={makePart({ state: 'input-available', output: undefined })}
+        part={makePart({ state: 'input-streaming', output: undefined })}
         isMessageStreaming
       />
     )
 
-    expect(screen.getByRole('status')).toHaveTextContent('Find X')
+    expect(
+      screen.getByRole('button').querySelector('.animate-spin')
+    ).toBeTruthy()
+    expect(screen.getByRole('status')).toHaveTextContent('Researching: Find X')
   })
 
   it('shows a check and "Read 3 sources" when done', () => {
@@ -99,11 +103,27 @@ describe('SubagentStatusLine', () => {
       />
     )
 
-    expect(screen.queryByRole('status')).toBeNull()
     const button = screen.getByRole('button')
     expect(button).toHaveTextContent('Find X')
     expect(button).toHaveTextContent('Read 3 sources')
     expect(button.querySelector('[data-icon="done"]')).toBeTruthy()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Done: Find X, read 3 sources'
+    )
+  })
+
+  it('shows the check, not a spinner, when done while the message still streams', () => {
+    render(
+      <SubagentStatusLine
+        part={makePart({ output: finishedOutput })}
+        isMessageStreaming
+      />
+    )
+
+    const button = screen.getByRole('button')
+    expect(button.querySelector('[data-icon="done"]')).toBeTruthy()
+    expect(button.querySelector('.animate-spin')).toBeNull()
+    expect(button).toHaveTextContent('Read 3 sources')
   })
 
   it('uses the singular for one source', () => {
@@ -117,9 +137,12 @@ describe('SubagentStatusLine', () => {
     )
 
     expect(screen.getByRole('button')).toHaveTextContent('Read 1 source')
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Done: Find X, read 1 source'
+    )
   })
 
-  it('shows "Stopped" when not streaming but still preliminary', () => {
+  it('shows "Stopped: <task>" when not streaming but still preliminary', () => {
     render(
       <SubagentStatusLine
         part={makePart({ preliminary: true })}
@@ -127,11 +150,10 @@ describe('SubagentStatusLine', () => {
       />
     )
 
-    expect(screen.queryByRole('status')).toBeNull()
     const button = screen.getByRole('button')
-    expect(button).toHaveTextContent('Stopped')
-    expect(button).toHaveTextContent('Find X')
+    expect(button).toHaveTextContent('Stopped: Find X')
     expect(button.querySelector('.animate-spin')).toBeNull()
+    expect(screen.getByRole('status')).toHaveTextContent('Stopped: Find X')
   })
 
   it('shows "Stopped" when the input never finished and streaming ended', () => {
@@ -142,7 +164,7 @@ describe('SubagentStatusLine', () => {
       />
     )
 
-    expect(screen.getByRole('button')).toHaveTextContent('Stopped')
+    expect(screen.getByRole('button')).toHaveTextContent('Stopped: Find X')
   })
 
   it('shows a failure line naming the task and does not show the raw error text', () => {
@@ -159,8 +181,48 @@ describe('SubagentStatusLine', () => {
 
     const button = screen.getByRole('button')
     expect(button).toHaveTextContent("Couldn't finish: Find X")
+    expect(screen.getByRole('status')).toHaveTextContent(
+      "Couldn't finish: Find X"
+    )
     expect(document.body).not.toHaveTextContent('overloaded_error')
     expect(document.body).not.toHaveTextContent('req_abc123')
+  })
+
+  it('treats a denied part as failed', () => {
+    render(
+      <SubagentStatusLine
+        part={makePart({ state: 'output-denied', output: undefined })}
+        isMessageStreaming
+      />
+    )
+
+    const button = screen.getByRole('button')
+    expect(button).toHaveTextContent("Couldn't finish: Find X")
+    expect(button.querySelector('[data-icon="failed"]')).toBeTruthy()
+    expect(button.querySelector('.animate-spin')).toBeNull()
+  })
+
+  it('keeps one status region and updates its text as the phase changes', () => {
+    const { rerender } = render(
+      <SubagentStatusLine
+        part={makePart({ preliminary: true })}
+        isMessageStreaming
+      />
+    )
+
+    const status = screen.getByRole('status')
+    expect(status).toHaveAttribute('aria-live', 'polite')
+    expect(status).toHaveTextContent('Researching: Find X')
+
+    rerender(
+      <SubagentStatusLine
+        part={makePart({ output: finishedOutput })}
+        isMessageStreaming
+      />
+    )
+
+    expect(screen.getByRole('status')).toBe(status)
+    expect(status).toHaveTextContent('Done: Find X, read 3 sources')
   })
 
   it('is collapsed by default and expands to the nested steps on click', () => {
@@ -203,7 +265,7 @@ describe('SubagentStatusLine', () => {
     expect(screen.getAllByText(/This step failed\./).length).toBeGreaterThan(0)
   })
 
-  it('calls onSelect with the toolCallId on click', () => {
+  it('calls onSelect with the toolCallId on click and does not expand inline', () => {
     const onSelect = vi.fn()
     render(
       <SubagentStatusLine
@@ -213,8 +275,48 @@ describe('SubagentStatusLine', () => {
       />
     )
 
-    fireEvent.click(screen.getByRole('button', { expanded: false }))
+    const button = screen.getByRole('button')
+    expect(button).not.toHaveAttribute('aria-expanded')
+
+    fireEvent.click(button)
+
     expect(onSelect).toHaveBeenCalledWith('call-1')
+    expect(button).not.toHaveAttribute('aria-expanded')
+    expect(screen.queryByText('x pricing')).toBeNull()
+  })
+
+  it('renders malformed saved output without throwing', () => {
+    render(
+      <SubagentStatusLine
+        part={makePart({ output: {}, input: { task: 42 } })}
+        isMessageStreaming={false}
+      />
+    )
+
+    const button = screen.getByRole('button')
+    expect(button).toHaveTextContent('Research task')
+    expect(button).toHaveTextContent('Read 0 sources')
+    fireEvent.click(button)
+    expect(screen.getByText('No steps yet.')).toBeInTheDocument()
+  })
+
+  it('ignores a text part with no text', () => {
+    render(
+      <SubagentStatusLine
+        part={makePart({
+          output: subagentMessage([
+            fetchPart('f1', 'https://example.com/a'),
+            { type: 'text' }
+          ])
+        })}
+        isMessageStreaming={false}
+      />
+    )
+
+    const button = screen.getByRole('button')
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.queryByText('No steps yet.')).toBeNull()
   })
 })
 
@@ -235,5 +337,9 @@ describe('countSourcesRead', () => {
 
   it('returns 0 without output', () => {
     expect(countSourcesRead(undefined)).toBe(0)
+  })
+
+  it('returns 0 when the saved output has no parts array', () => {
+    expect(countSourcesRead({} as UIMessage)).toBe(0)
   })
 })

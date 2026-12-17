@@ -33,8 +33,12 @@ const FALLBACK_TASK = 'Research task'
  * so the number matches the steps listed when the line is expanded.
  */
 export function countSourcesRead(output?: UIMessage): number {
-  if (!output) return 0
-  return output.parts.filter(isFinishedSourceStep).length
+  return getParts(output).filter(isFinishedSourceStep).length
+}
+
+/** Saved output may be malformed; treat anything without a parts array as empty. */
+function getParts(output?: UIMessage): UIMessage['parts'] {
+  return Array.isArray(output?.parts) ? output.parts : []
 }
 
 function isFinishedSourceStep(part: UIMessage['parts'][number]): boolean {
@@ -47,7 +51,11 @@ function isFinishedSourceStep(part: UIMessage['parts'][number]): boolean {
 }
 
 function getPhase(part: SubagentToolPart, isMessageStreaming: boolean): Phase {
-  if (part.state === 'output-error') return 'failed'
+  // Subagent tools never use approvals (global constraint), so a denied part
+  // is unexpected; show it as failed rather than as a spinner.
+  if (part.state === 'output-error' || part.state === 'output-denied') {
+    return 'failed'
+  }
   if (part.state === 'output-available' && !part.preliminary) return 'done'
   // Not finished. A saved part can stay preliminary after Stop was pressed,
   // so once the message is no longer streaming the run has stopped.
@@ -55,15 +63,37 @@ function getPhase(part: SubagentToolPart, isMessageStreaming: boolean): Phase {
 }
 
 function getNestedSteps(output?: UIMessage): ToolPart[] {
-  if (!output) return []
-  return output.parts.filter(
+  return getParts(output).filter(
     part => part.type === 'tool-search' || part.type === 'tool-fetch'
   ) as unknown as ToolPart[]
 }
 
 function getSummary(output?: UIMessage): string | undefined {
-  const lastText = output?.parts.findLast(part => part.type === 'text')
-  return lastText?.text.trim() || undefined
+  const lastText = getParts(output).findLast(part => part.type === 'text')
+  const text = (lastText as { text?: unknown } | undefined)?.text
+  return typeof text === 'string' ? text.trim() || undefined : undefined
+}
+
+function getTask(part: SubagentToolPart): string {
+  const task = (part.input as { task?: unknown } | undefined)?.task
+  return (typeof task === 'string' && task.trim()) || FALLBACK_TASK
+}
+
+function getStatusText(phase: Phase, task: string, sourcesRead: number) {
+  switch (phase) {
+    case 'running':
+      return `Researching: ${task}`
+    case 'done':
+      return `Done: ${task}, read ${formatSources(sourcesRead)}`
+    case 'stopped':
+      return `Stopped: ${task}`
+    case 'failed':
+      return `Couldn't finish: ${task}`
+  }
+}
+
+function formatSources(count: number): string {
+  return `${count} ${count === 1 ? 'source' : 'sources'}`
 }
 
 export function SubagentStatusLine({
@@ -76,71 +106,61 @@ export function SubagentStatusLine({
   const contentId = useId()
 
   const phase = getPhase(part, isMessageStreaming)
-  const task = part.input?.task?.trim() || FALLBACK_TASK
+  const task = getTask(part)
   const output = part.state === 'output-available' ? part.output : undefined
   const steps = getNestedSteps(output)
   const summary = getSummary(output)
   const sourcesRead = countSourcesRead(output)
 
+  // With onSelect (Under the hood switch on), the run tree shows the steps,
+  // so a click selects the run instead of expanding it inline.
+  const togglesInline = !onSelect
+  const isExpanded = togglesInline && isOpen
+
   const handleClick = () => {
+    if (onSelect) {
+      onSelect(part.toolCallId)
+      return
+    }
     setIsOpen(open => !open)
-    onSelect?.(part.toolCallId)
   }
 
   return (
-    <div
-      className="rounded-lg border bg-card"
-      {...(phase === 'running'
-        ? { role: 'status', 'aria-live': 'polite' as const }
-        : {})}
-    >
+    <div className="rounded-lg border bg-card">
+      <span role="status" aria-live="polite" className="sr-only">
+        {getStatusText(phase, task, sourcesRead)}
+      </span>
       <button
         type="button"
         onClick={handleClick}
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? contentId : undefined}
+        aria-expanded={togglesInline ? isExpanded : undefined}
+        aria-controls={isExpanded ? contentId : undefined}
         className="flex w-full min-w-0 items-center justify-between gap-2 px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
       >
         <span className="flex min-w-0 items-center gap-2">
           <PhaseIcon phase={phase} />
-          {phase === 'failed' ? (
-            <span className="truncate font-medium text-foreground">
-              Couldn&apos;t finish: {task}
-            </span>
-          ) : (
-            <>
-              {phase === 'stopped' && (
-                <span className="shrink-0 font-medium text-foreground">
-                  Stopped
-                </span>
-              )}
-              <span
-                className={cn(
-                  'truncate',
-                  phase !== 'stopped' && 'font-medium text-foreground'
-                )}
-              >
-                {task}
-              </span>
-            </>
-          )}
+          <span className="truncate font-medium text-foreground">
+            {phase === 'failed' || phase === 'stopped'
+              ? getStatusText(phase, task, sourcesRead)
+              : task}
+          </span>
         </span>
         <span className="flex shrink-0 items-center gap-1.5">
           {phase === 'done' && (
             <span className="tabular-nums">
-              Read {sourcesRead} {sourcesRead === 1 ? 'source' : 'sources'}
+              Read {formatSources(sourcesRead)}
             </span>
           )}
           <ChevronDown
             aria-hidden="true"
             className={cn(
               'size-3.5 transition-transform duration-200',
-              isOpen && 'rotate-180'
+              isExpanded && 'rotate-180'
             )}
           />
         </span>
       </button>
-      {isOpen && (
+      {isExpanded && (
         <div id={contentId} className="border-t px-1 py-2 space-y-2">
           {steps.length > 0 && (
             <div>
