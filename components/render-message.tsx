@@ -66,7 +66,10 @@ function scanTodoWriteParts(
         if (state === 'output-available') completedToolCalls++
         else if (state === 'input-streaming' || state === 'input-available')
           hasActiveToolCall = true
-      } else if (isSubagentToolName(type.substring(5))) {
+      } else if (
+        type.startsWith('tool-') &&
+        isSubagentToolName(type.substring(5))
+      ) {
         const { state, preliminary } = part as SubagentToolPart
         if (state === 'output-available' && !preliminary) completedToolCalls++
         else if (
