@@ -139,7 +139,13 @@ export function useActivityFeed(
     activityItemsRef.current = state.items
   }, [state.items])
 
+  // A deferred auto-open only fires while the Under the hood switch is on.
+  // Turning the switch off drops it, so turning it back on doesn't revive it.
   useEffect(() => {
+    if (!isUnderTheHoodOn) {
+      pendingAutoOpen.current = false
+      return
+    }
     if (
       !canvas.isWorkspaceOpen &&
       pendingAutoOpen.current &&
@@ -149,7 +155,7 @@ export function useActivityFeed(
       hasAutoOpened.current = true
       open()
     }
-  }, [canvas.isWorkspaceOpen, open])
+  }, [canvas.isWorkspaceOpen, isUnderTheHoodOn, open])
 
   // Scan latest assistant message
   useEffect(() => {

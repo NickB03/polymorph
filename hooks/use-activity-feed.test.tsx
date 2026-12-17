@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { UIMessage } from '@/lib/types/ai'
 
@@ -140,6 +140,10 @@ describe('useActivityFeed', () => {
 
     vi.clearAllMocks()
     ;({ useActivityFeed } = await import('./use-activity-feed'))
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
   })
 
   it('opens activity immediately when the workspace is closed', async () => {
@@ -421,6 +425,35 @@ describe('useActivityFeed', () => {
     expect(mockActivity.open).not.toHaveBeenCalled()
   })
 
+  it('drops a deferred auto-open when Under the hood is turned off', async () => {
+    mockCanvas.isWorkspaceOpen = true
+    const messages = [makeAssistantMessage()]
+
+    const { rerender } = renderHook(() =>
+      useActivityFeed(messages, undefined, 'chat-1')
+    )
+
+    await waitFor(() => {
+      expect(mockActivity.addItem).toHaveBeenCalledTimes(1)
+    })
+    expect(mockActivity.open).not.toHaveBeenCalled()
+
+    mockUnderTheHood.enabled = false
+    rerender()
+    mockCanvas.isWorkspaceOpen = false
+    rerender()
+    await new Promise(resolve => setTimeout(resolve, 0))
+
+    expect(mockActivity.open).not.toHaveBeenCalled()
+
+    // Turning the switch back on does not revive the dropped auto-open.
+    mockUnderTheHood.enabled = true
+    rerender()
+    await new Promise(resolve => setTimeout(resolve, 0))
+
+    expect(mockActivity.open).not.toHaveBeenCalled()
+  })
+
   describe('run nodes', () => {
     function subagentMessage(finished: boolean): UIMessage {
       return {
@@ -502,8 +535,6 @@ describe('useActivityFeed', () => {
           endedAt: 4500
         })
       })
-
-      now.mockRestore()
     })
 
     it('gives no times to nodes first seen already finished', async () => {
@@ -538,6 +569,41 @@ describe('useActivityFeed', () => {
       })
       expect(lastRunNodes().find(n => n.id === 'sub-1')).not.toHaveProperty(
         'startedAt'
+      )
+    })
+
+    it('does not republish run nodes for each streamed input delta', async () => {
+      const streamingMessage = (query: string) =>
+        ({
+          id: 'chat-1-assistant',
+          role: 'assistant',
+          metadata: { userMode: 'research' },
+          parts: [
+            {
+              type: 'tool-search',
+              toolCallId: 'search-1',
+              state: 'input-streaming',
+              input: { query }
+            }
+          ]
+        }) as unknown as UIMessage
+
+      const { rerender } = renderHook(
+        ({ msgs }) => useActivityFeed(msgs, 'streaming', 'chat-1'),
+        { initialProps: { msgs: [userMessage, streamingMessage('cl')] } }
+      )
+
+      await waitFor(() => {
+        expect(mockActivity.setRunNodes).toHaveBeenCalledTimes(1)
+      })
+
+      rerender({ msgs: [userMessage, streamingMessage('clim')] })
+      rerender({ msgs: [userMessage, streamingMessage('climate data')] })
+      await new Promise(resolve => setTimeout(resolve, 0))
+
+      expect(mockActivity.setRunNodes).toHaveBeenCalledTimes(1)
+      expect(lastRunNodes().find(n => n.id === 'search-1')?.label).toBe(
+        'Search'
       )
     })
 

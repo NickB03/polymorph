@@ -207,6 +207,119 @@ describe('buildRunNodes', () => {
     }
   })
 
+  it('keeps fallback labels while tool input is still streaming', () => {
+    const streamingParts = (query: string, url: string, task: string) =>
+      leadMessage([
+        {
+          type: 'tool-search',
+          toolCallId: 's1',
+          state: 'input-streaming',
+          input: { query }
+        },
+        {
+          type: 'tool-fetch',
+          toolCallId: 'f1',
+          state: 'input-streaming',
+          input: { url }
+        },
+        {
+          type: 'tool-webResearcher',
+          toolCallId: 'sub-1',
+          state: 'input-streaming',
+          input: { task }
+        }
+      ])
+
+    const first = buildRunNodes(streamingParts('cl', 'https://ex', 'Fi'), true)
+    const second = buildRunNodes(
+      streamingParts('climate', 'https://example.com/a', 'Find X pricing'),
+      true
+    )
+
+    const fallback = ['Lead agent', 'Search', 'Fetch', 'Research task']
+    expect(first.map(n => n.label)).toEqual(fallback)
+    expect(second.map(n => n.label)).toEqual(fallback)
+  })
+
+  it('uses the real label once tool input is available', () => {
+    const message = leadMessage([
+      {
+        type: 'tool-search',
+        toolCallId: 's1',
+        state: 'input-available',
+        input: { query: 'climate' }
+      },
+      {
+        type: 'tool-webResearcher',
+        toolCallId: 'sub-1',
+        state: 'input-available',
+        input: { task: 'Find X pricing' }
+      }
+    ])
+
+    expect(buildRunNodes(message, true).map(n => n.label)).toEqual([
+      'Lead agent',
+      'Search: climate',
+      'Find X pricing'
+    ])
+  })
+
+  describe('lead status', () => {
+    it('is done when only a nested step under a finished subagent is incomplete', () => {
+      const message = leadMessage([
+        subagentPart('sub-1', 'Find X', [searchPart('s1', 'x', false)])
+      ])
+
+      const nodes = buildRunNodes(message, false)
+
+      expect(nodes.map(n => [n.id, n.status])).toEqual([
+        ['msg-1', 'done'],
+        ['sub-1', 'done'],
+        ['s1', 'stopped']
+      ])
+    })
+
+    it('is stopped when a direct child stopped', () => {
+      const message = leadMessage([
+        subagentPart('sub-1', 'Find X', []),
+        searchPart('s1', 'x', false)
+      ])
+
+      const nodes = buildRunNodes(message, false)
+
+      expect(nodes.find(n => n.kind === 'lead')?.status).toBe('stopped')
+    })
+
+    it('is stopped when another top-level tool part never finished', () => {
+      const message = leadMessage([
+        subagentPart('sub-1', 'Find X', []),
+        {
+          type: 'tool-todoWrite',
+          toolCallId: 't1',
+          state: 'input-available',
+          input: {}
+        }
+      ])
+
+      expect(buildRunNodes(message, false)[0].status).toBe('stopped')
+      expect(buildRunNodes(message, true)[0].status).toBe('running')
+    })
+
+    it('is done when a direct child failed', () => {
+      const message = leadMessage([
+        {
+          type: 'tool-webResearcher',
+          toolCallId: 'sub-1',
+          state: 'output-error',
+          input: { task: 'Find X' },
+          errorText: 'Rate limited'
+        }
+      ])
+
+      expect(buildRunNodes(message, false)[0].status).toBe('done')
+    })
+  })
+
   it('tolerates malformed saved data', () => {
     const message = leadMessage([
       null,

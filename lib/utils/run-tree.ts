@@ -88,7 +88,19 @@ function readInputString(part: LooseToolPart, key: string): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null
 }
 
+/**
+ * While a part's input streams, its fields grow with every delta. Labels
+ * stay on the fallback until the input is complete, so the tree doesn't
+ * change (and re-dispatch) on each delta.
+ */
+function isInputStreaming(part: LooseToolPart): boolean {
+  return part.state === 'input-streaming'
+}
+
 function getSourceStepLabel(part: LooseToolPart): string {
+  if (isInputStreaming(part)) {
+    return part.type === 'tool-search' ? 'Search' : 'Fetch'
+  }
   if (part.type === 'tool-search') {
     const query = readInputString(part, 'query')
     return query ? `Search: ${query}` : 'Search'
@@ -99,6 +111,7 @@ function getSourceStepLabel(part: LooseToolPart): string {
 }
 
 function getSubagentLabel(part: LooseToolPart): string {
+  if (isInputStreaming(part)) return FALLBACK_TASK
   return readInputString(part, 'task') ?? FALLBACK_TASK
 }
 
@@ -113,6 +126,9 @@ export function buildRunNodes(
 ): RunNode[] {
   const children: RunNode[] = []
   const seen = new Set<string>([message.id])
+  // Set when a top-level tool part that gets no node of its own (todoWrite,
+  // display tools and the like) never finished.
+  let hasUnfinishedOtherPart = false
 
   const add = (node: RunNode) => {
     if (seen.has(node.id)) return
@@ -135,7 +151,12 @@ export function buildRunNodes(
     }
 
     const toolName = part.type.slice('tool-'.length)
-    if (!isSubagentToolName(toolName)) continue
+    if (!isSubagentToolName(toolName)) {
+      if (getToolRunStatus(part, isStreaming) === 'stopped') {
+        hasUnfinishedOtherPart = true
+      }
+      continue
+    }
 
     const status = getToolRunStatus(part, isStreaming)
     add({
@@ -161,11 +182,17 @@ export function buildRunNodes(
     }
   }
 
-  // The lead runs while the message streams. Once it ends, any unfinished
-  // node means the run was cut short (Stop pressed), so the lead stopped too.
+  // The lead runs while the message streams. Once it ends, the lead stopped
+  // if one of its own steps was cut short (Stop pressed): a direct child
+  // node, or another top-level tool part. Steps nested under a subagent
+  // don't count: a subagent that finished normally speaks for its steps.
+  // A failed child doesn't fail the lead, which still writes its answer.
+  const hasStoppedChild = children.some(
+    node => node.parentId === message.id && node.status === 'stopped'
+  )
   const leadStatus: RunNodeStatus = isStreaming
     ? 'running'
-    : children.some(node => node.status === 'stopped')
+    : hasStoppedChild || hasUnfinishedOtherPart
       ? 'stopped'
       : 'done'
 
